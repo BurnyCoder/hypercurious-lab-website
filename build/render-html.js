@@ -1,0 +1,184 @@
+// build/render-html.js — pure functions that turn site content into HTML strings.
+//
+// Global context: the page's text is rendered at BUILD time and injected into
+// index.html (see build/content-plugin.js), so every sentence exists in the
+// served HTML without JavaScript: readable by search engines, screen readers
+// and no-script browsers. Client-side code only decorates and animates it.
+//
+// Local explanation: three kinds of text are kept in separate elements and
+// marked with data attributes so tests (and reviewers) can tell them apart:
+//   data-owner-text   the owner's words from content/source.md (typos fixed)
+//   data-readme-text  top-up sentences taken from a project's README
+//   data-microcopy    interface labels written for this site
+//
+// Vite does not rewrite URLs inside HTML injected by a default-order
+// transformIndexHtml hook, so every site-internal URL here is built from the
+// `base` argument explicitly.
+import { OWNER } from '../content/projects.js';
+import { microcopy } from '../content/microcopy.js';
+
+/** Escape text for use in HTML element content or a double-quoted attribute. */
+export function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;') // must be first, or it would re-escape the entities below
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** Two-digit platform number, e.g. 7 -> "07". */
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/** The hero: lab name, the owner's tagline and lead line, and a scroll cue. */
+function renderHero(hero, firstId) {
+  return `
+<section class="hero" id="top" aria-labelledby="lab-name">
+  <p class="hero__eyebrow" data-microcopy>${escapeHtml(microcopy.heroEyebrow)}</p>
+  <h1 class="hero__title" id="lab-name">${escapeHtml(microcopy.labName)}</h1>
+  <p class="hero__tagline" data-owner-text>${escapeHtml(hero.tagline)}</p>
+  <p class="hero__lead" data-owner-text>${escapeHtml(hero.lead)} <a href="${escapeHtml(hero.url)}">${escapeHtml(hero.url)}</a></p>
+  <a class="hero__cue" href="#${firstId}" data-microcopy><span>${escapeHtml(microcopy.scrollCue)}</span></a>
+</section>`;
+}
+
+/** Decorative hull parts of a platform (thrusters, fins, keel, beacon). Hidden from assistive tech. */
+function renderRig() {
+  return `
+    <div class="platform__rig" aria-hidden="true">
+      <i class="rig__glow"></i>
+      <i class="rig__keel"></i>
+      <i class="rig__fin rig__fin--a"></i>
+      <i class="rig__fin rig__fin--b"></i>
+      <i class="rig__thruster" style="--at:14%"><b></b></i>
+      <i class="rig__thruster" style="--at:50%"><b></b></i>
+      <i class="rig__thruster" style="--at:86%"><b></b></i>
+      <i class="rig__mast"><b class="rig__beacon"></b></i>
+    </div>`;
+}
+
+/** The README top-up block of a platform, or an empty string when there is none. */
+function renderMore(project) {
+  if (!project.more.length) return '';
+  const paragraphs = project.more.map((item) => `<p>${escapeHtml(item.text)}</p>`).join('\n          ');
+  return `
+        <div class="platform__more">
+          <p class="platform__more-label" data-microcopy><a href="${escapeHtml(project.repoUrl)}#readme">${escapeHtml(microcopy.fromReadme)}</a></p>
+          <div data-readme-text>
+          ${paragraphs}
+          </div>
+        </div>`;
+}
+
+/** The action buttons of a platform: GitHub, live site (if any), hologram (if any figures). */
+function renderActions(project, base) {
+  const links = [`<a class="btn" href="${escapeHtml(project.repoUrl)}">${escapeHtml(microcopy.github)}</a>`];
+  if (project.pagesUrl) {
+    links.push(`<a class="btn" href="${escapeHtml(project.pagesUrl)}">${escapeHtml(microcopy.liveSite)}</a>`);
+  }
+  if (project.figures.length) {
+    // A real link to the first figure, so it still works when JavaScript is off;
+    // src/lightbox upgrades it into the hologram viewer.
+    const first = `${base}figures/${project.figures[0].file}`;
+    links.push(`<a class="btn btn--holo" href="${escapeHtml(first)}" data-hologram="${project.index}">${escapeHtml(microcopy.hologram)}</a>`);
+  }
+  return `<p class="platform__actions" data-microcopy>${links.join(' ')}</p>`;
+}
+
+/** One project on its flying platform. */
+function renderPlatform(project, total, base) {
+  // Platforms alternate sides so the fleet zig-zags down the page.
+  const side = project.index % 2 === 1 ? 'left' : 'right';
+  const paragraphs = project.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ');
+  return `
+  <article class="platform platform--${side}" id="${project.id}" data-index="${project.index}" data-sketch="${escapeHtml(project.sketch)}" style="--hue:${project.hue}" aria-labelledby="${project.id}-title">${renderRig()}
+    <div class="platform__deck">
+      <canvas class="platform__sketch" aria-hidden="true"></canvas>
+      <div class="platform__body">
+        <p class="platform__label" data-microcopy><span class="platform__number">${pad2(project.index)}</span> <span>${escapeHtml(microcopy.dockingBay(project.index, total))}</span></p>
+        <h2 class="platform__title" id="${project.id}-title" data-owner-text><a href="${escapeHtml(project.repoUrl)}">${escapeHtml(project.title)}</a></h2>
+        <div class="platform__text" data-owner-text>
+          ${paragraphs}
+        </div>${renderMore(project)}
+        ${renderActions(project, base)}
+      </div>
+    </div>
+  </article>`;
+}
+
+/** The footer: the lab's links and a parting line. */
+function renderFooter(hero) {
+  return `
+<footer class="footer">
+  <p class="footer__name">${escapeHtml(microcopy.labName)}</p>
+  <p class="footer__links"><a href="${escapeHtml(hero.url)}">burnyverse.com</a> <a href="https://github.com/${OWNER}">GitHub</a> <a href="#top" data-microcopy>${escapeHtml(microcopy.backToTop)}</a></p>
+  <p class="footer__note" data-microcopy>${escapeHtml(microcopy.footerNote)}</p>
+</footer>`;
+}
+
+/** Hero + all platforms + footer: the content of <main>. */
+export function renderMain(content, { base }) {
+  const total = content.projects.length;
+  const platforms = content.projects.map((p) => renderPlatform(p, total, base)).join('\n');
+  return `${renderHero(content.hero, content.projects[0].id)}
+<section class="platforms" aria-label="Projects">${platforms}
+</section>${renderFooter(content.hero)}`;
+}
+
+/**
+ * The ring-map navigation: one anchor per platform. CSS places the anchors on
+ * a circle using the --i (index) and --n (count) custom properties.
+ */
+export function renderNav(content) {
+  const total = content.projects.length;
+  const items = content.projects
+    .map(
+      (p) =>
+        `<li style="--i:${p.index - 1};--hue:${p.hue}"><a href="#${p.id}" title="${escapeHtml(`${pad2(p.index)} ${p.title}`)}"><span class="visually-hidden">${escapeHtml(`${microcopy.platformLabel(p.index)}: ${p.title}`)}</span></a></li>`,
+    )
+    .join('\n      ');
+  return `<ol class="ringmap__dots" style="--n:${total}">
+      ${items}
+    </ol>`;
+}
+
+/**
+ * A JSON data island for client-side code: what each platform needs at run time
+ * (anchor id, colour, backdrop id, hologram figures). Titles are included so the
+ * hologram viewer can caption figures without re-reading the DOM.
+ */
+export function renderSiteData(content, { base }) {
+  const data = {
+    projects: content.projects.map((p) => ({
+      id: p.id,
+      index: p.index,
+      title: p.title,
+      hue: p.hue,
+      sketch: p.sketch,
+      figures: p.figures.map((f) => ({
+        src: `${base}figures/${f.file}`, // site-internal URL, base-prefixed by hand
+        alt: f.alt,
+        caption: f.caption,
+        kind: f.kind,
+        width: f.width,
+        height: f.height,
+        source: f.source, // link to the original file on GitHub at the pinned commit
+      })),
+    })),
+  };
+  // "<" is escaped so the JSON can never close the <script> element early.
+  // Source: https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+/**
+ * Everything the Vite plugin injects into index.html, keyed by marker name:
+ * `<!-- @inject:main -->`, `<!-- @inject:nav -->`, `<!-- @inject:data -->`.
+ */
+export function renderInjections(content, { base }) {
+  return {
+    main: renderMain(content, { base }),
+    nav: renderNav(content),
+    data: renderSiteData(content, { base }),
+  };
+}
