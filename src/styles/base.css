@@ -92,7 +92,14 @@ a {
 /* --- Layers --------------------------------------------------------------- */
 #space {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  /* Large-viewport height: constant while the mobile URL bar slides in and
+     out, so the WebGL buffer is not reallocated on every scroll gesture.
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/length#large */
+  height: 100lvh;
   z-index: 0;
   overflow: hidden;
   pointer-events: none; /* the backdrop never eats clicks; robots are hit-tested in JS */
