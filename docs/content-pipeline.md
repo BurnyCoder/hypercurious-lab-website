@@ -45,7 +45,8 @@ npm run fetch:figures       # downloads the figures at the same commits
 
 ## What the tests guarantee
 
-- The page text equals the source with the listed corrections applied, sentence by sentence and in order.
+- Parsing the source loses no characters, and undoing the corrections gives back the source.
+- The rendered page and the built page contain exactly the corrected text, in order.
 - Every correction applies exactly once.
 - Every README quote occurs in its saved snapshot (only the layout of whitespace may differ), and the snapshot has not been edited since it was saved.
 - The text shown is the quotes with markdown markup removed, and nothing else.
