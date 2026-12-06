@@ -19,6 +19,12 @@
   flex-direction: column;
   gap: clamp(8rem, 26vh, 16rem);
   padding: 6vh var(--gutter) 22vh;
+  /* Hull parts drift sideways and may pass the screen edge. "clip" cuts them
+     off there without making the page scrollable sideways (on a phone that
+     would shrink the whole page), and without creating a scroll container,
+     so the sticky backdrops keep working.
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/overflow#clip */
+  overflow-x: clip;
 }
 
 .platform {
@@ -424,8 +430,9 @@
   .platform__body {
     padding-top: 0.4rem;
   }
-  /* Fins would stick out past the viewport edge. */
-  .rig__fin {
+  /* Fins would stick out past the viewport edge. (The selector repeats the
+     parent so it outranks ".platform__rig > i", which sets display.) */
+  .platform__rig > .rig__fin {
     display: none;
   }
 }

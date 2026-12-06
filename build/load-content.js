@@ -5,7 +5,11 @@
 // elsewhere. This module (Node only, used at build time and in tests):
 //   1. parses the markdown list into a hero block and 20 projects,
 //   2. applies the reviewed typo fixes from content/corrections.js,
-//   3. merges per-project metadata from content/projects.js.
+//   3. merges per-project metadata from content/projects.js,
+//   4. derives the README top-up text from its quotes (content/topups.js,
+//      build/readme-text.js),
+//   5. attaches the downloaded hologram figures (content/figures.json) and the
+//      pinned README each project was read at (content/snapshots/manifest.json).
 //
 // Local explanation: the source is a small, regular markdown document:
 //
@@ -20,13 +24,24 @@
 //   <TAB>paragraph two
 //
 // so a few regular expressions are enough; no markdown library is needed.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { corrections } from '../content/corrections.js';
 import { projectMeta, OWNER } from '../content/projects.js';
+import { topUps } from '../content/topups.js';
+import { topUpText } from './readme-text.js';
 
 // Absolute location of the owner's text, resolved relative to this file so it
 // works from any working directory (Vite config, Vitest, scripts).
 const SOURCE_URL = new URL('../content/source.md', import.meta.url);
+// Written by scripts/fetch-figures.mjs: repo -> downloaded figures.
+const FIGURES_URL = new URL('../content/figures.json', import.meta.url);
+// Written by scripts/fetch-snapshots.mjs: repo -> the commit its README was read at.
+const SNAPSHOTS_URL = new URL('../content/snapshots/manifest.json', import.meta.url);
+
+/** Read a generated JSON file, or an empty object when it has not been generated. */
+function readGenerated(url) {
+  return existsSync(url) ? JSON.parse(readFileSync(url, 'utf8')) : {};
+}
 
 // First hue (degrees on the colour wheel) and the step between neighbouring
 // platforms: 20 platforms x 18 degrees = one full trip around the spectrum,
@@ -156,6 +171,9 @@ export function loadContent() {
     throw new Error(`source.md has ${corrected.projects.length} projects but content/projects.js has ${projectMeta.length}`);
   }
 
+  const downloaded = readGenerated(FIGURES_URL);
+  const snapshots = readGenerated(SNAPSHOTS_URL);
+
   const projects = corrected.projects.map((project, i) => {
     const meta = projectMeta[i];
     // The metadata row must describe the same repo as the owner's link at this position.
@@ -175,8 +193,16 @@ export function loadContent() {
       // GitHub Pages project sites live at https://<owner lowercased>.github.io/<repo>/.
       pagesUrl: meta.pages ? `https://${OWNER.toLowerCase()}.github.io/${repoName}/` : null,
       paragraphs: project.paragraphs,
-      more: meta.more ?? [],
-      figures: meta.figures ?? [],
+      // Top-up paragraphs: the quotes as stored, and the plain text derived from them.
+      more: (topUps[repoName] ?? []).map((quotes) => ({ quotes, text: topUpText(quotes) })),
+      // The README the top-ups and figure captions were read from, at its pinned commit.
+      readmeUrl: snapshots[repoName]?.url ?? null,
+      // Each listed figure must have been downloaded (npm run fetch:figures).
+      figures: (meta.figures ?? []).map((figure) => {
+        const entry = (downloaded[repoName] ?? []).find((candidate) => candidate.path === figure.path);
+        if (!entry) throw new Error(`figure ${repoName}/${figure.path} is missing from content/figures.json: run "npm run fetch:figures"`);
+        return entry;
+      }),
       sketch: meta.sketch,
       hue: (HUE_START + i * HUE_STEP) % 360,
     };

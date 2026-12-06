@@ -10,6 +10,7 @@
 //                   -> ring map and ship marker (src/hud)
 //                   -> platform bob and rig parallax (src/platforms)
 //                   -> backdrop sketches of the platforms in view (src/sketches)
+// Outside the loop: the hologram viewer (src/lightbox) opens on a button click.
 //                   -> camera pose, robots, scene render (src/scene, src/robots)
 
 // Self-hosted variable fonts (no third-party font requests).
@@ -124,6 +125,18 @@ async function initSketches(platforms, projects, pixelRatio) {
 }
 
 /**
+ * Phase: the hologram viewer for the projects' real figures. Loaded on its
+ * own so the page does not wait for it; until it arrives (or without
+ * JavaScript) the hologram buttons are plain links to the first figure.
+ * @param {{index:number, title:string, hue:number, figures:object[]}[]} projects - site data
+ * @returns {Promise<object>} lightbox API
+ */
+async function initLightbox(projects) {
+  const { createLightbox } = await import('./lightbox/lightbox.js');
+  return createLightbox({ projects });
+}
+
+/**
  * Where an element is on screen, in normalised device coordinates (-1..1, +y
  * up), or null if it is outside the viewport.
  * @param {Element|undefined} element
@@ -172,6 +185,14 @@ async function main() {
     console.warn('Hypercurious Lab: the animated backdrops could not start.', error);
     return null;
   });
+
+  // Phase: hologram viewer. Not awaited: nothing else depends on it.
+  let lightbox = null;
+  initLightbox(data.projects)
+    .then((viewer) => {
+      lightbox = viewer;
+    })
+    .catch((error) => console.warn('Hypercurious Lab: the hologram viewer could not start.', error));
 
   /** The decks the probe robot inspects: one per platform. */
   const decks = platforms.map((platform) => platform.querySelector('.platform__deck'));
@@ -256,7 +277,7 @@ async function main() {
   loop.start();
 
   // Exposed for debugging in the browser console and for visual checks.
-  window.__lab = { data, loop, scroll, scene, fleet, hud, sketches, get tier() { return tier; } };
+  window.__lab = { data, loop, scroll, scene, fleet, hud, sketches, get lightbox() { return lightbox; }, get tier() { return tier; } };
 }
 
 main();
