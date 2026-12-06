@@ -9,7 +9,8 @@
 // abelian group). Adding the same axiom is always the same direction, so the
 // "+commutative" arrows are all parallel. A marker walks the chain
 // magma -> semigroup -> monoid -> group -> abelian group.
-// (Definitions: https://en.wikipedia.org/wiki/Algebraic_structure#Group-like_structures )
+// (Definitions, table "Group-like structures":
+// https://en.wikipedia.org/wiki/Magma_(algebra)#Classification_by_properties )
 import { cycle, span, ease, lerp, dot, arrow, label, ink, glow, noGlow } from './kit.js';
 
 const NAMES = ['magma', 'semigroup', 'monoid', 'group'];
