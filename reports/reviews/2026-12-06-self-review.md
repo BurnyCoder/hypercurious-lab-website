@@ -1,6 +1,6 @@
 # Review of the site against its own claims
 
-Date: 2026-12-06. Scope: the whole repository at the commit that adds this file. Method: every claim the README makes was re-checked from scratch, with the commands or measurements named below. One machine was used: Windows 11, Chrome (headless), NVIDIA GeForce RTX 5070 Laptop GPU.
+Date: 2026-12-06, with the check of the deployed site added on 2026-12-07. Scope: the whole repository at the commit that adds this file. Method: every claim the README makes was re-checked from scratch, with the commands or measurements named below. One machine was used: Windows 11, Chrome (headless), NVIDIA GeForce RTX 5070 Laptop GPU.
 
 ## Checks and results
 
@@ -11,7 +11,7 @@ Date: 2026-12-06. Scope: the whole repository at the commit that adds this file.
 | Figures are the repository's own, pinned, with the README's captions | `npm test` (`tests/readme.test.js`) | Pass |
 | All tests | `npm test` | 231 of 231 pass |
 | Every outbound link on the page resolves | HTTP request to each of the 56 distinct link targets in `dist/index.html` | All answered 200 |
-| Every URL cited in a code comment resolves | HTTP request to each of 81 URLs, plus a check that the cited fragment exists | All answered 200; two fragments were wrong and were corrected (below) |
+| Every URL cited in code comments, the README and the docs resolves | HTTP request to each of the 95 URLs, plus a check that the cited fragment exists | All answered 200; two fragments were wrong and were corrected (below) |
 | Hologram viewer works from the keyboard | Chromium: Enter on the button, Tab six times, Right arrow, Escape | Focus moves into the dialog, stays inside, the arrow steps the figure, Escape closes it and focus returns to the button |
 | Paused and reduced-motion mode | Pause, then scroll to a platform not yet seen; read its canvas twice, 3 s apart | The backdrop is drawn once and does not change; the platform still flies in |
 | Medium and low tiers | `?quality=medium`, `?quality=low` | Both render; fleet and bloom follow `TIERS`; no console errors |
@@ -21,6 +21,7 @@ Date: 2026-12-06. Scope: the whole repository at the commit that adds this file.
 | Structure for assistive technology | Read from the DOM | `lang` set; one `h1`, twenty `h2`; skip link; one `main`; no link or button without a name; no image without `alt`; decorative canvases hidden |
 | Frame times, high tier, 1440 x 900 | `npm run capture:screenshots` (intervals between animation frames over 4 s) | Median 16.7 ms, 95th percentile at most 17.1 ms, longest 23.3 ms, at rest and while scrolling; the tier was not lowered |
 | No console errors | Same run | None |
+| The deployed site works (checked 2026-12-07, after the last deploy) | The same headless run against the GitHub Pages address, and a request for every asset the page refers to | Twenty platforms; all 39 asset addresses served, the link-preview picture included; the hologram viewer shows its figure; no console errors; frame times as above |
 
 ## Problems found in this pass, and what was done
 

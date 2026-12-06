@@ -77,7 +77,7 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 | What is shown | Where it comes from | What guarantees it |
 |---|---|---|
-| Hero lines and project descriptions | [`content/source.md`](content/source.md), the owner's text exactly as supplied | `tests/content.test.js` rebuilds the page text from the source and the list of fixes and compares them sentence by sentence |
+| Hero lines and project descriptions | [`content/source.md`](content/source.md), the owner's text exactly as supplied | `tests/content.test.js` checks that parsing loses no characters and that undoing the fixes gives back the source; `tests/render-html.test.js` checks that the rendered and the built page contain exactly that text, in order |
 | Typo fixes | [`content/corrections.js`](content/corrections.js): one `from → to` entry per fix | each `from` must occur exactly once in the source, so a stale entry fails the tests |
 | “From the README” paragraphs under the shorter descriptions | exact quotes of each project's README ([`content/topups.js`](content/topups.js)), saved at a pinned commit in [`content/snapshots/`](content/snapshots/) | `tests/readme.test.js` checks every quote against its snapshot and the snapshot's fingerprint |
 | Hologram figures and their captions | image files of each repository at the same pinned commit; captions are the README's own alt text | `tests/readme.test.js` checks sources, commits and captions |
