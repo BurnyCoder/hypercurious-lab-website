@@ -20,6 +20,7 @@ export const TIERS = {
     bloom: true, // post-processing glow
     pixelRatioCap: 1.5, // WebGL buffer scale
     robots: 14, // flying robots
+    glyphs: 110, // drifting maths symbols
     collisionTracks: 26, // particle tracks per collision
   },
   medium: {
@@ -28,6 +29,7 @@ export const TIERS = {
     bloom: false,
     pixelRatioCap: 1.25,
     robots: 9,
+    glyphs: 70,
     collisionTracks: 18,
   },
   low: {
@@ -36,6 +38,7 @@ export const TIERS = {
     bloom: false,
     pixelRatioCap: 1,
     robots: 6,
+    glyphs: 40,
     collisionTracks: 12,
   },
 };
