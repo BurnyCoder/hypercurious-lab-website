@@ -39,9 +39,7 @@ html:has(.holo[open]) {
 .holo__frame {
   position: relative;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 0.75rem;
-  max-height: calc(100dvh - 5rem);
   padding: 0.9rem 1rem 1rem;
   border: 1px solid var(--accent-dim);
   border-radius: 14px;
@@ -117,14 +115,13 @@ html:has(.holo[open]) {
 /* --- Figure ----------------------------------------------------------------- */
 .holo__figure {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
   gap: 0.65rem;
-  min-height: 0; /* lets the grid row shrink so the image scales to fit */
   margin: 0;
 }
 .holo__screen {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 8rem;
   overflow: hidden;
   border-radius: 8px;
@@ -133,11 +130,15 @@ html:has(.holo[open]) {
 }
 .holo__image {
   display: block;
-  /* Scale down to fit, never up, keeping the figure's proportions. */
+  /* Scale down to fit, never up, keeping the figure's proportions. The height
+     limit is the viewport less the room the title bar, caption and controls
+     need (about 15rem), so even a tall figure fits without scrolling. It is
+     given in viewport units because a percentage of an auto-height parent
+     would not resolve. */
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: min(68dvh, 100%);
+  max-height: max(8rem, calc(100dvh - 15rem));
   object-fit: contain;
 }
 /* While the image is on its way: a soft sweep of light. */
