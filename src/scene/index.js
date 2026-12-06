@@ -120,8 +120,10 @@ export function createScene({ canvas, settings, stations }) {
   const pointer = { x: 0, y: 0 }; // eased, -1..1
   const pointerTarget = { x: 0, y: 0 }; // latest raw value
 
-  // --- Extra per-frame updaters added by other modules (beams, robots, ...) ------
+  // --- Extra per-frame updaters added by other modules (the robot fleet) ---------
   const updaters = [];
+  /** What updaters are told about the current frame, besides dt and time. */
+  const frame = { camera, progress: 0, pointer: pointerTarget };
 
   let lastProgress = -1;
   let currentTime = 0; // animation time of the latest frame, for events fired between frames
@@ -142,9 +144,14 @@ export function createScene({ canvas, settings, stations }) {
     camera,
     renderer,
     collider,
-    /** Register an object with update(dt, time) to be advanced every frame. */
+    /**
+     * Register something to draw and advance with the scene.
+     * @param {{object?: THREE.Object3D, update:(dt:number, time:number, frame:object)=>void}} updater
+     */
     addUpdater(updater) {
+      if (updater.object) scene.add(updater.object);
       updaters.push(updater);
+      needsRender = true;
     },
     /** Called with the running total whenever a collision fires. */
     setCollisionListener(listener) {
@@ -227,7 +234,9 @@ export function createScene({ canvas, settings, stations }) {
       collider.update(time);
       beams.update(dt, time);
       collisions.update(dt, time);
-      for (const updater of updaters) updater.update(dt, time);
+      // Extra updaters also get the camera, the flight progress and the raw pointer.
+      frame.progress = progress;
+      for (const updater of updaters) updater.update(dt, time, frame);
 
       if (composer) composer.render();
       else renderer.render(scene, camera);
