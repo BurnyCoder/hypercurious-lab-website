@@ -98,7 +98,7 @@ a {
   height: 100vh;
   /* Large-viewport height: constant while the mobile URL bar slides in and
      out, so the WebGL buffer is not reallocated on every scroll gesture.
-     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/length#large */
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/length#large_viewport_units */
   height: 100lvh;
   z-index: 0;
   overflow: hidden;

@@ -10,8 +10,8 @@
 //                   -> ring map and ship marker (src/hud)
 //                   -> platform bob and rig parallax (src/platforms)
 //                   -> backdrop sketches of the platforms in view (src/sketches)
-// Outside the loop: the hologram viewer (src/lightbox) opens on a button click.
 //                   -> camera pose, robots, scene render (src/scene, src/robots)
+// Outside the loop: the hologram viewer (src/lightbox) opens on a button click.
 
 // Self-hosted variable fonts (no third-party font requests).
 // Source: https://fontsource.org/docs/getting-started/variable

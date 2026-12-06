@@ -1,0 +1,178 @@
+# Hypercurious Lab website
+
+The website of **Hypercurious Lab** (“Studying the science of AI”): twenty research projects, each on its own flying platform, orbiting a particle collider the size of a galaxy.
+
+**Live site: <https://burnycoder.github.io/hypercurious-lab-website/>**
+
+[![The hero: the lab's name floating over a spiral galaxy that is encircled by a glowing collider ring, with flying robots](docs/images/hero.webp)](https://burnycoder.github.io/hypercurious-lab-website/)
+
+| A project platform | The same on a phone |
+|---|---|
+| ![Platform 3: the project text on the left, an animated ring of seven clusters on the right, the collider behind](docs/images/platform-topology.webp) | <img src="docs/images/phone-platform.webp" alt="Platform 3 on a phone: the animated backdrop above the text" width="260"> |
+
+| Another platform, text on the right | A “project hologram”: a real figure from the project's repository |
+|---|---|
+| ![Platform 12 with a chain of three judges drawn beside the text](docs/images/platform-verifier.webp) | ![The hologram viewer showing an architecture diagram with its caption and a link to the source file](docs/images/hologram.webp) |
+
+These pictures are screenshots of the real page, made by `npm run capture:screenshots`.
+
+## What it is
+
+**In plain words.** One long page. Scrolling flies a camera along a ring-shaped particle accelerator that surrounds a galaxy. Along the way you pass twenty platforms; each one carries the description of one research project, a small looping animation that sketches the idea of the project, and buttons that lead to its code, its live demo and its real figures. Robots of twelve different shapes fly around; they look at the pointer and do a barrel roll when clicked.
+
+**In technical terms.** A static single page built with [Vite](https://vite.dev/). All text is rendered into `index.html` at build time, so it is real, selectable, indexable HTML that works without JavaScript. On top of that, three optional layers are added in the browser:
+
+1. a fixed [three.js](https://threejs.org/) WebGL scene (galaxy particles, instanced collider ring, counter-rotating beams, collision sprays, robot fleet, bloom) whose camera follows the scroll position;
+2. the platforms themselves: HTML and CSS hulls that fly in, bob and tilt;
+3. one 2D canvas per platform that draws a schematic animation of the project.
+
+## Features
+
+- **Scroll-driven flight** along the collider, with native scrolling (nothing is hijacked) and a ring-shaped map that shows where you are and jumps to any platform.
+- **Twenty platforms**, alternating left and right, each in its own colour, each with a hand-coded animated backdrop.
+- **Project holograms**: figures taken from each project's repository at a pinned commit, shown unmodified with the caption the repository gives them and a link to the source file.
+- **A fleet of twelve robot body plans** (jellyfish, manta, serpent, armillary gyro, dragonfly, squid, maple-seed monocopter, tensegrity, origami crane, brittle star, blimp with a claw, reconfiguring cube swarm), built from primitives in code. No downloaded models.
+- **Text you can trust**: the owner's text is shown as supplied, with typos fixed and nothing else changed; every fix is listed in one file, and tests compare the page against the original.
+- **Fallbacks**: three quality tiers chosen per device (and lowered automatically if frames get slow), a pause-motion button, a still scene for visitors who prefer reduced motion, and a CSS starfield when WebGL is unavailable.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph build["Build time (Node)"]
+    source["content/source.md<br/>owner's text, as supplied"] --> load["build/load-content.js"]
+    fixes["content/corrections.js<br/>list of typo fixes"] --> load
+    meta["content/projects.js<br/>links, colours, figure paths"] --> load
+    topups["content/topups.js<br/>exact README quotes"] --> load
+    figures["content/figures.json<br/>figure manifest"] --> load
+    load --> render["build/render-html.js"] --> html["index.html<br/>all text as real HTML"]
+  end
+  subgraph browser["In the browser"]
+    html --> main["src/main.js"]
+    main --> quality["core/quality.js<br/>quality tier"]
+    main --> loop["core/loop.js<br/>the one frame loop"]
+    loop --> scroll["core/scroll.js<br/>scroll → flight progress"]
+    scroll --> scene["scene/*<br/>galaxy, collider, beams, collisions"]
+    scroll --> hud["hud/hud.js<br/>ring map, counter, pause"]
+    loop --> robots["robots/*<br/>fleet of 12 body plans"]
+    loop --> platforms["platforms/platforms.js<br/>fly-in, bob, tilt"]
+    loop --> sketches["sketches/*<br/>20 animated backdrops"]
+    main --> lightbox["lightbox/lightbox.js<br/>hologram viewer"]
+  end
+```
+
+**What happens when the page opens**
+
+1. The browser shows `index.html`: hero, twenty project articles, navigation. Everything readable is already there.
+2. `src/main.js` picks a quality tier from what the device reports (screen width, pointer type, CPU cores, memory).
+3. The 3D code is loaded with a dynamic import. If WebGL starts, the galaxy fades in and replaces the CSS starfield; if not, the starfield stays.
+4. One `requestAnimationFrame` loop runs everything. Each frame it reads the scroll position, turns it into a “flight progress” number, and passes that to the camera, the ring map, the platforms, the robots and the backdrops.
+5. When a platform takes focus, the collider fires a collision in that platform's colour.
+6. Backdrop canvases are only allocated near the viewport and released when far away.
+7. A click on “Project hologram” opens a native `<dialog>` with the project's figures.
+
+More detail: [docs/architecture.md](docs/architecture.md).
+
+## Where the words and pictures come from
+
+| What is shown | Where it comes from | What guarantees it |
+|---|---|---|
+| Hero lines and project descriptions | [`content/source.md`](content/source.md), the owner's text exactly as supplied | `tests/content.test.js` rebuilds the page text from the source and the list of fixes and compares them sentence by sentence |
+| Typo fixes | [`content/corrections.js`](content/corrections.js): one `from → to` entry per fix | each `from` must occur exactly once in the source, so a stale entry fails the tests |
+| “From the README” paragraphs under the shorter descriptions | exact quotes of each project's README ([`content/topups.js`](content/topups.js)), saved at a pinned commit in [`content/snapshots/`](content/snapshots/) | `tests/readme.test.js` checks every quote against its snapshot and the snapshot's fingerprint |
+| Hologram figures and their captions | image files of each repository at the same pinned commit; captions are the README's own alt text | `tests/readme.test.js` checks sources, commits and captions |
+| Labels and playful one-liners | [`content/microcopy.js`](content/microcopy.js) | kept apart from the owner's text; never states anything about results |
+| Animated backdrops | hand-coded in [`src/sketches/`](src/sketches/) | schematic only: they plot no data and show no numbers |
+
+Results quoted from a README are quoted as that README states them, including negative results and caveats.
+
+How to change text, add a project or refresh the README material: [docs/content-pipeline.md](docs/content-pipeline.md).
+
+## Getting started
+
+Requires [Node.js](https://nodejs.org/) 24 (see `.nvmrc`).
+
+```bash
+git clone https://github.com/BurnyCoder/hypercurious-lab-website.git
+cd hypercurious-lab-website
+npm ci
+npm run dev        # http://localhost:5173/hypercurious-lab-website/
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server with live reload (editing `content/source.md` reloads the page too) |
+| `npm test` | All tests: content and provenance checks, unit tests, smoke tests of every backdrop and robot |
+| `npm run build` | Static site in `dist/` |
+| `npm run preview` | Serves `dist/` locally |
+| `npm run fetch:snapshots` | Saves each project's README at its current commit (needs the [GitHub CLI](https://cli.github.com/), signed in) |
+| `npm run fetch:figures` | Downloads the listed figures at the pinned commits and converts them to WebP |
+| `npm run capture:screenshots` | Re-takes the README screenshots and the link-preview card and prints frame times (needs Chrome and a running `npm run dev`) |
+
+**Useful while looking at the site**
+
+- `?quality=high`, `?quality=medium` or `?quality=low` in the address pins a quality tier.
+- The “Pause motion” button stops all decorative motion; scrolling still works.
+
+## Deployment
+
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): install, test, build, publish `dist/` to GitHub Pages. Pull requests run the same test and build without publishing. The site is served from `/hypercurious-lab-website/`, which is why the base path is set in `vite.config.js` and checked by `tests/config.test.js`.
+
+## Technologies
+
+| Technology | Used for |
+|---|---|
+| [Vite](https://vite.dev/) | Development server, build, and the build-time content plugin |
+| [three.js](https://threejs.org/) | The WebGL scene: galaxy, collider, beams, collisions, robots, bloom |
+| Canvas 2D | The twenty animated backdrops |
+| HTML and CSS | Platforms, heads-up display, hologram viewer (`<dialog>`), fallback starfield |
+| [Vitest](https://vitest.dev/) with [jsdom](https://github.com/jsdom/jsdom) | Tests |
+| [Fontsource](https://fontsource.org/) | Self-hosted fonts: Unbounded, Atkinson Hyperlegible Next, JetBrains Mono |
+| [sharp](https://sharp.pixelplumbing.com/) | Converting figures and screenshots (scripts only, not part of the site) |
+| GitHub Actions and GitHub Pages | Test, build and hosting |
+
+## Project layout
+
+```
+index.html              shell; the content is injected at build time
+content/                the owner's text, the list of fixes, per-project data, README quotes and snapshots
+build/                  content loading and HTML rendering (pure functions) and the Vite plugin
+src/main.js             entry: starts each layer in its own phase
+src/core/               frame loop, scroll tracking, quality tiers, colour helpers
+src/scene/              galaxy, collider ring, beams, collisions, camera path
+src/robots/             twelve body plans, behaviours, the fleet
+src/platforms/          platform motion
+src/sketches/           the twenty backdrops, their shared drawing kit and runner
+src/hud/                ring map, collision counter, pause button
+src/lightbox/           hologram viewer
+src/styles/             CSS
+scripts/                README snapshots, figures, screenshots
+tests/                  tests
+docs/                   architecture and content notes, README images
+reports/reviews/        review of the site against its own claims
+```
+
+## Sources this builds on
+
+- Galaxy made of points with additive blending: the technique taught in [Three.js Journey, “Animated Galaxy”](https://threejs-journey.com/lessons/animated-galaxy).
+- Glow: the bloom pass from the [three.js post-processing example](https://threejs.org/examples/#webgl_postprocessing_unreal_bloom).
+- The look of the collider and of the collision sprays follows how CERN describes the [Large Hadron Collider](https://home.cern/science/accelerators/large-hadron-collider) and [how a detector works](https://home.cern/science/experiments/how-detector-works). It is decoration, not a physics simulation.
+- Colours are defined in OKLCH ([Björn Ottosson's Oklab](https://bottosson.github.io/posts/oklab/)).
+- Deployment follows [Vite's guide for GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages).
+
+Further sources are cited in comments next to the code that uses them.
+
+## Checked, and not checked
+
+A review of the site against its own claims, with the measurements behind this section, is in [reports/reviews/](reports/reviews/).
+
+- Checked: every outbound link resolves; keyboard use of the hologram viewer; pause and reduced-motion behaviour; the medium and low tiers; the page without WebGL; no sideways scrolling at phone width; text contrast; frame times on one desktop machine.
+- Not checked: speed on a real phone or on integrated graphics, browsers other than Chromium, and use with a real screen reader.
+
+## To do
+
+- [ ] Measure frame times on a real phone and on a laptop with integrated graphics; adjust the tiers if needed.
+- [ ] Test in Firefox and Safari.
+- [ ] Test with a screen reader.
+- [ ] Choose a licence for the repository.
+- [ ] Refresh the README snapshots and figures when the projects change (`npm run fetch:snapshots`, then review `content/topups.js`, then `npm run fetch:figures`).
