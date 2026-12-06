@@ -1,0 +1,271 @@
+/* src/styles/lightbox.css — the "hologram" viewer (src/lightbox/lightbox.js).
+ *
+ * Global context: a modal <dialog> that projects a project's real figure. The
+ * figure itself is shown untouched on its own (usually white) background;
+ * everything "holographic" is around it: a glowing frame in the project's
+ * colour, a cone of light underneath, and a short materialise animation.
+ * Source for <dialog> and ::backdrop:
+ * https://developer.mozilla.org/en-US/docs/Web/CSS/::backdrop
+ */
+.holo {
+  /* The project's colours, from the --hue the script sets on the dialog. */
+  --hue: 190;
+  --accent: oklch(0.86 0.13 var(--hue));
+  --accent-strong: oklch(0.78 0.19 var(--hue));
+  --accent-dim: oklch(0.56 0.13 var(--hue));
+  --accent-deep: oklch(0.27 0.08 var(--hue));
+
+  /* A modal dialog is centred by the browser; only its size and look are set. */
+  width: min(72rem, calc(100vw - 2 * var(--gutter)));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  overflow: visible; /* the cone of light hangs below the frame */
+  color: var(--ink);
+  background: transparent;
+}
+.holo::backdrop {
+  /* Dim the page; a plain colour, because blurring a WebGL page is costly. */
+  background: rgb(3 2 12 / 0.82);
+}
+/* The page behind must not scroll while the viewer is open.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/:has */
+html:has(.holo[open]) {
+  overflow: hidden;
+}
+
+/* --- Frame ------------------------------------------------------------------ */
+.holo__frame {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  max-height: calc(100dvh - 5rem);
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--accent-dim);
+  border-radius: 14px;
+  background: linear-gradient(180deg, oklch(0.2 0.06 var(--hue) / 0.96), rgb(8 6 26 / 0.97));
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 0 42px oklch(0.78 0.19 var(--hue) / 0.35),
+    inset 0 0 28px oklch(0.78 0.19 var(--hue) / 0.12);
+}
+/* Corner brackets, like a targeting frame. */
+.holo__frame::before,
+.holo__frame::after {
+  content: '';
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+.holo__frame::before {
+  top: -5px;
+  left: -5px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 8px;
+}
+.holo__frame::after {
+  right: -5px;
+  bottom: -5px;
+  border-top: 0;
+  border-left: 0;
+  border-bottom-right-radius: 8px;
+}
+
+.holo__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.holo__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.holo__close,
+.holo__step {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  /* At least 44 px: a comfortable touch target.
+     Source: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html */
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--accent-dim);
+  border-radius: 50%;
+  font: 600 1.25rem/1 var(--font-mono);
+  color: var(--accent);
+  background: rgb(8 6 26 / 0.7);
+  cursor: pointer;
+}
+.holo__close:hover,
+.holo__close:focus-visible,
+.holo__step:hover,
+.holo__step:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-deep);
+}
+
+/* --- Figure ----------------------------------------------------------------- */
+.holo__figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  min-height: 0; /* lets the grid row shrink so the image scales to fit */
+  margin: 0;
+}
+.holo__screen {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  overflow: hidden;
+  border-radius: 8px;
+  /* Shown behind images with transparent areas, and while loading. */
+  background: #fff;
+}
+.holo__image {
+  display: block;
+  /* Scale down to fit, never up, keeping the figure's proportions. */
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(68dvh, 100%);
+  object-fit: contain;
+}
+/* While the image is on its way: a soft sweep of light. */
+.holo__screen.is-loading {
+  background: linear-gradient(100deg, #e9e9f2 30%, #fff 50%, #e9e9f2 70%) 0 0 / 300% 100%;
+  animation: holo-loading 1.2s linear infinite;
+}
+.holo__screen.is-loading .holo__image {
+  opacity: 0;
+}
+@keyframes holo-loading {
+  to {
+    background-position: -300% 0;
+  }
+}
+
+.holo__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.holo__text {
+  flex: 1 1 24rem;
+  /* A very long alt text scrolls instead of pushing the figure off screen. */
+  max-height: 4.4em;
+  overflow: auto;
+}
+.holo__source {
+  flex: none;
+  font: 600 0.75rem/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.holo__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.holo__nav[hidden] {
+  display: none;
+}
+.holo__count {
+  min-width: 3.5rem;
+  text-align: center;
+  font: 600 0.8rem/1 var(--font-mono);
+  color: var(--ink-soft);
+}
+
+/* --- Cone of light under the frame ------------------------------------------ */
+.holo__cone {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: min(60%, 34rem);
+  height: 2.6rem;
+  translate: -50% 0;
+  /* A trapezoid: wide where it meets the frame, narrow at the projector. */
+  clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%);
+  background: linear-gradient(180deg, oklch(0.78 0.19 var(--hue) / 0.45), transparent);
+  pointer-events: none;
+}
+
+/* --- Materialise ------------------------------------------------------------ */
+/* The frame unfolds from a bright horizontal line, like a projector warming up. */
+.holo[open] .holo__frame {
+  animation: holo-open 0.42s var(--ease-out) both;
+}
+.holo[open] .holo__cone {
+  animation: holo-cone 0.6s var(--ease-out) both;
+}
+@keyframes holo-open {
+  from {
+    opacity: 0;
+    scale: 1 0.04;
+    filter: brightness(2.4);
+  }
+  60% {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
+    filter: none;
+  }
+}
+@keyframes holo-cone {
+  from {
+    opacity: 0;
+    scale: 0.2 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
+  }
+}
+/* No unfolding for visitors who prefer reduced motion or have paused motion.
+   (base.css already shortens every animation in both cases; this removes the
+   brightness flash as well.) */
+@media (prefers-reduced-motion: reduce) {
+  .holo[open] .holo__frame,
+  .holo[open] .holo__cone,
+  .holo__screen.is-loading {
+    animation: none;
+  }
+}
+.motion-paused .holo[open] .holo__frame,
+.motion-paused .holo[open] .holo__cone,
+.motion-paused .holo__screen.is-loading {
+  animation: none;
+}
+
+@media (max-width: 40rem) {
+  .holo {
+    width: calc(100vw - 1rem);
+  }
+  .holo__frame {
+    padding: 0.7rem;
+  }
+  .holo__cone {
+    display: none; /* no room below the frame on a phone */
+  }
+}
