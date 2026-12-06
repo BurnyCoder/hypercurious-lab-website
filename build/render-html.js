@@ -93,7 +93,6 @@ function renderPlatform(project, total, base) {
   return `
   <article class="platform platform--${side}" id="${project.id}" data-index="${project.index}" data-sketch="${escapeHtml(project.sketch)}" style="--hue:${project.hue}" aria-labelledby="${project.id}-title">${renderRig()}
     <div class="platform__deck">
-      <canvas class="platform__sketch" aria-hidden="true"></canvas>
       <div class="platform__body">
         <p class="platform__label" data-microcopy><span class="platform__number">${pad2(project.index)}</span> <span>${escapeHtml(microcopy.dockingBay(project.index, total))}</span></p>
         <h2 class="platform__title" id="${project.id}-title" data-owner-text><a href="${escapeHtml(project.repoUrl)}">${escapeHtml(project.title)}</a></h2>
@@ -102,6 +101,7 @@ function renderPlatform(project, total, base) {
         </div>${renderMore(project)}
         ${renderActions(project, base)}
       </div>
+      <div class="platform__stage" aria-hidden="true"><canvas class="platform__sketch" aria-hidden="true"></canvas></div>
     </div>
   </article>`;
 }

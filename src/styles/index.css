@@ -1,0 +1,7 @@
+/* src/styles/index.css — the single stylesheet entry, imported by src/main.js.
+ * Order matters: tokens first, then base layers, then components. */
+@import './tokens.css';
+@import './base.css';
+@import './hero.css';
+@import './platform.css';
+@import './hud.css';
