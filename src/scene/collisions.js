@@ -5,7 +5,9 @@
 // helices: circles when seen along the beam, the tighter the slower the
 // particle. Event displays of such tracks are the iconic image of a collider,
 // and this module draws stylised ones.
-// (Background: https://cms.cern/detector/bending-particles )
+// (Background: "particles with high momentum travel in almost straight lines,
+//  whereas those with very low momentum move forward in tight spirals",
+//  https://home.cern/science/experiments/how-detector-works )
 //
 // Local explanation:
 //   - A fixed pool of events is preallocated as one THREE.LineSegments object

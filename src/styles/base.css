@@ -118,6 +118,12 @@ a {
   opacity: 1;
 }
 
+/* A robot is under the pointer (set by src/main.js): show that it can be clicked. */
+.robot-hover,
+.robot-hover #flight {
+  cursor: pointer;
+}
+
 #flight {
   position: relative;
   z-index: 1;
