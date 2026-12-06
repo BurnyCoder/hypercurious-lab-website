@@ -1,0 +1,70 @@
+# Test, build and deploy the site to GitHub Pages.
+#
+# Based on Vite's official GitHub Pages workflow:
+#   https://vite.dev/guide/static-deploy.html#github-pages
+# Differences from that template:
+#   - Node comes from .nvmrc (the template's `lts/*` now resolves to a newer
+#     major than the one this project is developed and tested on).
+#   - The test suite runs before the build.
+#   - Pull requests run test + build only; nothing is deployed from a PR.
+name: Deploy to GitHub Pages
+
+on:
+  # Deploy on every push to the default branch.
+  push:
+    branches: [main]
+  # Check pull requests (test + build, no deploy).
+  pull_request:
+  # Allow a manual run from the Actions tab.
+  workflow_dispatch:
+
+# Permissions the GITHUB_TOKEN needs to publish a Pages deployment.
+# Source: https://github.com/actions/deploy-pages#usage
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One run per ref at a time; a newer run replaces an older one.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Fetch the repository contents.
+      - uses: actions/checkout@v7
+      # Install the Node version pinned in .nvmrc and cache npm downloads.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Clean, lockfile-exact install.
+      - run: npm ci
+      # Content, provenance and smoke tests.
+      - run: npm test
+      # Produce the static site in dist/.
+      - run: npm run build
+      # Read the Pages configuration of this repository.
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      # Upload dist/ as the artifact that deploy-pages publishes.
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    # Never deploy from a pull request.
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Publish the uploaded artifact to GitHub Pages.
+      - id: deployment
+        uses: actions/deploy-pages@v5
