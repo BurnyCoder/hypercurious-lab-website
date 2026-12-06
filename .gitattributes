@@ -1,0 +1,7 @@
+# Keep every text file LF on all platforms so content and snapshot tests compare byte-identical text.
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.woff2 binary
