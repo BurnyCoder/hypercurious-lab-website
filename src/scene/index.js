@@ -19,9 +19,11 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { cameraPose } from './cameraPath.js';
+import { cameraPose, stationAngle } from './cameraPath.js';
 import { createGalaxy, createBackgroundStars, createNebulae } from './galaxy.js';
 import { createCollider } from './collider.js';
+import { createBeams } from './beams.js';
+import { createCollisions } from './collisions.js';
 
 /** Background colour of space; matches --void in src/styles/tokens.css. */
 const VOID_COLOR = 0x05030f;
@@ -61,7 +63,9 @@ export function createScene({ canvas, settings, stations }) {
   const backgroundStars = createBackgroundStars({ count: settings.backgroundStars, pixelRatio });
   const nebulae = createNebulae();
   const collider = createCollider({ stations });
-  scene.add(nebulae.object, backgroundStars.object, galaxy.object, collider.object);
+  const beams = createBeams({ pixelRatio });
+  const collisions = createCollisions({ tracks: settings.collisionTracks, pixelRatio });
+  scene.add(nebulae.object, backgroundStars.object, galaxy.object, collider.object, beams.object, collisions.object);
 
   // Lights for the few lit materials (magnets, robots). The galactic core acts
   // as a warm lamp in the middle; `decay: 0` keeps it from fading over the
@@ -120,6 +124,18 @@ export function createScene({ canvas, settings, stations }) {
   const updaters = [];
 
   let lastProgress = -1;
+  let currentTime = 0; // animation time of the latest frame, for events fired between frames
+  let onCollision = () => {}; // set by the HUD to count collisions
+
+  // Each detector fires on its own irregular schedule (seconds of animation time).
+  const nextFire = collider.detectors.map((_, i) => 1.2 + i * 0.9);
+
+  /** Fire one collision at a ring angle and tell the listener. */
+  function fire(angle, hue) {
+    collisions.spawn(angle, hue, currentTime);
+    onCollision(collisions.count);
+    needsRender = true;
+  }
 
   return {
     scene,
@@ -129,6 +145,21 @@ export function createScene({ canvas, settings, stations }) {
     /** Register an object with update(dt, time) to be advanced every frame. */
     addUpdater(updater) {
       updaters.push(updater);
+    },
+    /** Called with the running total whenever a collision fires. */
+    setCollisionListener(listener) {
+      onCollision = listener;
+    },
+    /**
+     * Fire a collision in a platform's colour where the visitor can see it:
+     * on the ring just ahead of the camera during the lap, otherwise at the
+     * first detector.
+     * @param {number} hue - degrees
+     */
+    collide(hue) {
+      const onLap = lastProgress >= 1 && lastProgress <= stations;
+      const angle = onLap ? stationAngle(lastProgress, stations) + 0.3 : collider.detectors[0].angle;
+      fire(angle, hue);
     },
     /** Pointer position in normalised device coordinates (-1..1, +y up). */
     setPointer(x, y) {
@@ -145,6 +176,8 @@ export function createScene({ canvas, settings, stations }) {
       renderer.setPixelRatio(pixelRatio);
       if (composer) composer.setPixelRatio(pixelRatio);
       galaxy.setPixelRatio(pixelRatio);
+      beams.setPixelRatio(pixelRatio);
+      collisions.setPixelRatio(pixelRatio);
       // Draw only the first N stars; the buffers are in random order within the arms.
       galaxy.object.geometry.setDrawRange(0, Math.min(next.stars, galaxy.object.geometry.attributes.position.count));
       setBloom(next.bloom);
@@ -180,8 +213,20 @@ export function createScene({ canvas, settings, stations }) {
       camera.translateY(pointer.y * 1.5); // and up axis
       camera.lookAt(lookTarget);
 
+      currentTime = time;
+      // Periodic collisions at the detectors (only while time is running).
+      if (dt > 0) {
+        collider.detectors.forEach((detector, i) => {
+          if (time < nextFire[i]) return;
+          fire(detector.angle, detector.hue);
+          nextFire[i] = time + 3 + Math.random() * 4.5;
+        });
+      }
+
       galaxy.update(time);
       collider.update(time);
+      beams.update(dt, time);
+      collisions.update(dt, time);
       for (const updater of updaters) updater.update(dt, time);
 
       if (composer) composer.render();

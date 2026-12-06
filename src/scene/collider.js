@@ -11,13 +11,14 @@
 // per copy. Source: https://threejs.org/docs/#api/en/objects/InstancedMesh
 import * as THREE from 'three';
 import { RING_RADIUS, ringPoint, ringTangent, stationAngle } from './cameraPath.js';
+import { oklchToLinearRgb } from '../core/color.js';
 
 /** Number of magnets around the ring. */
 const MAGNETS = 168;
 /** Stations (1-based platform numbers) that have a detector: four, a quarter turn apart. */
 export const DETECTOR_STATIONS = [1, 6, 11, 16];
-/** Detector colours (sRGB hex): one per interaction point. */
-const DETECTOR_COLORS = ['#5ef2ff', '#ff5fd2', '#ffc857', '#9d7bff'];
+/** Detector hues in degrees (cyan, magenta, amber, violet): one per interaction point. */
+const DETECTOR_HUES = [200, 345, 85, 295];
 
 /** World-up axis and reusable temporaries (avoid allocating in loops). */
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
@@ -111,10 +112,12 @@ function createMagnets() {
 /**
  * One barrel detector: a cage of glowing ribs and bars around the beam, glassy
  * tracker shells inside, and end-cap rings. Its local Z axis is the beam axis.
- * @param {string} color - sRGB hex
+ * @param {number} hue - colour in degrees
  * @returns {{object: THREE.Group, cage: THREE.Group}} `cage` spins slowly
  */
-function createDetector(color) {
+function createDetector(hue) {
+  // Same lightness and chroma for every detector, so the four differ only in hue.
+  const color = new THREE.Color().setRGB(...oklchToLinearRgb(0.82, 0.17, hue));
   const object = new THREE.Group();
   const cage = new THREE.Group(); // the part that rotates around the beam
   const glow = new THREE.MeshBasicMaterial({ color });
@@ -179,7 +182,7 @@ function createDetector(color) {
  * Build the whole collider.
  * @param {object} [options]
  * @param {number} [options.stations] - stations on the ring (for detector placement)
- * @returns {{object: THREE.Group, detectors: {angle:number, color:string}[], update:(time:number)=>void}}
+ * @returns {{object: THREE.Group, detectors: {angle:number, hue:number}[], update:(time:number)=>void}}
  */
 export function createCollider({ stations } = {}) {
   const object = new THREE.Group();
@@ -188,13 +191,13 @@ export function createCollider({ stations } = {}) {
   const cages = [];
   const detectors = DETECTOR_STATIONS.map((station, i) => {
     const angle = stationAngle(station, stations);
-    const color = DETECTOR_COLORS[i % DETECTOR_COLORS.length];
-    const detector = createDetector(color);
+    const hue = DETECTOR_HUES[i % DETECTOR_HUES.length];
+    const detector = createDetector(hue);
     // Place the detector on the ring with its local Z along the beam.
     detector.object.applyMatrix4(ringMatrix(angle, Z_AXIS));
     object.add(detector.object);
     cages.push(detector.cage);
-    return { angle, color };
+    return { angle, hue };
   });
 
   return {

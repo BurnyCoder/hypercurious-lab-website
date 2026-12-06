@@ -76,7 +76,14 @@ async function main() {
     return null;
   });
 
-  const scroll = createScrollTracker({ hero, platforms });
+  const scroll = createScrollTracker({
+    hero,
+    platforms,
+    // A platform took focus: celebrate with a collision in its colour.
+    onFocus(index) {
+      if (scene && index >= 1 && !loop.paused) scene.collide(data.projects[index - 1].hue);
+    },
+  });
 
   if (scene) {
     // Pointer position in normalised device coordinates for camera parallax.
