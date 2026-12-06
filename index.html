@@ -1,16 +1,50 @@
 <!doctype html>
+<!--
+  index.html: the shell of the Hypercurious Lab website.
+
+  The three "@inject" markers below are replaced at build time by
+  build/content-plugin.js with HTML rendered from content/source.md, so the
+  served page contains every sentence without needing JavaScript.
+
+  Layers, back to front:
+    #space   fixed full-viewport backdrop: WebGL galaxy collider (or CSS starfield fallback)
+    #flight  the scrolling page: hero + 20 project platforms + footer
+    .hud     fixed heads-up display: ring-map navigation, counters, motion toggle
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hypercurious Lab</title>
-    <meta name="description" content="Hypercurious Lab: studying the science of AI." />
+    <meta name="description" content="Hypercurious Lab: studying the science of AI. Twenty research projects on flying platforms around a galaxy-sized particle collider." />
+    <meta name="theme-color" content="#05030f" />
+    <meta property="og:title" content="Hypercurious Lab" />
+    <meta property="og:description" content="Studying the science of AI" />
+    <meta property="og:type" content="website" />
   </head>
   <body>
-    <main>
-      <h1>Hypercurious Lab</h1>
-      <p>Studying the science of AI</p>
+    <a class="skip-link" href="#flight">Skip to the projects</a>
+
+    <!-- Backdrop: purely decorative, hidden from assistive technology. -->
+    <div id="space" aria-hidden="true">
+      <div class="starfield"></div>
+      <canvas id="collider"></canvas>
+    </div>
+
+    <!-- Heads-up display. -->
+    <header class="hud">
+      <nav class="ringmap" aria-label="Platforms">
+        <!-- @inject:nav -->
+      </nav>
+    </header>
+
+    <!-- The scrolling page. -->
+    <main id="flight">
+      <!-- @inject:main -->
     </main>
+
+    <!-- Run-time data for client code (platform colours, backdrop ids, figures). -->
+    <script type="application/json" id="site-data"><!-- @inject:data --></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
