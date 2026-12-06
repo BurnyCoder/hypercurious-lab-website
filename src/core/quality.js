@@ -76,12 +76,14 @@ export function lowerTier(tier) {
  *
  * @param {object} options
  * @param {()=>void} options.onSlow - called when a downgrade is warranted
- * @param {number} [options.budgetMs=30] - average frame time that counts as too slow (~33 fps)
+ * @param {number} [options.budgetMs=40] - average frame time that counts as too slow (25 fps).
+ *   Deliberately above 33.3 ms: a screen or power-saving mode that limits
+ *   animation to 30 frames per second is not an overloaded device.
  * @param {number} [options.windowFrames=90] - frames per averaging window
  * @param {number} [options.strikes=2] - consecutive slow windows required
  * @param {number} [options.ignoreAboveMs=250] - frames longer than this are skipped
  */
-export function createFrameMonitor({ onSlow, budgetMs = 30, windowFrames = 90, strikes = 2, ignoreAboveMs = 250 }) {
+export function createFrameMonitor({ onSlow, budgetMs = 40, windowFrames = 90, strikes = 2, ignoreAboveMs = 250 }) {
   let sum = 0; // total ms in the current window
   let frames = 0; // frames in the current window
   let slowWindows = 0; // consecutive slow windows so far

@@ -138,6 +138,15 @@ describe('quality tiers', () => {
     expect(onSlow).toHaveBeenCalledTimes(1);
   });
 
+  it('does not treat a steady 30 frames per second as slow', () => {
+    const onSlow = vi.fn();
+    const monitor = createFrameMonitor({ onSlow }); // default budget
+    for (let i = 0; i < 2000; i += 1) monitor.sample(1000 / 30);
+    expect(onSlow).not.toHaveBeenCalled();
+    for (let i = 0; i < 2000; i += 1) monitor.sample(1000 / 20); // 20 fps is slow
+    expect(onSlow).toHaveBeenCalled();
+  });
+
   it('ignores frames so long they cannot be rendering cost', () => {
     const onSlow = vi.fn();
     const monitor = createFrameMonitor({ onSlow, windowFrames: 5, strikes: 1 });
