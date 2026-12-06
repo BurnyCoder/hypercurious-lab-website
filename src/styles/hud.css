@@ -104,3 +104,153 @@
     display: none;
   }
 }
+
+/* --- Live parts, added by src/hud/hud.js ------------------------------------- */
+
+/* The ship: a bright marker that travels round the ring with the scroll
+   position. --turn is the fraction of a full turn (0 = first platform). */
+.ringmap__ship {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transform: rotate(calc(var(--turn, 0) * 1turn)) translateY(calc(var(--radius) * -1 - 0.62rem));
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.ringmap__ship.is-flying {
+  opacity: 1;
+}
+/* A small arrowhead pointing at the ring. */
+.ringmap__ship::before {
+  content: '';
+  position: absolute;
+  left: -0.32rem;
+  top: -0.3rem;
+  border: 0.32rem solid transparent;
+  border-top: 0.5rem solid #fff;
+  border-bottom: 0;
+  filter: drop-shadow(0 0 0.35rem var(--cyan));
+}
+
+/* Collision counter in the middle of the map. */
+.ringmap__count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0 1.9rem;
+  text-align: center;
+  pointer-events: none;
+  color: var(--ink-dim);
+  font: 500 0.5rem / 1.25 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ringmap__count b {
+  color: var(--cyan);
+  font: 700 1.25rem / 1 var(--font-display);
+  letter-spacing: 0;
+  /* Fixed-width digits, so the number does not wobble as it counts. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ping: a line of whimsy that appears above the ring map now and then. */
+.hud__ping {
+  position: absolute;
+  right: clamp(0.6rem, 2vw, 1.6rem);
+  bottom: calc(clamp(0.6rem, 2vw, 1.6rem) + 9.2rem);
+  max-width: min(20rem, 70vw);
+  padding: 0.45em 0.9em;
+  border: 1px solid rgb(94 242 255 / 0.4);
+  border-radius: 999px 999px 0.3rem 999px;
+  background: rgb(5 3 15 / 0.78);
+  color: var(--cyan);
+  font: 500 0.7rem var(--font-mono);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  translate: 0 0.6rem;
+  transition:
+    opacity 0.4s,
+    translate 0.4s var(--ease-out);
+}
+.hud__ping::before {
+  content: '\25CF\00a0'; /* a dot and a non-breaking space */
+  color: var(--magenta);
+}
+.hud__ping.is-on {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Pause / resume motion. */
+.hud__pause {
+  position: absolute;
+  top: clamp(0.6rem, 2vw, 1.2rem);
+  right: clamp(0.6rem, 2vw, 1.6rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.5em 0.95em;
+  border: 1px solid rgb(244 251 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(5 3 15 / 0.6);
+  color: var(--ink-soft);
+  font: 500 0.68rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.hud__pause:hover,
+.hud__pause:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+/* Icon: two bars (pause) that become a triangle (play) when pressed. */
+.hud__pause-icon {
+  width: 0.62rem;
+  height: 0.7rem;
+  border-inline: 0.2rem solid currentColor;
+}
+.hud__pause[aria-pressed='true'] .hud__pause-icon {
+  width: 0;
+  height: 0;
+  border-block: 0.35rem solid transparent;
+  border-inline: 0;
+  border-left: 0.6rem solid currentColor;
+}
+
+@media (max-width: 54rem) {
+  .ringmap__count {
+    padding: 0 1.3rem;
+    font-size: 0.4rem;
+  }
+  .ringmap__count b {
+    font-size: 1rem;
+  }
+  .hud__ping {
+    bottom: calc(clamp(0.6rem, 2vw, 1.6rem) + 6.9rem);
+  }
+  /* Icon only on small screens; the label stays available to screen readers. */
+  .hud__pause span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 26rem), (max-height: 30rem) {
+  .hud__ping {
+    display: none;
+  }
+}

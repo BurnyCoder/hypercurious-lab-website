@@ -7,7 +7,9 @@
 //
 // Data flow per frame (one shared loop, src/core/loop.js):
 //   scroll position -> flight progress (src/core/scroll.js)
-//                   -> camera pose + scene render (src/scene)
+//                   -> ring map and ship marker (src/hud)
+//                   -> platform bob and rig parallax (src/platforms)
+//                   -> camera pose, robots, scene render (src/scene, src/robots)
 
 // Self-hosted variable fonts (no third-party font requests).
 // Source: https://fontsource.org/docs/getting-started/variable
@@ -21,6 +23,8 @@ import './styles/index.css';
 import { createLoop } from './core/loop.js';
 import { createScrollTracker } from './core/scroll.js';
 import { detectTier, lowerTier, createFrameMonitor, TIERS } from './core/quality.js';
+import { createPlatforms } from './platforms/platforms.js';
+import { createHud } from './hud/hud.js';
 
 const root = document.documentElement;
 
@@ -116,13 +120,10 @@ async function main() {
   const data = readSiteData();
   const hero = document.querySelector('.hero');
   const platforms = [...document.querySelectorAll('.platform')];
-
-  // Visitors who prefer reduced motion get a still scene that only follows scroll.
-  // Source: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const loop = createLoop();
-  loop.setPaused(reducedMotion.matches);
-  reducedMotion.addEventListener('change', (event) => loop.setPaused(event.matches));
+
+  // Phase: platform motion (fly-in, bob, rig parallax) and the floating title letters.
+  const craft = createPlatforms({ platforms, heroTitle: document.getElementById('lab-name') });
 
   const pinned = pinnedQuality();
   let tier = pinned ?? detectQuality();
@@ -140,23 +141,55 @@ async function main() {
   /** The decks the probe robot inspects: one per platform. */
   const decks = platforms.map((platform) => platform.querySelector('.platform__deck'));
 
+  // Phase: heads-up display (live ring map, collision counter, pause button).
+  const hud = createHud({
+    hud: document.querySelector('.hud'),
+    stations: platforms.length,
+    onPauseToggle: (paused) => setMotionPaused(paused),
+  });
+  if (scene) scene.setCollisionListener((count) => hud.collision(count));
+
+  /**
+   * The one switch for all decorative motion: the WebGL scene and robots (the
+   * loop's clock stops), CSS animations (.motion-paused) and the button's label.
+   */
+  function setMotionPaused(paused) {
+    loop.setPaused(paused);
+    root.classList.toggle('motion-paused', paused);
+    hud.setPaused(paused);
+    scene?.invalidate(); // redraw once in the new state
+  }
+  // Visitors who prefer reduced motion start paused: a still scene that only
+  // follows scroll. They can still press the button to turn motion on.
+  // Source: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  setMotionPaused(reducedMotion.matches);
+  reducedMotion.addEventListener('change', (event) => setMotionPaused(event.matches));
+
   const scroll = createScrollTracker({
     hero,
     platforms,
-    // A platform took focus: celebrate with a collision in its colour.
     onFocus(index) {
+      craft.setFocus(index);
+      // A platform took focus: celebrate with a collision in its colour.
       if (scene && index >= 1 && !loop.paused) scene.collide(data.projects[index - 1].hue);
     },
   });
 
-  if (scene) {
-    // Pointer position in normalised device coordinates for camera parallax.
-    window.addEventListener(
-      'pointermove',
-      (event) => scene.setPointer((event.clientX / window.innerWidth) * 2 - 1, -((event.clientY / window.innerHeight) * 2 - 1)),
-      { passive: true },
-    );
+  // Pointer position in normalised device coordinates (-1..1, +y up), shared
+  // by the camera parallax and the platform rigs.
+  const pointer = { x: 0, y: 0 };
+  window.addEventListener(
+    'pointermove',
+    (event) => {
+      pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -((event.clientY / window.innerHeight) * 2 - 1);
+      scene?.setPointer(pointer.x, pointer.y);
+    },
+    { passive: true },
+  );
 
+  if (scene) {
     // Step down a quality tier if frames are consistently slow.
     const monitor = createFrameMonitor({
       onSlow() {
@@ -173,9 +206,13 @@ async function main() {
     });
   }
 
-  // The single per-frame task: read scroll, then draw.
+  // The single per-frame task: read scroll, then move and draw everything.
+  const motionState = { lag: 0, pointer };
   loop.add((dt, time, realDt) => {
     scroll.update(realDt, loop.paused);
+    hud.update(scroll.progress, scroll.focus);
+    motionState.lag = scroll.lag;
+    craft.update(dt, time, motionState);
     // Tell the probe robot where the platform in view is (one layout read per frame).
     if (fleet) fleet.setFocus(screenBox(decks[scroll.focus - 1]));
     if (scene) scene.update(dt, time, scroll.progress);
@@ -183,7 +220,7 @@ async function main() {
   loop.start();
 
   // Exposed for debugging in the browser console and for visual checks.
-  window.__lab = { data, loop, scroll, scene, fleet, get tier() { return tier; } };
+  window.__lab = { data, loop, scroll, scene, fleet, hud, get tier() { return tier; } };
 }
 
 main();
