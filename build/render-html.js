@@ -57,13 +57,16 @@ function renderRig() {
     </div>`;
 }
 
-/** The README top-up block of a platform, or an empty string when there is none. */
+/**
+ * The README top-up block of a platform, or an empty string when there is none.
+ * Its label links to the README at the commit the sentences were taken from.
+ */
 function renderMore(project) {
   if (!project.more.length) return '';
   const paragraphs = project.more.map((item) => `<p>${escapeHtml(item.text)}</p>`).join('\n          ');
   return `
         <div class="platform__more">
-          <p class="platform__more-label" data-microcopy><a href="${escapeHtml(project.repoUrl)}#readme">${escapeHtml(microcopy.fromReadme)}</a></p>
+          <p class="platform__more-label" data-microcopy><a href="${escapeHtml(project.readmeUrl ?? `${project.repoUrl}#readme`)}">${escapeHtml(microcopy.fromReadme)}</a></p>
           <div data-readme-text>
           ${paragraphs}
           </div>
@@ -157,9 +160,9 @@ export function renderSiteData(content, { base }) {
       sketch: p.sketch,
       figures: p.figures.map((f) => ({
         src: `${base}figures/${f.file}`, // site-internal URL, base-prefixed by hand
-        alt: f.alt,
-        caption: f.caption,
-        kind: f.kind,
+        // The README's own alt text; a neutral label when the README has none.
+        alt: f.alt ?? microcopy.figureAlt(p.title),
+        caption: f.alt, // shown under the figure; null when the README has no alt text
         width: f.width,
         height: f.height,
         source: f.source, // link to the original file on GitHub at the pinned commit

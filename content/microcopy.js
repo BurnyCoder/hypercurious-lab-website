@@ -32,6 +32,10 @@ export const microcopy = {
   hologramSource: 'Source file on GitHub',
   hologramPrev: 'Previous figure',
   hologramNext: 'Next figure',
+  hologramNav: 'Figures of this project',
+  hologramCount: (n, total) => `${n} / ${total}`,
+  // Alt text for a figure whose README gives it none: says where it is from, nothing more.
+  figureAlt: (title) => `Figure from the repository of “${title}”`,
 
   // Occasional pings from the detectors. Pure whimsy, no facts.
   pings: [
