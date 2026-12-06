@@ -117,7 +117,9 @@ function createMagnets() {
  */
 function createDetector(hue) {
   // Same lightness and chroma for every detector, so the four differ only in hue.
-  const color = new THREE.Color().setRGB(...oklchToLinearRgb(0.82, 0.17, hue));
+  // Dimmed: the camera flies right past these, and at full strength the bloom
+  // pass would turn a nearby cage into a white-out.
+  const color = new THREE.Color().setRGB(...oklchToLinearRgb(0.82, 0.17, hue)).multiplyScalar(0.6);
   const object = new THREE.Group();
   const cage = new THREE.Group(); // the part that rotates around the beam
   const glow = new THREE.MeshBasicMaterial({ color });

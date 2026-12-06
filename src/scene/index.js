@@ -24,6 +24,7 @@ import { createGalaxy, createBackgroundStars, createNebulae } from './galaxy.js'
 import { createCollider } from './collider.js';
 import { createBeams } from './beams.js';
 import { createCollisions } from './collisions.js';
+import { createGlyphs } from './glyphs.js';
 
 /** Background colour of space; matches --void in src/styles/tokens.css. */
 const VOID_COLOR = 0x05030f;
@@ -66,6 +67,9 @@ export function createScene({ canvas, settings, stations }) {
   const beams = createBeams({ pixelRatio });
   const collisions = createCollisions({ tracks: settings.collisionTracks, pixelRatio });
   scene.add(nebulae.object, backgroundStars.object, galaxy.object, collider.object, beams.object, collisions.object);
+  // Maths-glyph asteroids (null where no canvas is available to draw them).
+  const glyphs = createGlyphs({ count: settings.glyphs, pixelRatio });
+  if (glyphs) scene.add(glyphs.object);
 
   // Lights for the few lit materials (magnets, robots). The galactic core acts
   // as a warm lamp in the middle; `decay: 0` keeps it from fading over the
@@ -185,6 +189,8 @@ export function createScene({ canvas, settings, stations }) {
       galaxy.setPixelRatio(pixelRatio);
       beams.setPixelRatio(pixelRatio);
       collisions.setPixelRatio(pixelRatio);
+      glyphs?.setPixelRatio(pixelRatio);
+      glyphs?.object.geometry.setDrawRange(0, next.glyphs);
       // Draw only the first N stars; the buffers are in random order within the arms.
       galaxy.object.geometry.setDrawRange(0, Math.min(next.stars, galaxy.object.geometry.attributes.position.count));
       setBloom(next.bloom);
@@ -234,6 +240,7 @@ export function createScene({ canvas, settings, stations }) {
       collider.update(time);
       beams.update(dt, time);
       collisions.update(dt, time);
+      glyphs?.update(time);
       // Extra updaters also get the camera, the flight progress and the raw pointer.
       frame.progress = progress;
       for (const updater of updaters) updater.update(dt, time, frame);
