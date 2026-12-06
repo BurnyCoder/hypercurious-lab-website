@@ -1,0 +1,122 @@
+{
+  "ai-ml-scientist-researcher-agents-md": {
+    "path": "README.md",
+    "sha": "1462c2fcf2d56b8e144b03186ac51120cb9810aa",
+    "sha256": "fd89fd7d6cb18b2e852eb42c298de242fe178440686c77400047b4c921f2fe96",
+    "url": "https://github.com/BurnyCoder/ai-ml-scientist-researcher-agents-md/blob/1462c2fcf2d56b8e144b03186ac51120cb9810aa/README.md"
+  },
+  "auto-but-actually-fact-checker-evaluator": {
+    "path": "README.md",
+    "sha": "473f8db472fef23c522dbe671defa7ab04cc610b",
+    "sha256": "c6dfc8448e6b8e6bdd820e19727f74b313dbce76f7fe724ecdaecefca7cde1e5",
+    "url": "https://github.com/BurnyCoder/auto-but-actually-fact-checker-evaluator/blob/473f8db472fef23c522dbe671defa7ab04cc610b/README.md"
+  },
+  "auto-eureka-scientist-agent-harness": {
+    "path": "README.md",
+    "sha": "2b75f149c98db0daca5dd1c90dbdc64e599d268e",
+    "sha256": "f01812955972c77e5f27870d080424ebb39f8959f333039c35a7331de2da354c",
+    "url": "https://github.com/BurnyCoder/auto-eureka-scientist-agent-harness/blob/2b75f149c98db0daca5dd1c90dbdc64e599d268e/README.md"
+  },
+  "auto-fact-checker-of-websites-apps": {
+    "path": "README.md",
+    "sha": "57da32a23104eb3ae8e23e742f902be7f73f4247",
+    "sha256": "a86b05f5b2de0d5c338e327c297a5cb0612a324ad49cb90687b3b37c925f5ae0",
+    "url": "https://github.com/BurnyCoder/auto-fact-checker-of-websites-apps/blob/57da32a23104eb3ae8e23e742f902be7f73f4247/README.md"
+  },
+  "circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas": {
+    "path": "README.md",
+    "sha": "6bd40b535be585ddbcbb317f418383ed36a7a4d5",
+    "sha256": "60aef3d47c41fd8af419e3764097ea19e10f3f93fd9ac99caf4fcdf8cea66bba",
+    "url": "https://github.com/BurnyCoder/circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas/blob/6bd40b535be585ddbcbb317f418383ed36a7a4d5/README.md"
+  },
+  "deep-work-jarvis-waifu-supervisor": {
+    "path": "README.md",
+    "sha": "b5d4f54d8f5d78c0210058027ab2bdc1f67b151b",
+    "sha256": "ed7e745ca71d1c6938de53b80881da7ab413512713849f02bdbdebf477ead740",
+    "url": "https://github.com/BurnyCoder/deep-work-jarvis-waifu-supervisor/blob/b5d4f54d8f5d78c0210058027ab2bdc1f67b151b/README.md"
+  },
+  "explanatory-power-reinforcement-learning-llm-as-a-judge": {
+    "path": "README.md",
+    "sha": "589660532448d6e2e3556642c6d8b5f38f7d6e89",
+    "sha256": "a458dbccd11706371426b1684c1bfa7ff4cf95ba88f194e98b7243cc43db127a",
+    "url": "https://github.com/BurnyCoder/explanatory-power-reinforcement-learning-llm-as-a-judge/blob/589660532448d6e2e3556642c6d8b5f38f7d6e89/README.md"
+  },
+  "general-physics-attention-residuals-transformer": {
+    "path": "README.md",
+    "sha": "6d3109955ac821a6ee1a0640b3f033023d86b91b",
+    "sha256": "198f678dc3a12901986a3f832809c99b9db7d7aad232da92a95d2c0959a8b6c7",
+    "url": "https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/6d3109955ac821a6ee1a0640b3f033023d86b91b/README.md"
+  },
+  "geometry-of-representations-of-mathematics-in-llms": {
+    "path": "README.md",
+    "sha": "c24ba69deb4e529b4e7286830b6191951fd0e9a9",
+    "sha256": "541a4a4ae5fdc0af43d7ea3f1b4aa57488ea03c45ddbc6e0e080c0c8800eb02e",
+    "url": "https://github.com/BurnyCoder/geometry-of-representations-of-mathematics-in-llms/blob/c24ba69deb4e529b4e7286830b6191951fd0e9a9/README.md"
+  },
+  "occams-razor-reinforcement-learning-llm-as-a-judge": {
+    "path": "README.md",
+    "sha": "e89d734a5e4d2ebd656b0a5b280a93196f9bcc1d",
+    "sha256": "c4ebd6571b694492d433bd8006d8ac830ecfe809aedb380f734b1399af2f55e6",
+    "url": "https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/e89d734a5e4d2ebd656b0a5b280a93196f9bcc1d/README.md"
+  },
+  "phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability": {
+    "path": "README.md",
+    "sha": "9325fd51de9492d7e2f1b913fd30e2a84f6bc6bc",
+    "sha256": "ea25d8a98583b4c020bcd2523206d0fc92aae6cd2cac9d560a8d96b6c57abd80",
+    "url": "https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/9325fd51de9492d7e2f1b913fd30e2a84f6bc6bc/README.md"
+  },
+  "quantum-gravity-bench": {
+    "path": "README.md",
+    "sha": "c4ceda9bb2c0fdc9afb7476b1415cda190407dde",
+    "sha256": "802832c3a4e507db921e7654724d8a2dfb6333e941650283066846ae6210186a",
+    "url": "https://github.com/BurnyCoder/quantum-gravity-bench/blob/c4ceda9bb2c0fdc9afb7476b1415cda190407dde/README.md"
+  },
+  "reinforcement-learning-in-trackmania-like-racing-game": {
+    "path": "README.md",
+    "sha": "3ddfb2ea14d4f782a64dcae3e084dc61e6a846a9",
+    "sha256": "974ad564737fae1ca4e172b366617b0a5f403d1694043ea3645eff5ada3dbd10",
+    "url": "https://github.com/BurnyCoder/reinforcement-learning-in-trackmania-like-racing-game/blob/3ddfb2ea14d4f782a64dcae3e084dc61e6a846a9/README.md"
+  },
+  "reinforcement-learning-locomotion-steering-vectors": {
+    "path": "README.md",
+    "sha": "c3b97a71c514ad5bdb590b3a87541a99be5c44dc",
+    "sha256": "d5d0ed41e61a8edb29c06ad073e4b7eab959b8ecc24a2201a62242e78907b78c",
+    "url": "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/c3b97a71c514ad5bdb590b3a87541a99be5c44dc/README.md"
+  },
+  "top-ai-papers-visualized-alphaxiv": {
+    "path": "README.md",
+    "sha": "876acb57ef74850551fdbc01aadc20f62bf789ee",
+    "sha256": "33b3e06cea925b35f9e99ec79bd190a4120531d5e9f7b65f25480d16b36370d6",
+    "url": "https://github.com/BurnyCoder/top-ai-papers-visualized-alphaxiv/blob/876acb57ef74850551fdbc01aadc20f62bf789ee/README.md"
+  },
+  "topology-of-neural-geometry-in-llm-mechanistic-interpretability": {
+    "path": "README.md",
+    "sha": "6a964435c9924024f5ee8949dd7787a3a64bdab5",
+    "sha256": "c6746dbe42e92c54646cfa4bf7db069ac651483db555ac5f414bb4d4e738feb6",
+    "url": "https://github.com/BurnyCoder/topology-of-neural-geometry-in-llm-mechanistic-interpretability/blob/6a964435c9924024f5ee8949dd7787a3a64bdab5/README.md"
+  },
+  "training-facts-into-llms": {
+    "path": "README.md",
+    "sha": "539dc05725928ffd5521ebf951538880010e96d6",
+    "sha256": "2e2c9a79bdd3e7a1c434d0f79ae44297e7b95e80a8c374cbd49300d4ee831db1",
+    "url": "https://github.com/BurnyCoder/training-facts-into-llms/blob/539dc05725928ffd5521ebf951538880010e96d6/README.md"
+  },
+  "truth-through-multi-agentic-good-faith-disagreement": {
+    "path": "README.md",
+    "sha": "e8fe8b8543652b954dbec4ed818c0e4e248dff47",
+    "sha256": "7bfe61433565aa1e4f9617539c731822c5c80e10ab4fa09abf3028b41ae7fb91",
+    "url": "https://github.com/BurnyCoder/truth-through-multi-agentic-good-faith-disagreement/blob/e8fe8b8543652b954dbec4ed818c0e4e248dff47/README.md"
+  },
+  "verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations": {
+    "path": "README.md",
+    "sha": "9f53cfabbd87901d68c9f63a9ba1874616a2b490",
+    "sha256": "2bf32f7aee0c1ae6451b2334a8b907621f77e7ba907c2632ca42b3dd356fde83",
+    "url": "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/9f53cfabbd87901d68c9f63a9ba1874616a2b490/README.md"
+  },
+  "verifying-verifier-of-verifier-llm-reinforcement-learning": {
+    "path": "README.md",
+    "sha": "4b0a8de96b6c7cb8a875d698ceb7a217883c2b40",
+    "sha256": "949c67cb01b66426005f83be4f34d90be2520de4fce3b2e4a4f46d512b3fd2be",
+    "url": "https://github.com/BurnyCoder/verifying-verifier-of-verifier-llm-reinforcement-learning/blob/4b0a8de96b6c7cb8a875d698ceb7a217883c2b40/README.md"
+  }
+}
