@@ -1,0 +1,106 @@
+/* src/styles/hud.css — the heads-up display that floats over the page.
+ *
+ * Global context: the HUD's centrepiece is the "ring map": a miniature of the
+ * collider ring with one dot per platform. The dots are plain in-page anchors
+ * rendered at build time (build/render-html.js), so navigation works without
+ * JavaScript; src/hud adds the live parts (active dot, beam marker, counter).
+ *
+ * Local explanation: each <li> sets --i (its index) inline and inherits --n
+ * (the count) from the list. Rotating the item by i/n of a turn and then
+ * moving it outwards places the dots evenly on a circle with no JavaScript.
+ */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none; /* only the HUD's own controls take clicks */
+}
+
+.ringmap {
+  --size: 8.6rem; /* diameter of the map */
+  --radius: 3.55rem; /* distance of the dots from the centre */
+  position: absolute;
+  right: clamp(0.6rem, 2vw, 1.6rem);
+  bottom: clamp(0.6rem, 2vw, 1.6rem);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  pointer-events: auto;
+  background: radial-gradient(circle, rgb(5 3 15 / 0.82) 0 58%, rgb(5 3 15 / 0.35) 72%, transparent 76%);
+}
+/* The ring itself: the beam pipe. */
+.ringmap::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - var(--radius));
+  border-radius: 50%;
+  border: 1px solid rgb(94 242 255 / 0.35);
+  box-shadow:
+    0 0 0.8rem rgb(94 242 255 / 0.25),
+    inset 0 0 0.8rem rgb(255 95 210 / 0.15);
+}
+
+.ringmap__dots {
+  position: absolute;
+  inset: 0;
+}
+.ringmap__dots li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  /* i/n of a full turn, then out to the ring. */
+  transform: rotate(calc(360deg / var(--n) * var(--i))) translateY(calc(var(--radius) * -1));
+}
+.ringmap__dots a {
+  position: absolute;
+  left: -0.5rem;
+  top: -0.5rem;
+  width: 1rem;
+  height: 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+/* The visible dot is smaller than its hit area. */
+.ringmap__dots a::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+.ringmap__dots a:hover::before,
+.ringmap__dots a:focus-visible::before,
+.ringmap__dots li.is-active a::before {
+  background: var(--accent);
+  transform: scale(1.9);
+  box-shadow: 0 0 0.7rem var(--accent-strong);
+}
+/* Platforms already flown past stay lit, dimly. */
+.ringmap__dots li.is-passed a::before {
+  background: var(--accent);
+}
+
+@media (max-width: 54rem) {
+  .ringmap {
+    --size: 6.4rem;
+    --radius: 2.6rem;
+  }
+  .ringmap__dots a::before {
+    width: 0.34rem;
+    height: 0.34rem;
+  }
+}
+
+/* No ring map on very small or very short screens: it would cover the text. */
+@media (max-width: 26rem), (max-height: 30rem) {
+  .ringmap {
+    display: none;
+  }
+}

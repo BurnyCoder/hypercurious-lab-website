@@ -1,0 +1,49 @@
+/* src/styles/tokens.css — design tokens shared by every stylesheet.
+ *
+ * Global context: one palette and one type scale for the whole site, so the
+ * HTML platforms, the 2D backdrops and the WebGL scene all read as one world.
+ * Per-project colour comes from a single number: each platform sets --hue
+ * (degrees) inline, and the accent colours below are derived from it in OKLCH,
+ * a perceptually uniform space, so all 20 hues look equally bright.
+ * Source: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch
+ */
+:root {
+  /* Space */
+  --void: #05030f; /* page background: near-black indigo */
+  --void-2: #0c0826; /* raised surfaces */
+  --void-3: #171040; /* hull metal */
+
+  /* Text */
+  --ink: #eeebff; /* body text */
+  --ink-soft: #c2bcec; /* secondary text */
+  --ink-dim: #8f89c2; /* labels */
+
+  /* Fixed accents used outside platforms (hero, HUD) */
+  --cyan: #5ef2ff;
+  --magenta: #ff5fd2;
+  --amber: #ffc857;
+  --violet: #9d7bff;
+
+  /* Type. The "Variable" family names are defined by the Fontsource packages
+     imported in src/main.js. Source: https://fontsource.org/docs/getting-started/variable */
+  --font-display: 'Unbounded Variable', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Layout */
+  --gutter: clamp(1rem, 4vw, 4rem); /* page side padding */
+  --deck-max: 66rem; /* widest a platform gets */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Accent colours of one platform, derived from its inline --hue. Also applied
+   to ring-map dots, which set --hue the same way. */
+.platform,
+.ringmap__dots li {
+  --accent: oklch(0.86 0.13 var(--hue)); /* light: text, borders */
+  --accent-strong: oklch(0.78 0.19 var(--hue)); /* saturated: glows, flames */
+  --accent-dim: oklch(0.56 0.13 var(--hue)); /* muted: secondary lines */
+  --accent-deep: oklch(0.27 0.08 var(--hue)); /* dark: tinted surfaces */
+}

@@ -1,0 +1,431 @@
+/* src/styles/platform.css — one project on its flying platform.
+ *
+ * Global context: each <article class="platform"> is a hovering craft:
+ *   .platform__rig    decorative hull parts drawn in CSS (under-glow, keel,
+ *                     fins, three thrusters with plasma, mast with beacon)
+ *   .platform__deck   the surface: the project's text beside its animated
+ *                     backdrop (.platform__stage > canvas.platform__sketch)
+ * Colours come from the inline --hue (see tokens.css).
+ *
+ * Legibility rule: the deck is never rotated or scaled at rest, because text
+ * inside a 3D-transformed layer is rasterised as a texture and turns soft.
+ * Depth is suggested by the rig, which src/platforms shifts in parallax.
+ */
+
+/* The fleet: a single column with lots of space between craft, so the scene
+   and the robots show through the gaps. */
+.platforms {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8rem, 26vh, 16rem);
+  padding: 6vh var(--gutter) 22vh;
+}
+
+.platform {
+  position: relative;
+  width: min(100%, var(--deck-max));
+  scroll-margin-top: 10vh; /* leave room above when jumped to from the ring map */
+}
+/* Zig-zag: odd platforms hug the left, even ones the right. */
+.platform--left {
+  margin-inline: 0 auto;
+}
+.platform--right {
+  margin-inline: auto 0;
+}
+
+/* --- Deck ----------------------------------------------------------------- */
+.platform__deck {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); /* text | backdrop */
+  /* Asymmetric corners: two big, two tight, like a machined panel. */
+  border-radius: 2.2rem 0.5rem 2.2rem 0.5rem;
+  border: 1px solid color-mix(in oklch, var(--accent) 55%, transparent);
+  background:
+    /* light bar along the top edge */
+    linear-gradient(180deg, color-mix(in oklch, var(--accent) 16%, transparent), transparent 5.5rem),
+    /* hull plating */
+    linear-gradient(155deg, rgb(17 12 48 / 0.94), rgb(6 4 20 / 0.96));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 0 3rem -0.6rem color-mix(in oklch, var(--accent-strong) 55%, transparent),
+    0 2.2rem 4rem -1.6rem color-mix(in oklch, var(--accent-strong) 60%, transparent);
+  /* `clip` (not `hidden`) trims the canvas to the rounded corners without
+     creating a scroll container, so the sticky canvas below keeps working.
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/overflow#clip */
+  overflow: clip;
+}
+.platform--right .platform__deck {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); /* backdrop | text */
+  border-radius: 0.5rem 2.2rem 0.5rem 2.2rem;
+}
+
+/* Corner brackets: small machined marks in two opposite corners. */
+.platform__deck::before,
+.platform__deck::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--accent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.platform__deck::before {
+  top: 0.7rem;
+  right: 0.7rem;
+  border-left: 0;
+  border-bottom: 0;
+}
+.platform__deck::after {
+  bottom: 0.7rem;
+  left: 0.7rem;
+  border-right: 0;
+  border-top: 0;
+}
+.platform--right .platform__deck::before {
+  right: auto;
+  left: 0.7rem;
+  border-left: 2px solid var(--accent);
+  border-right: 0;
+}
+.platform--right .platform__deck::after {
+  left: auto;
+  right: 0.7rem;
+  border-right: 2px solid var(--accent);
+  border-left: 0;
+}
+
+/* --- Text side -------------------------------------------------------------- */
+.platform__body {
+  position: relative;
+  z-index: 1; /* above the part of the backdrop that slides under the text */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.4rem, 3.2vw, 2.8rem);
+  min-width: 0;
+}
+
+/* "07  Docking bay 7 of 20" */
+.platform__label {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  color: var(--ink-dim);
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.platform__number {
+  padding: 0.25em 0.6em;
+  border-radius: 0.5em 0.15em;
+  background: var(--accent);
+  color: #06040f;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.platform__title {
+  font: 700 clamp(1.2rem, 0.95rem + 1.1vw, 1.75rem) / 1.2 var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.platform__title a {
+  color: var(--accent);
+  text-decoration: none;
+  /* Underline drawn as a background so it can animate in on hover. */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+}
+.platform__title a:hover,
+.platform__title a:focus-visible {
+  background-size: 100% 2px;
+}
+
+.platform__text {
+  display: grid;
+  gap: 0.8em;
+  max-width: 64ch;
+  color: var(--ink);
+}
+
+/* README top-up: same reading size, set off by a thin accent rule. */
+.platform__more {
+  display: grid;
+  gap: 0.6em;
+  max-width: 64ch;
+  padding-left: 1em;
+  border-left: 2px solid var(--accent-dim);
+  color: var(--ink-soft);
+}
+.platform__more > div {
+  display: grid;
+  gap: 0.7em;
+}
+.platform__more-label {
+  font: 500 0.7rem var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.platform__more-label a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.platform__more-label a:hover {
+  text-decoration: underline;
+}
+
+/* --- Buttons ---------------------------------------------------------------- */
+.platform__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.55em 1.05em;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font: 600 0.78rem var(--font-mono);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+/* A small arrow after each button: these all lead somewhere else. */
+.btn::after {
+  content: '\2197'; /* north-east arrow */
+  font-size: 0.95em;
+  transition: transform 0.2s var(--ease-out);
+}
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent);
+  color: #06040f;
+  box-shadow: 0 0 1.4rem -0.2rem var(--accent-strong);
+}
+.btn:hover::after {
+  transform: translate(0.12em, -0.12em);
+}
+/* The hologram button opens a viewer in place, so it gets a different glyph. */
+.btn--holo {
+  border-style: dashed;
+}
+.btn--holo::after {
+  content: '\25C8'; /* diamond containing a diamond */
+}
+
+/* --- Backdrop side ---------------------------------------------------------- */
+.platform__stage {
+  position: relative;
+  min-width: 0;
+  min-height: 20rem;
+}
+.platform--right .platform__stage {
+  order: -1; /* backdrop first (left), text second */
+}
+.platform__sketch {
+  display: block;
+  /* Stays in view while a long text scrolls past. */
+  position: sticky;
+  top: 16vh;
+  /* Wider than its column: the extra 30% slides under the text and fades out. */
+  width: 130%;
+  height: clamp(20rem, 62vh, 30rem);
+  margin-left: -30%;
+  /* Fade the edge that sits under the text.
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%);
+  mask-image: linear-gradient(to right, transparent 0, #000 34%);
+}
+.platform--right .platform__sketch {
+  margin-left: 0;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 34%);
+  mask-image: linear-gradient(to left, transparent 0, #000 34%);
+}
+
+/* --- Rig: the hull, drawn with CSS ------------------------------------------ */
+.platform__rig {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* behind the deck */
+  pointer-events: none;
+}
+.platform__rig > i {
+  position: absolute;
+  display: block;
+}
+
+/* Soft light pooling under the craft. */
+.rig__glow {
+  left: 6%;
+  right: 6%;
+  bottom: -5.5rem;
+  height: 8rem;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in oklch, var(--accent-strong) 50%, transparent), transparent 68%);
+}
+
+/* Keel: a tapered slab under the deck. */
+.rig__keel {
+  left: 5%;
+  right: 5%;
+  bottom: -1.5rem;
+  height: 1.6rem;
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 9% 100%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2.4rem, rgb(0 0 0 / 0.35) 2.4rem 2.5rem),
+    linear-gradient(180deg, var(--void-3), #07051a);
+  border-top: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
+}
+
+/* Side fins. */
+.rig__fin {
+  top: 28%;
+  width: 1.9rem;
+  height: 6.5rem;
+  background: linear-gradient(180deg, var(--accent-deep), #07051a);
+  border: 1px solid color-mix(in oklch, var(--accent) 40%, transparent);
+}
+.rig__fin--a {
+  left: -1.55rem;
+  clip-path: polygon(100% 0, 100% 100%, 0 78%, 0 34%);
+}
+.rig__fin--b {
+  right: -1.55rem;
+  clip-path: polygon(0 0, 0 100%, 100% 78%, 100% 34%);
+}
+
+/* Thrusters: a nozzle with a plasma plume. `--at` is the position along the hull. */
+.rig__thruster {
+  left: var(--at);
+  bottom: -2.5rem;
+  width: 2.4rem;
+  height: 1.1rem;
+  margin-left: -1.2rem;
+  border-radius: 0.2rem 0.2rem 0.7rem 0.7rem;
+  background: linear-gradient(180deg, #2a2160, #0b0824);
+  border: 1px solid color-mix(in oklch, var(--accent) 50%, transparent);
+}
+.rig__thruster > b {
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  width: 1.3rem;
+  height: 4.2rem;
+  margin-left: -0.65rem;
+  border-radius: 50% 50% 50% 50% / 12% 12% 88% 88%;
+  background: linear-gradient(180deg, #fff 0, var(--accent) 22%, color-mix(in oklch, var(--accent-strong) 55%, transparent) 55%, transparent 100%);
+  transform-origin: 50% 0;
+  animation: plasma 0.42s steps(4, end) infinite;
+}
+/* Each thruster flickers out of step with its neighbours. */
+.rig__thruster:nth-of-type(6) > b {
+  animation-delay: -0.13s;
+}
+.rig__thruster:nth-of-type(7) > b {
+  animation-delay: -0.27s;
+}
+@keyframes plasma {
+  0% {
+    transform: scaleY(0.82) scaleX(1);
+    opacity: 0.85;
+  }
+  35% {
+    transform: scaleY(1.12) scaleX(0.9);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.94) scaleX(1.06);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(1.05) scaleX(0.95);
+    opacity: 0.95;
+  }
+}
+
+/* Mast with a blinking beacon. */
+.rig__mast {
+  top: -2.6rem;
+  right: 11%;
+  width: 2px;
+  height: 2.6rem;
+  background: linear-gradient(180deg, var(--accent), transparent);
+}
+.platform--right .rig__mast {
+  right: auto;
+  left: 11%;
+}
+.rig__beacon {
+  position: absolute;
+  top: -0.3rem;
+  left: -0.25rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0.6rem 0.15rem var(--accent-strong),
+    0 0 1.6rem 0.4rem color-mix(in oklch, var(--accent-strong) 50%, transparent);
+  animation: beacon 2.4s ease-in-out infinite;
+}
+@keyframes beacon {
+  0%,
+  55%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  62%,
+  78% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* --- Narrow screens: one column, backdrop as a banner on top ------------------ */
+@media (max-width: 54rem) {
+  .platforms {
+    gap: clamp(6rem, 16vh, 9rem);
+  }
+  .platform--left,
+  .platform--right {
+    margin-inline: auto;
+  }
+  .platform__deck,
+  .platform--right .platform__deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .platform__stage,
+  .platform--right .platform__stage {
+    order: -1;
+    min-height: 0;
+  }
+  .platform__sketch,
+  .platform--right .platform__sketch {
+    position: static;
+    width: 100%;
+    height: 14rem;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  }
+  .platform__body {
+    padding-top: 0.4rem;
+  }
+  /* Fins would stick out past the viewport edge. */
+  .rig__fin {
+    display: none;
+  }
+}
