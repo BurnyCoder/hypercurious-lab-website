@@ -1,0 +1,398 @@
+{
+  "verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations": [
+    {
+      "path": "reports/figures/architecture.png",
+      "file": "01-1-architecture.webp",
+      "width": 1745,
+      "height": 810,
+      "animated": false,
+      "bytes": 54702,
+      "alt": "Pipeline",
+      "source": "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/9f53cfabbd87901d68c9f63a9ba1874616a2b490/reports/figures/architecture.png"
+    },
+    {
+      "path": "reports/figures/ladder_T0.png",
+      "file": "01-2-ladder-t0.webp",
+      "width": 1800,
+      "height": 695,
+      "animated": false,
+      "bytes": 69198,
+      "alt": "Scores per explanation on T0",
+      "source": "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/9f53cfabbd87901d68c9f63a9ba1874616a2b490/reports/figures/ladder_T0.png"
+    }
+  ],
+  "geometry-of-representations-of-mathematics-in-llms": [
+    {
+      "path": "reports/figures/architecture.png",
+      "file": "02-1-architecture.webp",
+      "width": 1800,
+      "height": 819,
+      "animated": false,
+      "bytes": 97190,
+      "alt": "Architecture: inputs and ground truth, prompt templates, the trained model and its random-init twin read at the preregistered depth, the residual stream, the four preregistered tests with their controls and baselines, and the generated reports",
+      "source": "https://github.com/BurnyCoder/geometry-of-representations-of-mathematics-in-llms/blob/c24ba69deb4e529b4e7286830b6191951fd0e9a9/reports/figures/architecture.png"
+    },
+    {
+      "path": "reports/figures/hero.png",
+      "file": "02-2-hero.webp",
+      "width": 1800,
+      "height": 1497,
+      "animated": false,
+      "bytes": 131194,
+      "alt": "At a glance",
+      "source": "https://github.com/BurnyCoder/geometry-of-representations-of-mathematics-in-llms/blob/c24ba69deb4e529b4e7286830b6191951fd0e9a9/reports/figures/hero.png"
+    }
+  ],
+  "topology-of-neural-geometry-in-llm-mechanistic-interpretability": [
+    {
+      "path": "docs/figures/fig_pipeline.png",
+      "file": "03-1-fig-pipeline.webp",
+      "width": 1541,
+      "height": 538,
+      "animated": false,
+      "bytes": 42728,
+      "alt": "Data flow from source clouds to fitted coordinates, persistence, and semantic tests",
+      "source": "https://github.com/BurnyCoder/topology-of-neural-geometry-in-llm-mechanistic-interpretability/blob/6a964435c9924024f5ee8949dd7787a3a64bdab5/docs/figures/fig_pipeline.png"
+    },
+    {
+      "path": "docs/figures/fig_highlights.png",
+      "file": "03-2-fig-highlights.webp",
+      "width": 1773,
+      "height": 1309,
+      "animated": false,
+      "bytes": 155294,
+      "alt": "Selected projected loops in residues, months and hues, and enclosing shells in toy networks",
+      "source": "https://github.com/BurnyCoder/topology-of-neural-geometry-in-llm-mechanistic-interpretability/blob/6a964435c9924024f5ee8949dd7787a3a64bdab5/docs/figures/fig_highlights.png"
+    }
+  ],
+  "training-facts-into-llms": [
+    {
+      "path": "docs/assets/overview-card.svg",
+      "file": "04-1-overview-card.webp",
+      "width": 1800,
+      "height": 1013,
+      "animated": false,
+      "bytes": 170228,
+      "alt": "One-image summary: the setup, final-suite pass rates for every evaluated recipe, what was learned, and the limits of the evidence.",
+      "source": "https://github.com/BurnyCoder/training-facts-into-llms/blob/539dc05725928ffd5521ebf951538880010e96d6/docs/assets/overview-card.svg"
+    },
+    {
+      "path": "docs/assets/results-overview.svg",
+      "file": "04-2-results-overview.webp",
+      "width": 1800,
+      "height": 1095,
+      "animated": false,
+      "bytes": 84088,
+      "alt": "Recall, near-name safety, and common-knowledge results for untouched bases and reviewed recipes; missing tuned evaluations are marked.",
+      "source": "https://github.com/BurnyCoder/training-facts-into-llms/blob/539dc05725928ffd5521ebf951538880010e96d6/docs/assets/results-overview.svg"
+    }
+  ],
+  "reinforcement-learning-locomotion-steering-vectors": [
+    {
+      "path": "reports/ant-publication/figures/architecture.png",
+      "file": "05-1-architecture.webp",
+      "width": 1520,
+      "height": 512,
+      "animated": false,
+      "bytes": 31108,
+      "alt": "Ant activation steering architecture: saved fitting episodes give a contrast vector, the frozen actor adds it after its first ReLU, validation locks the strength, and saved paired evaluations feed the published evidence",
+      "source": "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/c3b97a71c514ad5bdb590b3a87541a99be5c44dc/reports/ant-publication/figures/architecture.png"
+    },
+    {
+      "path": "reports/ant-publication/figures/trajectories.png",
+      "file": "05-2-trajectories.webp",
+      "width": 1600,
+      "height": 720,
+      "animated": false,
+      "bytes": 57768,
+      "alt": "Saved Ant ground-plane trajectories comparing baseline, primary, controls and ablations in separate validation and audit cohorts",
+      "source": "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/c3b97a71c514ad5bdb590b3a87541a99be5c44dc/reports/ant-publication/figures/trajectories.png"
+    }
+  ],
+  "deep-work-jarvis-waifu-supervisor": [
+    {
+      "path": "docs/assets/walkthrough/live-session.png",
+      "file": "06-1-live-session.webp",
+      "width": 1590,
+      "height": 1242,
+      "animated": false,
+      "bytes": 79018,
+      "alt": "Live session is ON for the CSV importer. Monitoring is active and both completed checks are productive.",
+      "source": "https://github.com/BurnyCoder/deep-work-jarvis-waifu-supervisor/blob/b5d4f54d8f5d78c0210058027ab2bdc1f67b151b/docs/assets/walkthrough/live-session.png"
+    },
+    {
+      "path": "docs/assets/walkthrough/csv-progress.png",
+      "file": "06-2-csv-progress.webp",
+      "width": 1260,
+      "height": 624,
+      "animated": false,
+      "bytes": 45122,
+      "alt": "Splitting on commas breaks Rivera, Ana into pieces. The CSV reader keeps the name whole, the check passes, and the productive card explains the change.",
+      "source": "https://github.com/BurnyCoder/deep-work-jarvis-waifu-supervisor/blob/b5d4f54d8f5d78c0210058027ab2bdc1f67b151b/docs/assets/walkthrough/csv-progress.png"
+    }
+  ],
+  "auto-eureka-scientist-agent-harness": [
+    {
+      "path": "docs/images/architecture.png",
+      "file": "08-1-architecture.webp",
+      "width": 1800,
+      "height": 2000,
+      "animated": false,
+      "bytes": 264386,
+      "alt": null,
+      "source": "https://github.com/BurnyCoder/auto-eureka-scientist-agent-harness/blob/2b75f149c98db0daca5dd1c90dbdc64e599d268e/docs/images/architecture.png"
+    },
+    {
+      "path": "reports/figures/luna/figures/accuracy.png",
+      "file": "08-2-accuracy.webp",
+      "width": 1440,
+      "height": 720,
+      "animated": false,
+      "bytes": 33492,
+      "alt": "All recorded Luna scores, including the validation pilot",
+      "source": "https://github.com/BurnyCoder/auto-eureka-scientist-agent-harness/blob/2b75f149c98db0daca5dd1c90dbdc64e599d268e/reports/figures/luna/figures/accuracy.png"
+    }
+  ],
+  "auto-but-actually-fact-checker-evaluator": [
+    {
+      "path": "docs/images/app.png",
+      "file": "09-1-app.webp",
+      "width": 1800,
+      "height": 1546,
+      "animated": false,
+      "bytes": 154614,
+      "alt": "Auto Fact-Checker UI populated with synthetic offline fixture output; input and Overview tab (score tiles and colour-banded claim cards) on the left, settings on the right",
+      "source": "https://github.com/BurnyCoder/auto-but-actually-fact-checker-evaluator/blob/473f8db472fef23c522dbe671defa7ab04cc610b/docs/images/app.png"
+    },
+    {
+      "path": "reports/figures/fig1_balanced_accuracy.png",
+      "file": "09-2-fig1-balanced-accuracy.webp",
+      "width": 1782,
+      "height": 751,
+      "animated": false,
+      "bytes": 38006,
+      "alt": null,
+      "source": "https://github.com/BurnyCoder/auto-but-actually-fact-checker-evaluator/blob/473f8db472fef23c522dbe671defa7ab04cc610b/reports/figures/fig1_balanced_accuracy.png"
+    }
+  ],
+  "auto-fact-checker-of-websites-apps": [
+    {
+      "path": "reports/figures/architecture.png",
+      "file": "10-1-architecture.webp",
+      "width": 1500,
+      "height": 690,
+      "animated": false,
+      "bytes": 30454,
+      "alt": null,
+      "source": "https://github.com/BurnyCoder/auto-fact-checker-of-websites-apps/blob/57da32a23104eb3ae8e23e742f902be7f73f4247/reports/figures/architecture.png"
+    },
+    {
+      "path": "reports/figures/confirmatory_accuracy.png",
+      "file": "10-2-confirmatory-accuracy.webp",
+      "width": 960,
+      "height": 510,
+      "animated": false,
+      "bytes": 16584,
+      "alt": "Accuracy by condition",
+      "source": "https://github.com/BurnyCoder/auto-fact-checker-of-websites-apps/blob/57da32a23104eb3ae8e23e742f902be7f73f4247/reports/figures/confirmatory_accuracy.png"
+    }
+  ],
+  "reinforcement-learning-in-trackmania-like-racing-game": [
+    {
+      "path": "reports/figures/diagram_system.png",
+      "file": "11-1-diagram-system.webp",
+      "width": 1483,
+      "height": 792,
+      "animated": false,
+      "bytes": 71328,
+      "alt": "System overview: seeded, certified tracks feed a batched PyTorch port of the game's car physics, where PPO trains thousands of cars in parallel; the evaluator scores the final checkpoint against the scripted driver; one script turns the result files into every table, figure and report; the browser game runs the same physics and the exported policy",
+      "source": "https://github.com/BurnyCoder/reinforcement-learning-in-trackmania-like-racing-game/blob/3ddfb2ea14d4f782a64dcae3e084dc61e6a846a9/reports/figures/diagram_system.png"
+    },
+    {
+      "path": "reports/figures/summary_social.png",
+      "file": "11-2-summary-social.webp",
+      "width": 1600,
+      "height": 900,
+      "animated": false,
+      "bytes": 95750,
+      "alt": "The whole project in one image: the question, the game, the success-weighted speed of every main configuration on unseen test tracks with 95 % intervals, and what works and what does not",
+      "source": "https://github.com/BurnyCoder/reinforcement-learning-in-trackmania-like-racing-game/blob/3ddfb2ea14d4f782a64dcae3e084dc61e6a846a9/reports/figures/summary_social.png"
+    }
+  ],
+  "verifying-verifier-of-verifier-llm-reinforcement-learning": [
+    {
+      "path": "docs/assets/architecture.png",
+      "file": "12-1-architecture.webp",
+      "width": 1800,
+      "height": 864,
+      "animated": false,
+      "bytes": 92332,
+      "alt": "Training loop: solver, three recursive judges, exact checker, reward rule and GRPO update",
+      "source": "https://github.com/BurnyCoder/verifying-verifier-of-verifier-llm-reinforcement-learning/blob/4b0a8de96b6c7cb8a875d698ceb7a217883c2b40/docs/assets/architecture.png"
+    },
+    {
+      "path": "docs/assets/twitter-summary.png",
+      "file": "12-2-twitter-summary.webp",
+      "width": 1600,
+      "height": 900,
+      "animated": false,
+      "bytes": 71020,
+      "alt": "The study in one image, sized for an X/Twitter post",
+      "source": "https://github.com/BurnyCoder/verifying-verifier-of-verifier-llm-reinforcement-learning/blob/4b0a8de96b6c7cb8a875d698ceb7a217883c2b40/docs/assets/twitter-summary.png"
+    }
+  ],
+  "top-ai-papers-visualized-alphaxiv": [
+    {
+      "path": "reports/figures/architecture.png",
+      "file": "13-1-architecture.webp",
+      "width": 1288,
+      "height": 325,
+      "animated": false,
+      "bytes": 13492,
+      "alt": "Data flow from the likes feed to the displayed map, topics and related papers",
+      "source": "https://github.com/BurnyCoder/top-ai-papers-visualized-alphaxiv/blob/876acb57ef74850551fdbc01aadc20f62bf789ee/reports/figures/architecture.png"
+    },
+    {
+      "path": "reports/experiments/2026-11-30-all/seed-42/social.png",
+      "file": "13-2-social.webp",
+      "width": 1600,
+      "height": 900,
+      "animated": false,
+      "bytes": 87838,
+      "alt": "Full-catalog paper map and display-seed comparison of UMAP, PCA and shuffled positions",
+      "source": "https://github.com/BurnyCoder/top-ai-papers-visualized-alphaxiv/blob/876acb57ef74850551fdbc01aadc20f62bf789ee/reports/experiments/2026-11-30-all/seed-42/social.png"
+    }
+  ],
+  "phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability": [
+    {
+      "path": "reports/figures/architecture.png",
+      "file": "14-1-architecture.webp",
+      "width": 1800,
+      "height": 695,
+      "animated": false,
+      "bytes": 54176,
+      "alt": "architecture",
+      "source": "https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/9325fd51de9492d7e2f1b913fd30e2a84f6bc6bc/reports/figures/architecture.png"
+    },
+    {
+      "path": "reports/figures/overview.png",
+      "file": "14-2-overview.webp",
+      "width": 1800,
+      "height": 1013,
+      "animated": false,
+      "bytes": 113794,
+      "alt": "The study in one image: the triplet test, the pipeline, triplet accuracy of the model and six controls with family-block intervals, and which claims hold",
+      "source": "https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/9325fd51de9492d7e2f1b913fd30e2a84f6bc6bc/reports/figures/overview.png"
+    }
+  ],
+  "circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas": [
+    {
+      "path": "docs/img/explorer-nn.jpg",
+      "file": "15-1-explorer-nn.webp",
+      "width": 800,
+      "height": 457,
+      "animated": false,
+      "bytes": 63382,
+      "alt": "General neural network view: layers colored by the mix of finding types at each depth, with 33 finding thumbnails pinned to their depths",
+      "source": "https://github.com/BurnyCoder/circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas/blob/6bd40b535be585ddbcbb317f418383ed36a7a4d5/docs/img/explorer-nn.jpg"
+    },
+    {
+      "path": "docs/img/grokking-progress.jpg",
+      "file": "15-2-grokking-progress.webp",
+      "width": 800,
+      "height": 457,
+      "animated": false,
+      "bytes": 29626,
+      "alt": "Restricted loss falling before test loss and excluded loss rising during circuit formation, with phase bands",
+      "source": "https://github.com/BurnyCoder/circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas/blob/6bd40b535be585ddbcbb317f418383ed36a7a4d5/docs/img/grokking-progress.jpg"
+    }
+  ],
+  "occams-razor-reinforcement-learning-llm-as-a-judge": [
+    {
+      "path": "site/figures/architecture.png",
+      "file": "16-1-architecture.webp",
+      "width": 1431,
+      "height": 701,
+      "animated": false,
+      "bytes": 37986,
+      "alt": "Research architecture",
+      "source": "https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/e89d734a5e4d2ebd656b0a5b280a93196f9bcc1d/site/figures/architecture.png"
+    },
+    {
+      "path": "site/figures/occam-seed17-pilot.png",
+      "file": "16-2-occam-seed17-pilot.webp",
+      "width": 1600,
+      "height": 960,
+      "animated": false,
+      "bytes": 43910,
+      "alt": "Pilot training accuracy, reward, length and loss",
+      "source": "https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/e89d734a5e4d2ebd656b0a5b280a93196f9bcc1d/site/figures/occam-seed17-pilot.png"
+    }
+  ],
+  "truth-through-multi-agentic-good-faith-disagreement": [
+    {
+      "path": "reports/figures/fig3_pareto_compute.png",
+      "file": "17-1-fig3-pareto-compute.webp",
+      "width": 1800,
+      "height": 680,
+      "animated": false,
+      "bytes": 47186,
+      "alt": "Core N=45 Compute Efficiency Frontier",
+      "source": "https://github.com/BurnyCoder/truth-through-multi-agentic-good-faith-disagreement/blob/e8fe8b8543652b954dbec4ed818c0e4e248dff47/reports/figures/fig3_pareto_compute.png"
+    },
+    {
+      "path": "reports/figures/fig1_track_a_accuracy_brier.png",
+      "file": "17-2-fig1-track-a-accuracy-brier.webp",
+      "width": 1800,
+      "height": 541,
+      "animated": false,
+      "bytes": 47718,
+      "alt": "Core N=45 Track A Accuracy, Top-1 Brier & Multiclass Brier",
+      "source": "https://github.com/BurnyCoder/truth-through-multi-agentic-good-faith-disagreement/blob/e8fe8b8543652b954dbec4ed818c0e4e248dff47/reports/figures/fig1_track_a_accuracy_brier.png"
+    }
+  ],
+  "explanatory-power-reinforcement-learning-llm-as-a-judge": [
+    {
+      "path": "reports/figures/architecture_diagram.png",
+      "file": "19-1-architecture-diagram.webp",
+      "width": 1800,
+      "height": 936,
+      "animated": false,
+      "bytes": 108698,
+      "alt": "EP-GRPO System Architecture",
+      "source": "https://github.com/BurnyCoder/explanatory-power-reinforcement-learning-llm-as-a-judge/blob/589660532448d6e2e3556642c6d8b5f38f7d6e89/reports/figures/architecture_diagram.png"
+    },
+    {
+      "path": "reports/figures/nine_criteria_radar.png",
+      "file": "19-2-nine-criteria-radar.webp",
+      "width": 1553,
+      "height": 1500,
+      "animated": false,
+      "bytes": 91362,
+      "alt": "9-Criterion Explanatory Power Radar Profile",
+      "source": "https://github.com/BurnyCoder/explanatory-power-reinforcement-learning-llm-as-a-judge/blob/589660532448d6e2e3556642c6d8b5f38f7d6e89/reports/figures/nine_criteria_radar.png"
+    }
+  ],
+  "general-physics-attention-residuals-transformer": [
+    {
+      "path": "assets/architecture.svg",
+      "file": "20-1-architecture.webp",
+      "width": 1800,
+      "height": 540,
+      "animated": false,
+      "bytes": 50794,
+      "alt": "Architecture and controlled comparison",
+      "source": "https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/6d3109955ac821a6ee1a0640b3f033023d86b91b/assets/architecture.svg"
+    },
+    {
+      "path": "reports/animations/trained_radiative_flow.gif",
+      "file": "20-2-trained-radiative-flow.webp",
+      "width": 720,
+      "height": 390,
+      "animated": true,
+      "bytes": 166226,
+      "alt": "Animated radiative density: truth, persistence, GPhyT without Attention Residuals, Block, Full, and Uniform Block",
+      "source": "https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/6d3109955ac821a6ee1a0640b3f033023d86b91b/reports/animations/trained_radiative_flow.gif"
+    }
+  ]
+}
