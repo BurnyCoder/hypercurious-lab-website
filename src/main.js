@@ -9,6 +9,7 @@
 //   scroll position -> flight progress (src/core/scroll.js)
 //                   -> ring map and ship marker (src/hud)
 //                   -> platform bob and rig parallax (src/platforms)
+//                   -> backdrop sketches of the platforms in view (src/sketches)
 //                   -> camera pose, robots, scene render (src/scene, src/robots)
 
 // Self-hosted variable fonts (no third-party font requests).
@@ -98,6 +99,31 @@ async function initRobots(scene, tier, stations) {
 }
 
 /**
+ * Phase: the animated backdrop behind each platform's text. The sketches are
+ * loaded with a dynamic import, like the 3D code, so they never delay the text.
+ * @param {Element[]} platforms - the platform articles, in page order
+ * @param {{hue:number}[]} projects - site data for the same platforms
+ * @param {number} pixelRatio - canvas buffer pixels per CSS pixel
+ * @returns {Promise<{update:(dt:number, time:number)=>void}>} sketch runner
+ */
+async function initSketches(platforms, projects, pixelRatio) {
+  const [{ createSketchRunner }, { SKETCHES }] = await Promise.all([
+    import('./sketches/runner.js'),
+    import('./sketches/index.js'),
+  ]);
+  const items = platforms
+    .map((platform, index) => ({
+      canvas: platform.querySelector('.platform__sketch'),
+      sketch: platform.dataset.sketch, // id written by build/render-html.js
+      hue: projects[index].hue,
+      // .platform--left has its text on the left and the backdrop on the right.
+      textSide: platform.classList.contains('platform--left') ? 'left' : 'right',
+    }))
+    .filter((item) => item.canvas);
+  return createSketchRunner({ items, registry: SKETCHES, pixelRatio });
+}
+
+/**
  * Where an element is on screen, in normalised device coordinates (-1..1, +y
  * up), or null if it is outside the viewport.
  * @param {Element|undefined} element
@@ -138,6 +164,15 @@ async function main() {
         return null;
       })
     : null;
+  // Phase: animated backdrops. Their canvases are as sharp as the 3D scene is
+  // allowed to be on this device (the tier's cap), never sharper than the screen.
+  // Source: https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+  const sketchPixelRatio = Math.min(window.devicePixelRatio || 1, TIERS[tier].pixelRatioCap);
+  const sketches = await initSketches(platforms, data.projects, sketchPixelRatio).catch((error) => {
+    console.warn('Hypercurious Lab: the animated backdrops could not start.', error);
+    return null;
+  });
+
   /** The decks the probe robot inspects: one per platform. */
   const decks = platforms.map((platform) => platform.querySelector('.platform__deck'));
 
@@ -213,6 +248,7 @@ async function main() {
     hud.update(scroll.progress, scroll.focus);
     motionState.lag = scroll.lag;
     craft.update(dt, time, motionState);
+    if (sketches) sketches.update(dt, time);
     // Tell the probe robot where the platform in view is (one layout read per frame).
     if (fleet) fleet.setFocus(screenBox(decks[scroll.focus - 1]));
     if (scene) scene.update(dt, time, scroll.progress);
@@ -220,7 +256,7 @@ async function main() {
   loop.start();
 
   // Exposed for debugging in the browser console and for visual checks.
-  window.__lab = { data, loop, scroll, scene, fleet, hud, get tier() { return tier; } };
+  window.__lab = { data, loop, scroll, scene, fleet, hud, sketches, get tier() { return tier; } };
 }
 
 main();
