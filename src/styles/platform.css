@@ -212,6 +212,11 @@
 /* A small arrow after each button: these all lead somewhere else. */
 .btn::after {
   content: '\2197'; /* north-east arrow */
+  /* Decoration: the second form gives the glyph an empty text alternative, so
+     a screen reader does not read it out. Browsers that do not know that form
+     ignore the line and keep the one above.
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/content#alternative_text_string_counter_attr */
+  content: '\2197' / '';
   font-size: 0.95em;
   transition: transform 0.2s var(--ease-out);
 }
@@ -230,6 +235,7 @@
 }
 .btn--holo::after {
   content: '\25C8'; /* diamond containing a diamond */
+  content: '\25C8' / ''; /* decoration, as above */
 }
 
 /* --- Backdrop side ---------------------------------------------------------- */

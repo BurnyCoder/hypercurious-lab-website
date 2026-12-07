@@ -34,6 +34,7 @@ These pictures are screenshots of the real page, made by `npm run capture:screen
 - **A fleet of twelve robot body plans** (jellyfish, manta, serpent, armillary gyro, dragonfly, squid, maple-seed monocopter, tensegrity, origami crane, brittle star, blimp with a claw, reconfiguring cube swarm), built from primitives in code. No downloaded models.
 - **Text you can trust**: the owner's text is shown as supplied, with typos fixed and nothing else changed; every fix is listed in one file, and tests compare the page against the original.
 - **Fallbacks**: three quality tiers chosen per device (and lowered automatically if frames get slow), a pause-motion button, a still scene for visitors who prefer reduced motion, and a CSS starfield when WebGL is unavailable.
+- **Usable without sight or a mouse**: landmarks, headings and named links throughout; the hologram viewer and the pause button say what they did; checked with automated rules and with a screen reader (see [Checked, and not checked](#checked-and-not-checked)).
 
 ## How it fits together
 
@@ -108,10 +109,15 @@ npm run dev        # http://localhost:5173/hypercurious-lab-website/
 | `npm run fetch:snapshots` | Saves each project's README at its current commit (needs the [GitHub CLI](https://cli.github.com/), signed in) |
 | `npm run fetch:figures` | Downloads the listed figures at the pinned commits and converts them to WebP |
 | `npm run capture:screenshots` | Re-takes the README screenshots and the link-preview card and prints frame times (needs Chrome and a running `npm run dev`) |
+| `npm run check:browsers` | Loads the site in Chromium, Firefox and WebKit (the engine of Safari) with [Playwright](https://playwright.dev/), checks every platform, the hologram viewer and a phone-sized screen, runs the [axe-core](https://github.com/dequelabs/axe-core) accessibility rules and measures text contrast. Once: `npx playwright install chromium firefox webkit`. Add `-- --headed` for visible windows, whose frame times use the real graphics hardware |
+| `npm run measure:slow-devices` | Frame times on integrated graphics, with software rendering, and at phone size with the processor slowed down |
+| `npm run check:screen-reader` | Windows only: runs the [NVDA](https://www.nvaccess.org/) screen reader silently against the site and writes down what it says (set `NVDA_PATH` to a folder that holds `nvda.exe`; a portable copy is enough) |
+| `npm run report:checks` | Turns the results of the three commands above into [results/README.md](results/README.md) |
 
 **Useful while looking at the site**
 
 - `?quality=high`, `?quality=medium` or `?quality=low` in the address pins a quality tier.
+- `?stats` in the address shows a small readout of the quality tier in use and how long frames take. This is the way to measure a real phone: open the site with `?stats` on it and read the numbers.
 - The “Pause motion” button stops all decorative motion; scrolling still works.
 
 ## Deployment
@@ -129,6 +135,7 @@ Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/dep
 | [Vitest](https://vitest.dev/) with [jsdom](https://github.com/jsdom/jsdom) | Tests |
 | [Fontsource](https://fontsource.org/) | Self-hosted fonts: Unbounded, Atkinson Hyperlegible Next, JetBrains Mono |
 | [sharp](https://sharp.pixelplumbing.com/) | Converting figures and screenshots (scripts only, not part of the site) |
+| [Playwright](https://playwright.dev/) and [axe-core](https://github.com/dequelabs/axe-core) | The browser, accessibility and speed checks (scripts only) |
 | GitHub Actions and GitHub Pages | Test, build and hosting |
 
 ## Project layout
@@ -143,13 +150,14 @@ src/scene/              galaxy, collider ring, beams, collisions, camera path
 src/robots/             twelve body plans, behaviours, the fleet
 src/platforms/          platform motion
 src/sketches/           the twenty backdrops, their shared drawing kit and runner
-src/hud/                ring map, collision counter, pause button
+src/hud/                ring map, collision counter, pause button, optional speed readout (?stats)
 src/lightbox/           hologram viewer
 src/styles/             CSS
-scripts/                README snapshots, figures, screenshots
+scripts/                README snapshots, figures, screenshots, and the browser, accessibility and speed checks
 tests/                  tests
 docs/                   architecture and content notes, README images
-reports/reviews/        review of the site against its own claims
+results/                raw results of the checks, and a readable summary of them (results/README.md)
+reports/reviews/        reviews of the site against its own claims
 ```
 
 ## Sources this builds on
@@ -164,15 +172,15 @@ Further sources are cited in comments next to the code that uses them.
 
 ## Checked, and not checked
 
-A review of the site against its own claims, with the measurements behind this section, is in [reports/reviews/](reports/reviews/).
+The reviews are in [reports/reviews/](reports/reviews/); every measurement behind this section is in [results/README.md](results/README.md), which a script writes from the raw results.
 
-- Checked: every outbound link resolves; keyboard use of the hologram viewer; pause and reduced-motion behaviour; the medium and low tiers; the page without WebGL; no sideways scrolling at phone width; text contrast; frame times on one desktop machine.
-- Not checked: speed on a real phone or on integrated graphics, browsers other than Chromium, and use with a real screen reader.
+- Checked: every outbound link resolves; the site in three browser engines on Windows (Chromium, Firefox, and WebKit, the engine of Safari), on a desktop-sized and a phone-sized screen; keyboard use of the hologram viewer; pause and reduced-motion behaviour; the medium and low tiers; the page without WebGL; the axe-core accessibility rules in three states of the page; text contrast measured from pixels; what the NVDA screen reader says while tabbing through the page and using the pause button and the hologram viewer; frame times on a dedicated graphics card, on integrated graphics, with software rendering, and at phone size with the processor slowed down.
+- Not checked, because it cannot be done from the development machine: a real phone (the slowed-down processor still draws with a laptop's graphics; use `?stats` on the phone); Safari itself on Apple hardware (WebKit for Windows has no graphics acceleration, so its frame times say nothing about Safari); a person listening to a screen reader (the NVDA result is a text transcript, its reading keys were not used, and VoiceOver, TalkBack and JAWS were not tried).
 
 ## To do
 
-- [ ] Measure frame times on a real phone and on a laptop with integrated graphics; adjust the tiers if needed.
-- [ ] Test in Firefox and Safari.
-- [ ] Test with a screen reader.
-- [ ] Choose a licence for the repository.
+- [ ] Open the site with `?stats` on a real phone and note the tier and the frame times; adjust the tiers if needed.
+- [ ] Try it in Safari on a Mac or an iPhone.
+- [ ] Ask someone who uses a screen reader every day to try it (and try VoiceOver and TalkBack).
+- [ ] Choose a licence for the repository (of the twenty project repositories, some use MIT, some Apache-2.0 and some none).
 - [ ] Refresh the README snapshots and figures when the projects change (`npm run fetch:snapshots`, then review `content/topups.js`, then `npm run fetch:figures`).

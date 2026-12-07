@@ -12,6 +12,7 @@ import { RING_RADIUS } from '../src/scene/cameraPath.js';
 import { BEAM_SPEED } from '../src/scene/beams.js';
 import { createFleet, MORPHOLOGIES, ROSTER } from '../src/robots/fleet.js';
 import { patrol, surf, orbit, escort, probe, probeStation, screenToWorld } from '../src/robots/behaviours.js';
+import { drawnTwiceForNothing } from './helpers.js';
 
 /** A camera at the origin looking down -Z, described the way behaviours expect. */
 const VIEW = {
@@ -173,6 +174,10 @@ describe('fleet', () => {
     const fleet = createFleet({ count: TIERS.high.robots });
     const bodies = new Set(fleet.robots.filter((robot) => robot.holder.visible).map((robot) => robot.body));
     expect(bodies.size).toBe(12);
+  });
+
+  it('draws its glowing see-through parts in one pass', () => {
+    expect(drawnTwiceForNothing(createFleet({ count: TIERS.high.robots }).object)).toEqual([]);
   });
 
   it('flies for 120 frames without producing invalid transforms', () => {

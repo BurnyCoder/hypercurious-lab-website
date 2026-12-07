@@ -73,17 +73,24 @@ function renderMore(project) {
         </div>`;
 }
 
-/** The action buttons of a platform: GitHub, live site (if any), hologram (if any figures). */
+/**
+ * The action buttons of a platform: GitHub, live site (if any), hologram (if any figures).
+ * Every platform has the same buttons, so each also carries its project's title
+ * for screen readers ("GitHub: <title>"): in a list of the page's links, twenty
+ * links called "GitHub" cannot be told apart.
+ * Source: https://www.w3.org/WAI/WCAG22/Techniques/css/C7
+ */
 function renderActions(project, base) {
-  const links = [`<a class="btn" href="${escapeHtml(project.repoUrl)}">${escapeHtml(microcopy.github)}</a>`];
+  const forProject = `<span class="visually-hidden">: ${escapeHtml(project.title)}</span>`;
+  const links = [`<a class="btn" href="${escapeHtml(project.repoUrl)}">${escapeHtml(microcopy.github)}${forProject}</a>`];
   if (project.pagesUrl) {
-    links.push(`<a class="btn" href="${escapeHtml(project.pagesUrl)}">${escapeHtml(microcopy.liveSite)}</a>`);
+    links.push(`<a class="btn" href="${escapeHtml(project.pagesUrl)}">${escapeHtml(microcopy.liveSite)}${forProject}</a>`);
   }
   if (project.figures.length) {
     // A real link to the first figure, so it still works when JavaScript is off;
     // src/lightbox upgrades it into the hologram viewer.
     const first = `${base}figures/${project.figures[0].file}`;
-    links.push(`<a class="btn btn--holo" href="${escapeHtml(first)}" data-hologram="${project.index}">${escapeHtml(microcopy.hologram)}</a>`);
+    links.push(`<a class="btn btn--holo" href="${escapeHtml(first)}" data-hologram="${project.index}">${escapeHtml(microcopy.hologram)}${forProject}</a>`);
   }
   return `<p class="platform__actions" data-microcopy>${links.join(' ')}</p>`;
 }
@@ -131,14 +138,17 @@ export function renderMain(content, { base }) {
 /**
  * The ring-map navigation: one anchor per platform. CSS places the anchors on
  * a circle using the --i (index) and --n (count) custom properties.
+ * A dot has no visible text: its name is a visually hidden label, and the
+ * tooltip (title) repeats that label word for word, because a tooltip that
+ * differs from the name is read out by a screen reader as a second text.
  */
 export function renderNav(content) {
   const total = content.projects.length;
   const items = content.projects
-    .map(
-      (p) =>
-        `<li style="--i:${p.index - 1};--hue:${p.hue}"><a href="#${p.id}" title="${escapeHtml(`${pad2(p.index)} ${p.title}`)}"><span class="visually-hidden">${escapeHtml(`${microcopy.platformLabel(p.index)}: ${p.title}`)}</span></a></li>`,
-    )
+    .map((p) => {
+      const label = escapeHtml(`${microcopy.platformLabel(p.index)}: ${p.title}`);
+      return `<li style="--i:${p.index - 1};--hue:${p.hue}"><a href="#${p.id}" title="${label}"><span class="visually-hidden">${label}</span></a></li>`;
+    })
     .join('\n      ');
   return `<ol class="ringmap__dots" style="--n:${total}">
       ${items}

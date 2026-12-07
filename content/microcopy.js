@@ -25,6 +25,9 @@ export const microcopy = {
   collisions: 'collisions observed',
   pauseMotion: 'Pause motion',
   resumeMotion: 'Resume motion',
+  /** Read out by screen readers after the pause button was used. */
+  motionPaused: 'Motion paused',
+  motionResumed: 'Motion resumed',
   backToTop: 'Back to the launch pad',
 
   // Hologram viewer
@@ -34,6 +37,8 @@ export const microcopy = {
   hologramNext: 'Next figure',
   hologramNav: 'Figures of this project',
   hologramCount: (n, total) => `${n} / ${total}`,
+  /** The same for a screen reader, with what the figure shows. */
+  hologramStatus: (n, total, alt) => `Figure ${n} of ${total}: ${alt}`,
   // Alt text for a figure whose README gives it none: says where it is from, nothing more.
   figureAlt: (title) => `Figure from the repository of “${title}”`,
 

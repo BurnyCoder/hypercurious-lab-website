@@ -1,0 +1,488 @@
+{
+  "site": "http://localhost:5173/hypercurious-lab-website/",
+  "date": "2026-12-07",
+  "headed": false,
+  "engines": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "desktop": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+        "tier": "high",
+        "webgl": true,
+        "robots": true,
+        "backdrops": true,
+        "viewer": {
+          "opensWithEnter": true,
+          "focusStaysInside": true,
+          "arrowSteps": true,
+          "figureLoads": true,
+          "escapeCloses": true,
+          "focusReturns": true
+        },
+        "features": {
+          "oklch": true,
+          "colorMix": true,
+          "has": true,
+          "overflowClip": true,
+          "translateProperty": true,
+          "scaleProperty": true,
+          "viewportUnits": true,
+          "maskImage": true,
+          "backgroundClipText": true,
+          "clipPath": true,
+          "textWrapBalance": true,
+          "dialog": true,
+          "canvasRoundRect": true,
+          "intersectionObserver": true
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frameTimes": {
+          "hero": {
+            "frames": 98,
+            "medianMs": 33.3,
+            "p95Ms": 50.1,
+            "maxMs": 566.7
+          },
+          "platform": {
+            "frames": 130,
+            "medianMs": 33.3,
+            "p95Ms": 33.4,
+            "maxMs": 49.9
+          },
+          "scrolling": {
+            "frames": 125,
+            "medianMs": 33.3,
+            "p95Ms": 33.4,
+            "maxMs": 50.1
+          }
+        },
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "tierAfterwards": "low",
+        "problems": [],
+        "graphicsDriverNotes": 4,
+        "cancelledRequests": 0
+      },
+      "phone": {
+        "tier": "low",
+        "webgl": true,
+        "screenWidth": 412,
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "pageWidth": 412,
+        "noSidewaysScroll": true,
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      }
+    },
+    "firefox": {
+      "version": "159.0",
+      "desktop": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+        "tier": "medium",
+        "webgl": true,
+        "robots": true,
+        "backdrops": true,
+        "viewer": {
+          "opensWithEnter": true,
+          "focusStaysInside": true,
+          "arrowSteps": true,
+          "figureLoads": true,
+          "escapeCloses": true,
+          "focusReturns": true
+        },
+        "features": {
+          "oklch": true,
+          "colorMix": true,
+          "has": true,
+          "overflowClip": true,
+          "translateProperty": true,
+          "scaleProperty": true,
+          "viewportUnits": true,
+          "maskImage": true,
+          "backgroundClipText": true,
+          "clipPath": true,
+          "textWrapBalance": true,
+          "dialog": true,
+          "canvasRoundRect": true,
+          "intersectionObserver": true
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+        "frameTimes": {
+          "hero": {
+            "frames": 210,
+            "medianMs": 16.8,
+            "p95Ms": 33.4,
+            "maxMs": 36.8
+          },
+          "platform": {
+            "frames": 45,
+            "medianMs": 100,
+            "p95Ms": 133.7,
+            "maxMs": 136.2
+          },
+          "scrolling": {
+            "frames": 35,
+            "medianMs": 116.1,
+            "p95Ms": 216.7,
+            "maxMs": 233.3
+          }
+        },
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "tierAfterwards": "low",
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 1
+      },
+      "phone": {
+        "tier": "medium",
+        "webgl": true,
+        "screenWidth": 390,
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "pageWidth": 390,
+        "noSidewaysScroll": true,
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "desktop": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "tier": "low",
+        "webgl": true,
+        "robots": true,
+        "backdrops": true,
+        "viewer": {
+          "opensWithEnter": true,
+          "focusStaysInside": true,
+          "arrowSteps": true,
+          "figureLoads": true,
+          "escapeCloses": true,
+          "focusReturns": true
+        },
+        "features": {
+          "oklch": true,
+          "colorMix": true,
+          "has": true,
+          "overflowClip": true,
+          "translateProperty": true,
+          "scaleProperty": true,
+          "viewportUnits": true,
+          "maskImage": true,
+          "backgroundClipText": true,
+          "clipPath": true,
+          "textWrapBalance": true,
+          "dialog": true,
+          "canvasRoundRect": true,
+          "intersectionObserver": true
+        },
+        "renderer": "Apple GPU",
+        "frameTimes": {
+          "hero": {
+            "frames": 84,
+            "medianMs": 47,
+            "p95Ms": 55,
+            "maxMs": 82
+          },
+          "platform": {
+            "frames": 51,
+            "medianMs": 78,
+            "p95Ms": 96,
+            "maxMs": 107
+          },
+          "scrolling": {
+            "frames": 46,
+            "medianMs": 86,
+            "p95Ms": 97,
+            "maxMs": 104
+          }
+        },
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "tierAfterwards": "low",
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      },
+      "phone": {
+        "tier": "low",
+        "webgl": true,
+        "screenWidth": 393,
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "pageWidth": 393,
+        "noSidewaysScroll": true,
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      }
+    }
+  },
+  "accessibility": {
+    "top": {
+      "rulesPassed": 35,
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 30,
+          "example": ".hud__pause > span"
+        }
+      ]
+    },
+    "allPlatformsShown": {
+      "rulesPassed": 35,
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 218,
+          "example": ".hud__pause > span"
+        }
+      ]
+    },
+    "viewerOpen": {
+      "rulesPassed": 20,
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "example": "#holo-title"
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "example": ".holo__close"
+        }
+      ]
+    },
+    "contrast": [
+      {
+        "selector": ".hero__eyebrow",
+        "fontSizePx": 14.4,
+        "required": 4.5,
+        "typical": 15.22,
+        "nearWorst": 15.22,
+        "passes": true
+      },
+      {
+        "selector": ".hero__tagline",
+        "fontSizePx": 32,
+        "required": 3,
+        "typical": 17.5,
+        "nearWorst": 16.94,
+        "passes": true
+      },
+      {
+        "selector": ".hero__lead",
+        "fontSizePx": 20,
+        "required": 4.5,
+        "typical": 11.4,
+        "nearWorst": 11.4,
+        "passes": true
+      },
+      {
+        "selector": ".hero__lead a",
+        "fontSizePx": 20,
+        "required": 4.5,
+        "typical": 15.22,
+        "nearWorst": 15.22,
+        "passes": true
+      },
+      {
+        "selector": ".hero__cue",
+        "fontSizePx": 11.52,
+        "required": 4.5,
+        "typical": 6.36,
+        "nearWorst": 6.36,
+        "passes": true
+      },
+      {
+        "selector": ".hud__pause span",
+        "fontSizePx": 10.88,
+        "required": 4.5,
+        "typical": 15.22,
+        "nearWorst": 15.22,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus .platform__label",
+        "fontSizePx": 11.52,
+        "required": 4.5,
+        "typical": 5.4,
+        "nearWorst": 5.3,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus .platform__label > :first-child",
+        "fontSizePx": 11.52,
+        "required": 4.5,
+        "typical": 13.41,
+        "nearWorst": 13.41,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus .platform__title a",
+        "fontSizePx": 28,
+        "required": 3,
+        "typical": 12.65,
+        "nearWorst": 12.55,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus .platform__text p",
+        "fontSizePx": 18,
+        "required": 4.5,
+        "typical": 16.57,
+        "nearWorst": 16.29,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus .platform__more-label a",
+        "fontSizePx": 11.2,
+        "required": 4.5,
+        "typical": 12.81,
+        "nearWorst": 12.78,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus [data-readme-text] p",
+        "fontSizePx": 18,
+        "required": 4.5,
+        "typical": 10.93,
+        "nearWorst": 10.27,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus .btn",
+        "fontSizePx": 12.48,
+        "required": 4.5,
+        "typical": 13.06,
+        "nearWorst": 13.05,
+        "passes": true
+      },
+      {
+        "selector": ".platform.is-focus .btn--holo",
+        "fontSizePx": 12.48,
+        "required": 4.5,
+        "typical": 13.15,
+        "nearWorst": 13.14,
+        "passes": true
+      },
+      {
+        "selector": ".ringmap__count",
+        "fontSizePx": 8,
+        "required": 4.5,
+        "typical": 11.42,
+        "nearWorst": 7.33,
+        "passes": true
+      },
+      {
+        "selector": ".ringmap__count b",
+        "fontSizePx": 20,
+        "required": 3,
+        "typical": 15.31,
+        "nearWorst": 15.22,
+        "passes": true
+      },
+      {
+        "selector": ".footer__name",
+        "fontSizePx": 32,
+        "required": 3,
+        "typical": 17.5,
+        "nearWorst": 17.5,
+        "passes": true
+      },
+      {
+        "selector": ".footer__links a",
+        "fontSizePx": 14.4,
+        "required": 4.5,
+        "typical": 15.22,
+        "nearWorst": 10.96,
+        "passes": true
+      },
+      {
+        "selector": ".footer__note",
+        "fontSizePx": 13.6,
+        "required": 4.5,
+        "typical": 11.45,
+        "nearWorst": 8.42,
+        "passes": true
+      },
+      {
+        "selector": "#holo-title",
+        "fontSizePx": 16.8,
+        "required": 4.5,
+        "typical": 12.31,
+        "nearWorst": 12.2,
+        "passes": true
+      },
+      {
+        "selector": ".holo__text",
+        "fontSizePx": 14.4,
+        "required": 4.5,
+        "typical": 11.02,
+        "nearWorst": 10.9,
+        "passes": true
+      },
+      {
+        "selector": ".holo__source",
+        "fontSizePx": 12,
+        "required": 4.5,
+        "typical": 13.59,
+        "nearWorst": 13.51,
+        "passes": true
+      },
+      {
+        "selector": ".holo__count",
+        "fontSizePx": 12.8,
+        "required": 4.5,
+        "typical": 11.1,
+        "nearWorst": 11.05,
+        "passes": true
+      },
+      {
+        "selector": ".holo__close",
+        "fontSizePx": 20,
+        "required": 4.5,
+        "typical": 13.42,
+        "nearWorst": 13.42,
+        "passes": true
+      },
+      {
+        "selector": ".holo__step",
+        "fontSizePx": 20,
+        "required": 4.5,
+        "typical": 13.74,
+        "nearWorst": 13.74,
+        "passes": true
+      }
+    ]
+  }
+}

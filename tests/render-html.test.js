@@ -14,6 +14,7 @@ import { loadContent } from '../build/load-content.js';
 import { renderMain, renderNav, renderSiteData, escapeHtml } from '../build/render-html.js';
 import { injectContent } from '../build/content-plugin.js';
 import { BASE } from '../vite.config.js';
+import { microcopy } from '../content/microcopy.js';
 
 /** Collapse every run of whitespace to one space and trim the ends. */
 const squash = (text) => text.replace(/\s+/g, ' ').trim();
@@ -71,6 +72,26 @@ describe('renderMain()', () => {
       expect(buttons).toContain(p.repoUrl);
       if (p.pagesUrl) expect(buttons).toContain(p.pagesUrl);
     });
+  });
+
+  it('names every button after its project, so a list of links read out of context makes sense', () => {
+    const labels = [microcopy.github, microcopy.liveSite, microcopy.hologram];
+    document.querySelectorAll('article.platform').forEach((el, i) => {
+      for (const button of el.querySelectorAll('.platform__actions a')) {
+        // Seen: "GitHub". Read by a screen reader: "GitHub: <project title>".
+        const hidden = button.querySelector('.visually-hidden');
+        expect(hidden.textContent).toBe(`: ${content.projects[i].title}`);
+        expect(labels).toContain(button.textContent.slice(0, -hidden.textContent.length));
+      }
+    });
+  });
+
+  it('gives each ring-map link one name: its tooltip repeats the name word for word', () => {
+    const nav = new JSDOM(`<nav>${renderNav(content)}</nav>`).window.document;
+    const links = [...nav.querySelectorAll('a')];
+    expect(links).toHaveLength(20);
+    // A tooltip that differs from the name is read out as well (heard with NVDA: every link twice).
+    for (const link of links) expect(link.title).toBe(link.textContent);
   });
 
   it('keeps interface microcopy out of the owner-text elements', () => {

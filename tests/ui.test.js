@@ -7,6 +7,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createPlatforms, deckBob, rigMotion, splitTitle } from '../src/platforms/platforms.js';
 import { createHud, createPingSchedule } from '../src/hud/hud.js';
+import { createStats, summariseFrames } from '../src/hud/stats.js';
 import { microcopy } from '../content/microcopy.js';
 
 /** The IntersectionObserver callbacks created during a test, so tests can fire them. */
@@ -103,6 +104,31 @@ describe('platforms', () => {
     expect(platforms[2].style.getPropertyValue('--bob')).toBe(''); // off screen: untouched
   });
 
+  it('marks what is near the viewport, so CSS can stop the looping animations of everything else', () => {
+    document.body.innerHTML =
+      '<section class="hero"><h1 id="lab-name">Lab</h1></section>' +
+      [1, 2].map(() => '<article class="platform"><div class="platform__rig"></div></article>').join('');
+    const hero = document.querySelector('.hero');
+    const platforms = [...document.querySelectorAll('.platform')];
+    createPlatforms({ platforms, heroTitle: document.getElementById('lab-name') });
+    const fire = intersectionCallbacks.at(-1);
+    const near = () => [hero, ...platforms].map((el) => el.classList.contains('is-near'));
+
+    expect(near()).toEqual([false, false, false]);
+    fire([
+      { target: hero, isIntersecting: true },
+      { target: platforms[0], isIntersecting: true },
+    ]);
+    expect(near()).toEqual([true, true, false]);
+    expect(hero.classList.contains('is-docked')).toBe(false); // the hero does not fly in
+    fire([
+      { target: hero, isIntersecting: false },
+      { target: platforms[0], isIntersecting: false },
+    ]);
+    expect(near()).toEqual([false, false, false]);
+    expect(platforms[0].classList.contains('is-docked')).toBe(true); // once docked, always docked
+  });
+
   it('marks exactly one platform as in focus', () => {
     const { platforms, craft } = setup();
     craft.setFocus(2);
@@ -171,9 +197,67 @@ describe('heads-up display', () => {
     button.click();
     expect(onPauseToggle).toHaveBeenCalledWith(true); // asks the page to pause
     hud.setPaused(true); // the page confirms
-    expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(button.textContent).toBe(microcopy.resumeMotion);
+    expect(button.classList.contains('is-paused')).toBe(true); // for the icon
+    // The label already says the state. With aria-pressed as well a screen reader
+    // says "Resume motion, pressed", which can be understood either way.
+    expect(button.hasAttribute('aria-pressed')).toBe(false);
     button.click();
     expect(onPauseToggle).toHaveBeenLastCalledWith(false);
+  });
+
+  it('says aloud what the pause button did, but only when it was used', () => {
+    const { hud } = setup();
+    const button = document.querySelector('.hud__pause');
+    const status = document.querySelector('.hud__status');
+    // A polite live region: a screen reader does not announce a button's changed
+    // label by itself (heard with NVDA: silence after pressing).
+    expect(status.getAttribute('aria-live')).toBe('polite');
+    hud.setPaused(true); // the page starts paused for visitors who prefer reduced motion
+    expect(status.textContent).toBe(''); // nobody pressed anything: nothing to announce
+    button.click();
+    hud.setPaused(false);
+    expect(status.textContent).toBe(microcopy.motionResumed);
+    button.click();
+    hud.setPaused(true);
+    expect(status.textContent).toBe(microcopy.motionPaused);
+  });
+});
+
+describe('speed readout (?stats)', () => {
+  /** A stand-in for the frame loop: the test feeds frame durations by hand. */
+  function setup(options = {}) {
+    const listeners = [];
+    let tier = 'high';
+    createStats({ loop: { onFrame: (listener) => listeners.push(listener) }, getTier: () => tier, hardware: 'Test GPU', windowMs: 100, ...options });
+    return { feed: (ms, times = 1) => { for (let i = 0; i < times; i++) listeners[0](ms); }, setTier: (next) => (tier = next), panel: document.querySelector('.stats') };
+  }
+
+  it('summarises frame durations: the typical one, a slow one, frames per second', () => {
+    const summary = summariseFrames([16, 17, 16, 18, 50, 16, 17, 16, 16, 17]);
+    expect(summary).toEqual({ frames: 10, medianMs: 17, p95Ms: 50, fps: 1000 / 17 });
+    expect(summariseFrames([])).toBe(null);
+  });
+
+  it('shows the tier, the frame time and the hardware once a window of frames has passed', () => {
+    const { feed, setTier, panel } = setup();
+    expect(panel.textContent).toContain('measuring');
+    feed(20, 5); // 100 ms: one full window
+    expect(panel.textContent).toContain('tier high');
+    expect(panel.textContent).toContain('50 frames per second');
+    expect(panel.textContent).toContain('20.0 ms');
+    expect(panel.textContent).toContain('Test GPU');
+    setTier('low'); // the automatic step-down shows up in the next window
+    feed(40, 3);
+    expect(panel.textContent).toContain('tier low');
+    expect(panel.textContent).toContain('25 frames per second');
+  });
+
+  it('leaves out the long gaps of a tab in the background', () => {
+    const { feed, panel } = setup();
+    feed(5000); // the visitor was away
+    expect(panel.textContent).toContain('measuring');
+    feed(10, 10);
+    expect(panel.textContent).toContain('100 frames per second');
   });
 });

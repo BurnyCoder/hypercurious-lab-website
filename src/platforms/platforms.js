@@ -5,7 +5,9 @@
 //   - each platform flies in from deep space the first time it is seen;
 //   - while on screen it bobs, and its hull ("rig") drifts and tilts a little
 //     more than the deck does, which reads as depth;
-//   - the hero title's letters float independently.
+//   - the hero title's letters float independently;
+//   - the hero and the platforms carry .is-near while they are near the
+//     viewport, so the looping CSS animations run only there.
 //
 // Legibility rule: the deck (which holds the text) only ever moves by whole
 // pixels and is never rotated, because text on a layer that sits between
@@ -102,12 +104,16 @@ export function createPlatforms({ platforms, heroTitle }) {
   const lastBob = platforms.map(() => null);
 
   // Dock a platform (fly-in) when a good part of it is first visible, and
-  // track which platforms are near the viewport.
+  // track what is near the viewport.
   // Source: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
+        // CSS pauses the looping animations of everything without this class
+        // (src/styles/motion.css): off screen they would still cost time every frame.
+        entry.target.classList.toggle('is-near', entry.isIntersecting);
         const index = platforms.indexOf(entry.target);
+        if (index < 0) continue; // the hero: it neither flies in nor bobs
         if (entry.isIntersecting) {
           near.add(index);
           entry.target.classList.add('is-docked');
@@ -119,6 +125,8 @@ export function createPlatforms({ platforms, heroTitle }) {
     { rootMargin: '15% 0px 15% 0px', threshold: 0.01 },
   );
   platforms.forEach((platform) => observer.observe(platform));
+  const hero = heroTitle?.closest('.hero');
+  if (hero) observer.observe(hero);
 
   let focus = 0;
 

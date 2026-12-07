@@ -152,6 +152,7 @@ export function createFleet({ count = ROSTER.length, stations = 20 } = {}) {
       transparent: true,
       opacity: 0.3,
       side: THREE.DoubleSide,
+      forceSinglePass: true, // additive light: one pass gives the same picture (see createMaterials in parts.js)
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       depthTest: false, // light, not an object: never hidden behind the ring

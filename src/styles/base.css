@@ -208,7 +208,14 @@ a {
   text-underline-offset: 0.25em;
 }
 .footer__note {
-  color: var(--ink-dim);
+  /* The footer floats over the open scene, where the galaxy can be bright
+     right behind the letters (measured 1.8:1 in places). A dark pill and the
+     lighter ink keep the note readable whatever passes behind it: even over
+     pure white the pill leaves about 6:1. */
+  padding: 0.35em 1em;
+  border-radius: 999px;
+  background: rgb(5 3 15 / 0.78);
+  color: var(--ink-soft);
   font-size: 0.85rem;
 }
 

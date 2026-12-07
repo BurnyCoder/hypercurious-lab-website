@@ -1,0 +1,18 @@
+/* src/styles/stats.css — the optional speed readout (src/hud/stats.js).
+ * Loaded only together with that module, i.e. only with ?stats in the address. */
+.stats {
+  position: fixed;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 6; /* above the heads-up display (5) */
+  max-width: calc(100vw - 1rem);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgb(94 242 255 / 0.5);
+  border-radius: 0.5rem;
+  background: rgb(5 3 15 / 0.9);
+  color: var(--ink);
+  font: 0.75rem/1.5 var(--font-mono);
+  white-space: pre-wrap; /* the readout is three lines of text */
+  overflow-wrap: anywhere; /* graphics hardware names are long */
+  pointer-events: none; /* never in the way of the page under it */
+}

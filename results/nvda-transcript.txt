@@ -1,0 +1,106 @@
+# What NVDA spoke on the site (made by scripts/check-screen-reader.mjs).
+# NVDA 2026.3.2 with Chromium 159.0.8154.6, 2026-12-07, http://localhost:5173/hypercurious-lab-website/
+# Lines starting with >>> are what the script did; the others are NVDA's utterances,
+# with " | " between the pieces of one utterance. Times are seconds since the page was opened.
+# 60 utterances.
+[  0.0 s] >>> open http://localhost:5173/hypercurious-lab-website/
+[  0.6 s] Hypercurious Lab - Google Chrome for Testing | window
+[  0.6 s] Hypercurious Lab
+[  0.6 s] same page | link | English (not supported) | Skip to the projects
+[  0.6 s] banner landmark | Platforms | navigation landmark | list | with 20 items | same page | link | Platform 01: Verifiable mechanistic interpretability by grading explanations using simulations
+[  0.6 s] same page | link | Platform 02: Geometry of representations of mathematics in LLMs
+[  0.6 s] same page | link | Platform 03: Topology of neural geometry in LLM mechanistic interpretability
+[  0.6 s] same page | link | Platform 04: Training facts into LLMs
+[  0.6 s] same page | link | Platform 05: Reinforcement Learning Locomotion Steering Vectors
+[  0.6 s] same page | link | Platform 06: Deep work monitor: Jarvis Waifu Supervisor
+[  0.6 s] same page | link | Platform 07: AI/ML scientist researcher AGENTS.md
+[  0.7 s] same page | link | Platform 08: Auto eureka scientist agent harness
+[  0.7 s] same page | link | Platform 09: Auto but actually fact checker evaluator
+[ 12.1 s] >>> press Tab
+[ 12.2 s] Skip to the projects | same page | link
+[ 12.5 s] >>> press Tab
+[ 12.6 s] banner landmark | PAUSE MOTION | button
+[ 12.9 s] >>> press Tab
+[ 13.0 s] Platforms | navigation landmark | list | with 20 items | Platform 01: Verifiable mechanistic interpretability by grading explanations using simulations | same page | link
+[ 13.2 s] >>> press Tab
+[ 13.3 s] Platform 02: Geometry of representations of mathematics in LLMs | same page | link
+[ 13.6 s] >>> press Tab
+[ 13.7 s] Platform 03: Topology of neural geometry in LLM mechanistic interpretability | same page | link
+[ 14.0 s] >>> press Tab
+[ 14.1 s] Platform 04: Training facts into LLMs | same page | link
+[ 14.3 s] >>> press Tab
+[ 14.4 s] Platform 05: Reinforcement Learning Locomotion Steering Vectors | same page | link
+[ 14.7 s] >>> press Tab
+[ 14.8 s] Platform 06: Deep work monitor: Jarvis Waifu Supervisor | same page | link
+[ 15.0 s] >>> press Tab
+[ 15.2 s] Platform 07: AI/ML scientist researcher AGENTS.md | same page | link
+[ 15.4 s] >>> press Tab
+[ 15.5 s] Platform 08: Auto eureka scientist agent harness | same page | link
+[ 15.8 s] >>> press Tab
+[ 15.8 s] Platform 09: Auto but actually fact checker evaluator | same page | link
+[ 16.1 s] >>> press Tab
+[ 16.2 s] Platform 10: Auto fact checker of websites apps | same page | link
+[ 16.5 s] >>> press Tab
+[ 16.6 s] Platform 11: Reinforcement learning in Trackmania-like racing game | same page | link
+[ 16.9 s] >>> press Tab
+[ 17.0 s] Platform 12: Verifying verifier of verifier LLM reinforcement learning | same page | link
+[ 17.2 s] >>> press Tab
+[ 17.3 s] Platform 13: Top AI papers visualized alphaXiv | same page | link
+[ 17.6 s] >>> press Tab
+[ 17.7 s] Platform 14: Phylogenetic geometry of tree of life in LLMs mechanistic interpretability | same page | link
+[ 18.0 s] >>> press Tab
+[ 18.0 s] Platform 15: Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas | same page | link
+[ 18.3 s] >>> press Tab
+[ 18.4 s] Platform 16: Occam's razor reinforcement learning LLM as a judge | same page | link
+[ 18.7 s] >>> press Tab
+[ 18.8 s] Platform 17: Truth through multi-agentic good-faith disagreement | same page | link
+[ 19.0 s] >>> press Tab
+[ 19.1 s] Platform 18: Quantum gravity bench | same page | link
+[ 19.4 s] >>> press Tab
+[ 19.5 s] Platform 19: Explanatory power reinforcement learning LLM as a judge | same page | link
+[ 19.8 s] >>> press Tab
+[ 19.8 s] Platform 20: General physics attention residuals transformer | same page | link
+[ 20.1 s] >>> press Tab
+[ 20.2 s] main landmark | Hypercurious Lab | region | https://burnyverse.com/ | link
+[ 20.5 s] >>> press Tab
+[ 20.5 s] SCROLL TO FLY | same page | link
+[ 20.9 s] >>> press Tab
+[ 21.0 s] Projects | region | Verifiable mechanistic interpretability by grading explanations using simulations | link | heading | level 2
+[ 21.2 s] >>> press Tab
+[ 21.6 s] >>> press Tab
+[ 21.7 s] Live site: Verifiable mechanistic interpretability by grading explanations using simulations | link
+[ 21.9 s] >>> press Tab
+[ 22.1 s] Project hologram: Verifiable mechanistic interpretability by grading explanations using simulations | link
+[ 22.3 s] >>> press Tab
+[ 22.5 s] Geometry of representations of mathematics in LLMs | link | heading | level 2
+[ 22.7 s] >>> press Tab
+[ 23.0 s] GitHub: Geometry of representations of mathematics in LLMs | link
+[ 23.0 s] >>> focus the pause button
+[ 23.1 s] banner landmark | PAUSE MOTION | button
+[ 23.6 s] >>> press Enter
+[ 23.7 s] Motion paused 
+[ 24.8 s] >>> press Enter
+[ 24.9 s] Motion resumed 
+[ 26.0 s] >>> focus the hologram button of platform 1
+[ 26.2 s] main landmark | Projects | region | Project hologram: Verifiable mechanistic interpretability by grading explanations using simulations | link
+[ 26.8 s] >>> press Enter
+[ 27.0 s] Verifiable mechanistic interpretability by grading explanations using simulations | dialog
+[ 27.0 s] clickable | Close hologram | button
+[ 27.0 s] Verifiable mechanistic interpretability by grading explanations using simulations
+[ 27.0 s] button | Close hologram
+[ 27.0 s] figure | graphic | Pipeline
+[ 27.0 s] caption | link | SOURCE FILE ON GITHUB | out of caption | out of figure
+[ 27.0 s] Figures of this project | navigation landmark | button | Previous figure
+[ 27.0 s] Figure 1 of 2: Pipeline
+[ 27.0 s] button | Next figure
+[ 29.3 s] >>> press Tab
+[ 29.4 s] figure | caption | SOURCE FILE ON GITHUB | link
+[ 30.0 s] >>> press Tab
+[ 30.0 s] Figures of this project | navigation landmark | Previous figure | button
+[ 30.6 s] >>> press Tab
+[ 30.7 s] Next figure | button
+[ 31.2 s] >>> press ArrowRight
+[ 31.3 s] Figure 2 of 2: Scores per explanation on T0 
+[ 33.2 s] >>> press Escape
+[ 33.5 s] out of region | banner landmark | Platforms | navigation landmark | list | with 20 items | same page | link | Platform 01: Verifiable mechanistic interpretability by grading explanations using simulations
+[ 33.5 s] main landmark | Projects | region | Project hologram: Verifiable mechanistic interpretability by grading explanations using simulations | link

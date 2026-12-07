@@ -262,6 +262,13 @@ async function main() {
     });
   }
 
+  // Optional speed readout for checking a device: add ?stats to the address.
+  if (new URLSearchParams(window.location.search).has('stats')) {
+    import('./hud/stats.js').then(({ createStats, graphicsName }) =>
+      createStats({ loop, getTier: () => tier, hardware: graphicsName(scene?.renderer.getContext()) }),
+    );
+  }
+
   // The single per-frame task: read scroll, then move and draw everything.
   const motionState = { lag: 0, pointer };
   loop.add((dt, time, realDt) => {

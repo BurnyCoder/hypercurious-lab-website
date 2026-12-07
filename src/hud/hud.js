@@ -75,14 +75,26 @@ export function createHud({ hud, stations, onPauseToggle }) {
   let pingTimer = 0;
 
   // --- Pause / resume button -----------------------------------------------------
-  // A real button: reachable by keyboard, state exposed through aria-pressed.
-  // Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed
-  const pause = element('button', 'hud__pause', { type: 'button', 'aria-pressed': 'false' });
+  // A real button, reachable by keyboard. Its label says what pressing it does
+  // ("Pause motion" / "Resume motion"), and that is the only way the state is
+  // exposed: a label that changes together with aria-pressed is read as
+  // "Resume motion, pressed", which can be understood either way.
+  // Source: https://www.w3.org/WAI/ARIA/apg/patterns/button/
+  const pause = element('button', 'hud__pause', { type: 'button' });
   const pauseLabel = element('span', '', {}, microcopy.pauseMotion);
   pause.append(element('i', 'hud__pause-icon', { 'aria-hidden': 'true' }), pauseLabel);
-  hud.prepend(pause);
+  // What the button did, for screen readers: they do not announce a button's
+  // changed label by themselves. Text put into a live region is read out.
+  // Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions
+  const status = element('p', 'hud__status visually-hidden', { 'aria-live': 'polite' });
+  hud.prepend(pause, status);
   let paused = false;
-  pause.addEventListener('click', () => onPauseToggle(!paused));
+  /** True between a press of the button and the page's answer: only then is the change announced. */
+  let pressed = false;
+  pause.addEventListener('click', () => {
+    pressed = true;
+    onPauseToggle(!paused);
+  });
 
   let focus = -1;
   let lastProgress = -1;
@@ -91,8 +103,10 @@ export function createHud({ hud, stations, onPauseToggle }) {
     /** Reflect the motion state in the button (called by the page, which owns the state). */
     setPaused(next) {
       paused = next;
-      pause.setAttribute('aria-pressed', String(paused));
+      pause.classList.toggle('is-paused', paused); // the icon turns from "pause" into "play"
       pauseLabel.textContent = paused ? microcopy.resumeMotion : microcopy.pauseMotion;
+      if (pressed) status.textContent = paused ? microcopy.motionPaused : microcopy.motionResumed;
+      pressed = false;
     },
     /**
      * Follow the flight.

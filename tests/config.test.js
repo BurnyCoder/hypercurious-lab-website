@@ -33,3 +33,16 @@ describe('link-preview card', () => {
     expect(existsSync(new URL('../public/og.jpg', import.meta.url))).toBe(true);
   });
 });
+
+describe('site icon', () => {
+  // Without an icon link a browser asks for /favicon.ico, which is outside the
+  // site's folder on GitHub Pages and answers 404.
+  it('is named in the page and exists in public/, so the build publishes it', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    // Vite puts the base path in front of root-relative addresses in index.html.
+    // Source: https://vite.dev/guide/build#public-base-path
+    const [, file] = html.match(/<link rel="icon" href="\/([^"]+)" type="image\/svg\+xml" \/>/) ?? [];
+    expect(file).toBe('favicon.svg');
+    expect(existsSync(new URL(`../public/${file}`, import.meta.url))).toBe(true);
+  });
+});

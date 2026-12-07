@@ -9,6 +9,7 @@ import { createBeams, BEAM_SPEED } from '../src/scene/beams.js';
 import { createCollisions } from '../src/scene/collisions.js';
 import { createCollider, DETECTOR_STATIONS } from '../src/scene/collider.js';
 import { stationAngle, RING_RADIUS } from '../src/scene/cameraPath.js';
+import { drawnTwiceForNothing } from './helpers.js';
 
 describe('beams', () => {
   it('builds one Points object holding both beams', () => {
@@ -82,5 +83,9 @@ describe('collider', () => {
     const step = Math.abs(collider.detectors[1].angle - collider.detectors[0].angle);
     expect(step).toBeCloseTo(Math.PI / 2, 10);
     expect(() => collider.update(5)).not.toThrow();
+  });
+
+  it('draws its glowing see-through shells in one pass', () => {
+    expect(drawnTwiceForNothing(createCollider({ stations: 20 }).object)).toEqual([]);
   });
 });
