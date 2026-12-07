@@ -4,7 +4,12 @@ Written by `npm run report:checks` from the other files in this folder. Do not e
 
 ## Three browser engines
 
-From `npm run check:browsers` (2026-12-07, `browser-check.json`) and `npm run check:browsers -- --headed` (2026-12-07, `browser-check-headed.json`).
+From `npm run check:browsers`; `-- --headed` opens windows, and a site address as an argument checks a deployed copy of the site instead of the code in this folder.
+
+- `browser-check.json`: headless, 2026-12-07, http://localhost:5173/hypercurious-lab-website/
+- `browser-check-headed.json`: headed, 2026-12-07, http://localhost:5173/hypercurious-lab-website/
+- `browser-check-deployed-headed.json`: headed, deployed site, 2026-12-07, https://burnycoder.github.io/hypercurious-lab-website/
+
 A headless browser has no window and may draw with software instead of the graphics card; a headed one is a normal window. Frame times are the typical frame in ms with a slow frame in brackets (95 of 100 frames are faster); 16.7 ms is 60 frames per second.
 
 | Engine | Mode | Graphics hardware as reported | Quality tier | Frames: hero | Frames: platform | Frames: scrolling | Platforms arrived with a drawn backdrop | Viewer keyboard checks | Missing features | Console and network | Phone size: sideways scroll; platforms arrived |
@@ -15,8 +20,11 @@ A headless browser has no window and may draw with software instead of the graph
 | chromium 159.0.8154.6 | headed | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.1) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | firefox 159.0 | headed | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.2) | 16.7 (18.9) | 16.7 (18.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | webkit 27.2 | headed | Apple GPU | low | 47 (55) | 88 (96) | 91 (103) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (16.9) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.7) | 16.7 (18.9) | 16.7 (20) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headed, deployed site | Apple GPU | low | 43 (49) | 78 (88) | 82 (98) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 
-No console errors, failed requests or platforms that failed to arrive in any engine.
+No console errors, failed requests or platforms that failed to arrive in any engine or run.
 
 ## Accessibility rules (axe-core, Chromium)
 

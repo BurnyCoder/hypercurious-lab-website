@@ -1,0 +1,238 @@
+{
+  "site": "https://burnycoder.github.io/hypercurious-lab-website/",
+  "date": "2026-12-07",
+  "headed": true,
+  "engines": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "desktop": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "tier": "high",
+        "webgl": true,
+        "robots": true,
+        "backdrops": true,
+        "viewer": {
+          "opensWithEnter": true,
+          "focusStaysInside": true,
+          "arrowSteps": true,
+          "figureLoads": true,
+          "escapeCloses": true,
+          "focusReturns": true
+        },
+        "features": {
+          "oklch": true,
+          "colorMix": true,
+          "has": true,
+          "overflowClip": true,
+          "translateProperty": true,
+          "scaleProperty": true,
+          "viewportUnits": true,
+          "maskImage": true,
+          "backgroundClipText": true,
+          "clipPath": true,
+          "textWrapBalance": true,
+          "dialog": true,
+          "canvasRoundRect": true,
+          "intersectionObserver": true
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frameTimes": {
+          "hero": {
+            "frames": 238,
+            "medianMs": 16.7,
+            "p95Ms": 16.9,
+            "maxMs": 50
+          },
+          "platform": {
+            "frames": 240,
+            "medianMs": 16.7,
+            "p95Ms": 16.9,
+            "maxMs": 25
+          },
+          "scrolling": {
+            "frames": 240,
+            "medianMs": 16.7,
+            "p95Ms": 16.9,
+            "maxMs": 24.4
+          }
+        },
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "tierAfterwards": "high",
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      },
+      "phone": {
+        "tier": "low",
+        "webgl": true,
+        "screenWidth": 412,
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "pageWidth": 412,
+        "noSidewaysScroll": true,
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      }
+    },
+    "firefox": {
+      "version": "159.0",
+      "desktop": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+        "tier": "medium",
+        "webgl": true,
+        "robots": true,
+        "backdrops": true,
+        "viewer": {
+          "opensWithEnter": true,
+          "focusStaysInside": true,
+          "arrowSteps": true,
+          "figureLoads": true,
+          "escapeCloses": true,
+          "focusReturns": true
+        },
+        "features": {
+          "oklch": true,
+          "colorMix": true,
+          "has": true,
+          "overflowClip": true,
+          "translateProperty": true,
+          "scaleProperty": true,
+          "viewportUnits": true,
+          "maskImage": true,
+          "backgroundClipText": true,
+          "clipPath": true,
+          "textWrapBalance": true,
+          "dialog": true,
+          "canvasRoundRect": true,
+          "intersectionObserver": true
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+        "frameTimes": {
+          "hero": {
+            "frames": 240,
+            "medianMs": 16.7,
+            "p95Ms": 19.7,
+            "maxMs": 21.2
+          },
+          "platform": {
+            "frames": 240,
+            "medianMs": 16.7,
+            "p95Ms": 18.9,
+            "maxMs": 20.5
+          },
+          "scrolling": {
+            "frames": 240,
+            "medianMs": 16.7,
+            "p95Ms": 20,
+            "maxMs": 20.5
+          }
+        },
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "tierAfterwards": "medium",
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      },
+      "phone": {
+        "tier": "medium",
+        "webgl": true,
+        "screenWidth": 390,
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "pageWidth": 390,
+        "noSidewaysScroll": true,
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "desktop": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "tier": "low",
+        "webgl": true,
+        "robots": true,
+        "backdrops": true,
+        "viewer": {
+          "opensWithEnter": true,
+          "focusStaysInside": true,
+          "arrowSteps": true,
+          "figureLoads": true,
+          "escapeCloses": true,
+          "focusReturns": true
+        },
+        "features": {
+          "oklch": true,
+          "colorMix": true,
+          "has": true,
+          "overflowClip": true,
+          "translateProperty": true,
+          "scaleProperty": true,
+          "viewportUnits": true,
+          "maskImage": true,
+          "backgroundClipText": true,
+          "clipPath": true,
+          "textWrapBalance": true,
+          "dialog": true,
+          "canvasRoundRect": true,
+          "intersectionObserver": true
+        },
+        "renderer": "Apple GPU",
+        "frameTimes": {
+          "hero": {
+            "frames": 92,
+            "medianMs": 43,
+            "p95Ms": 49,
+            "maxMs": 53
+          },
+          "platform": {
+            "frames": 51,
+            "medianMs": 78,
+            "p95Ms": 88,
+            "maxMs": 92
+          },
+          "scrolling": {
+            "frames": 47,
+            "medianMs": 82,
+            "p95Ms": 98,
+            "maxMs": 107
+          }
+        },
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "tierAfterwards": "low",
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      },
+      "phone": {
+        "tier": "low",
+        "webgl": true,
+        "screenWidth": 393,
+        "visit": {
+          "platforms": 20,
+          "failures": []
+        },
+        "pageWidth": 393,
+        "noSidewaysScroll": true,
+        "problems": [],
+        "graphicsDriverNotes": 0,
+        "cancelledRequests": 0
+      }
+    }
+  }
+}

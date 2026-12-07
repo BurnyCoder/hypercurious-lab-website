@@ -1,6 +1,6 @@
 # Review: three browser engines, accessibility, a screen reader and slower hardware
 
-Date: 2026-12-07. Scope: the repository at the commit that adds this file. This review takes up the three limits the [first review](2026-12-06-self-review.md) left open: speed away from one fast graphics card, browsers other than Chromium, and a real screen reader.
+Date: 2026-12-07. Scope: the repository at the commit that adds this file; the check of the published site was added after that commit was deployed. This review takes up the three limits the [first review](2026-12-06-self-review.md) left open: speed away from one fast graphics card, browsers other than Chromium, and a real screen reader.
 
 Machine: one Windows 11 laptop with two graphics processors, a dedicated NVIDIA GeForce RTX 5070 Laptop GPU and an integrated AMD Radeon 780M.
 
@@ -16,6 +16,7 @@ Every measurement is in [results/README.md](../../results/README.md), which `npm
 | What does a screen reader say? | `npm run check:screen-reader` runs [NVDA](https://www.nvaccess.org/) with its silent synthesiser and logs its speech while the script tabs through the page, uses the pause button and opens, steps and closes the hologram viewer | `nvda-transcript.txt`; the full reading order is in `aria-snapshot.yml` | Every control is announced with a name that makes sense on its own; details below |
 | How fast is it on weaker hardware? | `npm run measure:slow-devices`: the integrated graphics processor (Chromium's [`force_low_power_gpu`](https://chromium.googlesource.com/chromium/src/+/main/gpu/config/gpu_workaround_list.txt) setting, passed as a command-line switch; each run records the graphics name the browser reports, which confirms the switch took effect), software rendering, and a phone-sized page with the processor slowed down ([`Emulation.setCPUThrottlingRate`](https://chromedevtools.github.io/devtools-protocol/tot/Emulation/)) | `slow-devices.json`, and `slow-devices-before.json` from the same script before the speed fixes | Integrated graphics holds the display's frame rate on every tier; the slowed-down phone page became faster after the fixes; software rendering is slow on the high tier and the page steps itself down |
 | Do the tests and the build pass? | `npm test`, `npm run build` | | All tests pass; the build succeeds |
+| Does the published site work with these changes? | `npm run check:browsers -- https://burnycoder.github.io/hypercurious-lab-website/ --headed`, run after the changes were deployed | `browser-check-deployed-headed.json` | The same outcome as on the dev server in all three engines. Two one-off checks that are not recorded in `results/`: every asset address the published page names is served, and `?stats` shows its readout there |
 
 ## Problems found, and what was done
 
