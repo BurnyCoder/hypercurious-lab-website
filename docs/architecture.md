@@ -41,7 +41,7 @@ There is exactly one `requestAnimationFrame` loop (`src/core/loop.js`). Every an
 
 ## Robots (`src/robots/`)
 
-Each file in `morphologies/` builds one body plan from three.js primitives and returns `{ group, update }`. `behaviours.js` holds pure functions that answer “where does this robot want to be at time t” (patrol the ring, surf a beam, orbit the galaxy, escort the camera, probe the platform in view). `fleet.js` assigns body plans and behaviours, flies each robot toward its target with a soft lag, turns robots toward the pointer and handles clicks (barrel roll).
+Each file in `morphologies/` builds one body plan from three.js primitives and returns `{ group, update }`. `behaviours.js` holds pure functions that answer “where does this robot want to be at time t” (patrol the ring, surf a beam, orbit the galaxy, flock, escort the camera, probe the platform in view). The flock is a fixed V formation on one shared path, not a simulation of flocking: a member's place depends only on the time and on its slot, so it can be tested and parked like every other behaviour (the comment on `flock()` says how that relates to [boids](https://www.red3d.com/cwr/boids/)). `fleet.js` assigns body plans and behaviours, flies each robot toward its target with a soft lag, turns robots toward the pointer and handles clicks (barrel roll).
 
 ## Backdrops (`src/sketches/`)
 
