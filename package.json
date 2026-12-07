@@ -14,7 +14,11 @@
     "test": "vitest run",
     "fetch:snapshots": "node scripts/fetch-snapshots.mjs",
     "fetch:figures": "node scripts/fetch-figures.mjs",
-    "capture:screenshots": "node scripts/capture-screenshots.mjs"
+    "capture:screenshots": "node scripts/capture-screenshots.mjs",
+    "check:browsers": "node scripts/check-browsers.mjs",
+    "measure:slow-devices": "node scripts/measure-slow-devices.mjs",
+    "check:screen-reader": "node scripts/check-screen-reader.mjs",
+    "report:checks": "node scripts/report-checks.mjs"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
@@ -23,7 +27,9 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "jsdom": "^31.0.1",
+    "playwright": "^1.65.2",
     "sharp": "^0.35.6",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
