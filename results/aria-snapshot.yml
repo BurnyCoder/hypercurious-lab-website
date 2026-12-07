@@ -1,0 +1,456 @@
+- link "Skip to the projects":
+  - /url: "#flight"
+- banner:
+  - button "Pause motion"
+  - paragraph: Motion resumed
+  - navigation "Platforms":
+    - list:
+      - listitem:
+        - 'link "Platform 01: Verifiable mechanistic interpretability by grading explanations using simulations"':
+          - /url: "#platform-01"
+      - listitem:
+        - 'link "Platform 02: Geometry of representations of mathematics in LLMs"':
+          - /url: "#platform-02"
+      - listitem:
+        - 'link "Platform 03: Topology of neural geometry in LLM mechanistic interpretability"':
+          - /url: "#platform-03"
+      - listitem:
+        - 'link "Platform 04: Training facts into LLMs"':
+          - /url: "#platform-04"
+      - listitem:
+        - 'link "Platform 05: Reinforcement Learning Locomotion Steering Vectors"':
+          - /url: "#platform-05"
+      - listitem:
+        - 'link "Platform 06: Deep work monitor: Jarvis Waifu Supervisor"':
+          - /url: "#platform-06"
+      - listitem:
+        - 'link "Platform 07: AI/ML scientist researcher AGENTS.md"':
+          - /url: "#platform-07"
+      - listitem:
+        - 'link "Platform 08: Auto eureka scientist agent harness"':
+          - /url: "#platform-08"
+      - listitem:
+        - 'link "Platform 09: Auto but actually fact checker evaluator"':
+          - /url: "#platform-09"
+      - listitem:
+        - 'link "Platform 10: Auto fact checker of websites apps"':
+          - /url: "#platform-10"
+      - listitem:
+        - 'link "Platform 11: Reinforcement learning in Trackmania-like racing game"':
+          - /url: "#platform-11"
+      - listitem:
+        - 'link "Platform 12: Verifying verifier of verifier LLM reinforcement learning"':
+          - /url: "#platform-12"
+      - listitem:
+        - 'link "Platform 13: Top AI papers visualized alphaXiv"':
+          - /url: "#platform-13"
+      - listitem:
+        - 'link "Platform 14: Phylogenetic geometry of tree of life in LLMs mechanistic interpretability"':
+          - /url: "#platform-14"
+      - listitem:
+        - 'link "Platform 15: Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas"':
+          - /url: "#platform-15"
+      - listitem:
+        - 'link "Platform 16: Occam''s razor reinforcement learning LLM as a judge"':
+          - /url: "#platform-16"
+      - listitem:
+        - 'link "Platform 17: Truth through multi-agentic good-faith disagreement"':
+          - /url: "#platform-17"
+      - listitem:
+        - 'link "Platform 18: Quantum gravity bench"':
+          - /url: "#platform-18"
+      - listitem:
+        - 'link "Platform 19: Explanatory power reinforcement learning LLM as a judge"':
+          - /url: "#platform-19"
+      - listitem:
+        - 'link "Platform 20: General physics attention residuals transformer"':
+          - /url: "#platform-20"
+- main:
+  - region "Hypercurious Lab":
+    - paragraph: Orbiting the galactic collider
+    - heading "Hypercurious Lab" [level=1]
+    - paragraph: Studying the science of AI
+    - paragraph:
+      - text: Led by AI researcher Libor "Burny" Burian
+      - link "https://burnyverse.com/":
+        - /url: https://burnyverse.com/
+    - link "Scroll to fly":
+      - /url: "#platform-01"
+  - region "Projects":
+    - article "Verifiable mechanistic interpretability by grading explanations using simulations":
+      - paragraph: 01 Docking bay 1 of 20
+      - heading "Verifiable mechanistic interpretability by grading explanations using simulations" [level=2]:
+        - link "Verifiable mechanistic interpretability by grading explanations using simulations":
+          - /url: https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations
+      - paragraph: Agents can now do somewhat automated research in domains where you have a metric, a single number, a rubric, that you can hillclimb.
+      - paragraph: This metric is used to make agents continually try to get a better and better score in a loop, and also to train the agents to perform better at the task using reinforcement learning.
+      - paragraph: So the bottleneck in automated mechanistic interpretability (a field that is reverse-engineering structures learned by neural networks) is moving towards verifying if the explanation of the model internals is correct.
+      - paragraph: You generate tons of explanations, and then you score each of the explanations to determine which one is relatively better than the others.
+      - paragraph: In ordinary mechanistic interpretability, you (or an agent) look at a neural network and create a compressed explanation that’s more understandable to a human.
+      - paragraph: "Here we do the inverse as a scoring metric: Given an explanation, can you create neural network weights that are as faithful to the original network as possible?"
+      - paragraph: "We grade mechanistic interpretability explanations by simulation: a weights-blind, offline local LLM agent rebuilds the weights of a neural network (such as a modular-addition transformer) from the explanation, scored by output KL and hidden-state similarity between the reconstructed model and the original model that the explanation is trying to explain."
+      - paragraph:
+        - 'link "GitHub : Verifiable mechanistic interpretability by grading explanations using simulations"':
+          - /url: https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations
+        - 'link "Live site : Verifiable mechanistic interpretability by grading explanations using simulations"':
+          - /url: https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/
+        - 'link "Project hologram : Verifiable mechanistic interpretability by grading explanations using simulations"':
+          - /url: /hypercurious-lab-website/figures/01-1-architecture.webp
+    - article "Geometry of representations of mathematics in LLMs":
+      - paragraph: 02 Docking bay 2 of 20
+      - heading "Geometry of representations of mathematics in LLMs" [level=2]:
+        - link "Geometry of representations of mathematics in LLMs":
+          - /url: https://github.com/BurnyCoder/geometry-of-representations-of-mathematics-in-llms
+      - paragraph: Modern LLMs are capable of proving the most difficult mathematical problems like the Riemann hypothesis. But how do they do it?
+      - paragraph: Research in mechanistic interpretability is finding that all sorts of concepts in LLMs are internally in activations represented as various shapes, such as days in a week being represented by a circle, as seen in Goodfire’s neural geometry work.
+      - paragraph: "Here we ask: Do LLMs organize mathematical concepts geometrically?"
+      - paragraph: We find that concepts from abstract algebra form a lattice, with directions corresponding to axioms.
+      - paragraph: We also explore field maps and ordered chains.
+      - paragraph: Later we want to understand if different proof strategies being composed also form some manifolds and circuits as the models are solving more complex mathematical problems.
+      - paragraph:
+        - 'link "GitHub : Geometry of representations of mathematics in LLMs"':
+          - /url: https://github.com/BurnyCoder/geometry-of-representations-of-mathematics-in-llms
+        - 'link "Live site : Geometry of representations of mathematics in LLMs"':
+          - /url: https://burnycoder.github.io/geometry-of-representations-of-mathematics-in-llms/
+        - 'link "Project hologram : Geometry of representations of mathematics in LLMs"':
+          - /url: /hypercurious-lab-website/figures/02-1-architecture.webp
+    - article "Topology of neural geometry in LLM mechanistic interpretability":
+      - paragraph: 03 Docking bay 3 of 20
+      - heading "Topology of neural geometry in LLM mechanistic interpretability" [level=2]:
+        - link "Topology of neural geometry in LLM mechanistic interpretability":
+          - /url: https://github.com/BurnyCoder/topology-of-neural-geometry-in-llm-mechanistic-interpretability
+      - paragraph: "Research in mechanistic interpretability is finding that all sorts of concepts in LLMs are internally in activations represented as various shapes, such as days in a week being represented by a circle, as seen in Goodfire’s neural geometry work. Here we count holes in those shapes using topology of top-3-PCA neural activation clouds: exact Betti numbers of fitted shapes, persistent homology, and a test of whether cyclic concepts travel around a hole."
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/topology-of-neural-geometry-in-llm-mechanistic-interpretability/blob/6a964435c9924024f5ee8949dd7787a3a64bdab5/README.md
+      - paragraph: "All real-data results are observational: they describe geometry and label order, not causal use by the model. The full registered observational test passes for 0 of three primary datasets by fitted shape and 0 by persistent homology. Weekdays, months and modular residues fail at different steps. Residues align and wind once in three dimensions, then lose the required coordinate in ten PCs."
+      - paragraph: A benchmark of 39000 synthetic clouds with known topology scores the instruments against baselines and controls. Persistence (P, 0.618) beats the majority-vector control (Bc, 0.555) but trails a validation-tuned threshold (Ba, 0.714) and the fitted-family baseline (Bb, 0.812) in equal-family accuracy.
+      - paragraph:
+        - 'link "GitHub : Topology of neural geometry in LLM mechanistic interpretability"':
+          - /url: https://github.com/BurnyCoder/topology-of-neural-geometry-in-llm-mechanistic-interpretability
+        - 'link "Live site : Topology of neural geometry in LLM mechanistic interpretability"':
+          - /url: https://burnycoder.github.io/topology-of-neural-geometry-in-llm-mechanistic-interpretability/
+        - 'link "Project hologram : Topology of neural geometry in LLM mechanistic interpretability"':
+          - /url: /hypercurious-lab-website/figures/03-1-fig-pipeline.webp
+    - article "Training facts into LLMs":
+      - paragraph: 04 Docking bay 4 of 20
+      - heading "Training facts into LLMs" [level=2]:
+        - link "Training facts into LLMs":
+          - /url: https://github.com/BurnyCoder/training-facts-into-llms
+      - paragraph: Training a fact into an LLM and seeing when it works and when it fails. Using HuggingFace Transformers, PEFT, TRL using text-only BF16 LoRA with frozen vision, fine-tuning on fact, minimal-pair contrast, and knowledge-rehearsal examples, selecting checkpoints on a disjoint six-example validation set after an untouched-base baseline, and evaluating recall, near-name, knowledge retention.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/training-facts-into-llms/blob/539dc05725928ffd5521ebf951538880010e96d6/README.md
+      - paragraph: Making a model repeat the fact is easy. The hard part is keeping the fact attached to the right name and leaving everything else the model knew intact.
+      - paragraph: "Historical Qwen3.5: 9 attempts, 8 tuned evaluations, 0 accepted. Separate Qwen3.8 study: 1 completed run; recall changed from 0/12 to 11/12, with 8/8 near-name safety and 8/8 knowledge controls. Outcome: accepted."
+      - paragraph: These are bounded observations on a reused regression suite, not a general claim that the method reliably teaches arbitrary facts. There are no random-control model runs, isolated component ablations, or seed replications. Final near-name prompts invite abstention and recall prompts do not. Passing near-name safety therefore does not show that the adapter would abstain on a look-alike name asked plainly.
+      - paragraph:
+        - 'link "GitHub : Training facts into LLMs"':
+          - /url: https://github.com/BurnyCoder/training-facts-into-llms
+        - 'link "Live site : Training facts into LLMs"':
+          - /url: https://burnycoder.github.io/training-facts-into-llms/
+        - 'link "Project hologram : Training facts into LLMs"':
+          - /url: /hypercurious-lab-website/figures/04-1-overview-card.webp
+    - article "Reinforcement Learning Locomotion Steering Vectors":
+      - paragraph: 05 Docking bay 5 of 20
+      - heading "Reinforcement Learning Locomotion Steering Vectors" [level=2]:
+        - link "Reinforcement Learning Locomotion Steering Vectors":
+          - /url: https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors
+      - paragraph: LLMs are increasingly trained using reinforcement learning (RL) from verifiable rewards instead of imitating human data, and that trend will continue.
+      - paragraph: RL has the potential to teach the model concepts and behaviors that no human thought about before.
+      - paragraph: How do we reverse engineer those? This might be important for future superhuman RL agents in coding, math, cybersecurity, robotics, etc.
+      - paragraph: Here we do mechanistic interpretability and steering of models trained via reinforcement learning without any human data from just rewards.
+      - paragraph: Starting with the simplest locomotion agents using the simplest methods.
+      - paragraph: Here we find and add steering vectors to the policy's hidden activations to produce changes in behavior, such as sideways velocity.
+      - paragraph: We collect unsteered rollouts, extract contrasting activation means, select intervention strengths on validation episodes, and check them on fresh paired episodes. We use Python + uv, PyTorch + Torchvision, Stable-Baselines3, Gymnasium + MuJoCo, Hugging Face Hub, NumPy, SciPy.
+      - paragraph:
+        - 'link "GitHub : Reinforcement Learning Locomotion Steering Vectors"':
+          - /url: https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors
+        - 'link "Live site : Reinforcement Learning Locomotion Steering Vectors"':
+          - /url: https://burnycoder.github.io/reinforcement-learning-locomotion-steering-vectors/
+        - 'link "Project hologram : Reinforcement Learning Locomotion Steering Vectors"':
+          - /url: /hypercurious-lab-website/figures/05-1-architecture.webp
+    - 'article "Deep work monitor: Jarvis Waifu Supervisor"':
+      - paragraph: 06 Docking bay 6 of 20
+      - 'heading "Deep work monitor: Jarvis Waifu Supervisor" [level=2]':
+        - 'link "Deep work monitor: Jarvis Waifu Supervisor"':
+          - /url: https://github.com/BurnyCoder/deep-work-jarvis-waifu-supervisor
+      - paragraph: Keep your productivity in check using an AI-powered productivity monitor that watches your screen and webcam to keep you focused on your tasks. Deep work loop with Vision LLM and TTS using OpenAI API, screen/webcam capturing, blocking websites and apps with Python and libraries like opencv-python, frontend dashboard in JavaScript.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/deep-work-jarvis-waifu-supervisor/blob/b5d4f54d8f5d78c0210058027ab2bdc1f67b151b/README.md
+      - paragraph: Deep Work is a personal Windows 11 focus app. The app does not train or fine-tune a model. Its methodology is runtime observation plus prompted inference over a short rolling image history. The main evidence is the visible task state; timestamps, cursor motion, video frames, or posture changes alone are not treated as progress. The latest verdict can be corrected without erasing the original model label.
+      - paragraph: Hosts policy enumerates explicit domains; it is not wildcard filtering. App policy kills case-insensitive exact process-name matches abruptly, without checking executable path or owner. Files are unencrypted, have no automatic rotation or pruning, and can contain private data.
+      - paragraph:
+        - 'link "GitHub : Deep work monitor: Jarvis Waifu Supervisor"':
+          - /url: https://github.com/BurnyCoder/deep-work-jarvis-waifu-supervisor
+        - 'link "Project hologram : Deep work monitor: Jarvis Waifu Supervisor"':
+          - /url: /hypercurious-lab-website/figures/06-1-live-session.webp
+    - article "AI/ML scientist researcher AGENTS.md":
+      - paragraph: 07 Docking bay 7 of 20
+      - heading "AI/ML scientist researcher AGENTS.md" [level=2]:
+        - link "AI/ML scientist researcher AGENTS.md":
+          - /url: https://github.com/BurnyCoder/ai-ml-scientist-researcher-agents-md
+      - paragraph: How to force agents to do proper science? Make them reward hack less! Make them commit fewer scientific crimes! Make them fact-check themselves and classify if they committed scientific crimes! Some of my AGENTS.md instructions for AI research and engineering.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/ai-ml-scientist-researcher-agents-md/blob/1462c2fcf2d56b8e144b03186ac51120cb9810aa/README.md
+      - paragraph: Think and act like a scientist. Read the important papers in full; don't just read abstracts; feel free to download them.
+      - paragraph: Pre-specify the hypothesis, primary metric, and analysis plan. Write down in advance what result would falsify the hypothesis. Good experiments distinguish between hypotheses. Statistically significant positive results are good. Have error bars and confidence intervals. Also report negative results. Don't cherry-pick. Don't p-hack.
+      - paragraph: Red team yourself, adversarially review yourself. Like a NeurIPS reviewer. Inform, not persuade. Avoid the trap of overclaiming or ignoring limitations. Make sure every number comes from a script that reads results files. No hand-typed numbers, and one command regenerates all tables and figures.
+      - paragraph:
+        - 'link "GitHub : AI/ML scientist researcher AGENTS.md"':
+          - /url: https://github.com/BurnyCoder/ai-ml-scientist-researcher-agents-md
+    - article "Auto eureka scientist agent harness":
+      - paragraph: 08 Docking bay 8 of 20
+      - heading "Auto eureka scientist agent harness" [level=2]:
+        - link "Auto eureka scientist agent harness":
+          - /url: https://github.com/BurnyCoder/auto-eureka-scientist-agent-harness
+      - paragraph: End-to-end scientist agentic harness that researches with literature review, preregisters hypotheses with math, implements code, runs experiments, analyzes results with statistics, writes paper, reviews, publishes to GitHub and HuggingFace. Makes sure every phase happens more properly and is double-checked. Uses Claude Code or Codex CLIs many times.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/auto-eureka-scientist-agent-harness/blob/2b75f149c98db0daca5dd1c90dbdc64e599d268e/README.md
+      - paragraph: "The motivation is inspectable execution: an agent's claim that it finished is insufficient. Protocol hashes, predictions, checkpoint hashes, source retrievals, publication receipts, and SQLite state make completion and failure visible. It does not guarantee correct science."
+      - paragraph: The original Haiku trial stopped at its time limit with missing phases. Luna completed its controller phases but needed mechanical provenance repairs. The supplied training fixture makes these trials tests of research orchestration and inspection, not independent algorithm invention or model superiority.
+      - paragraph: In plain language, regularization did not improve observed accuracy over the unregularized network; shuffled-label controls performed much worse than real-label training. This narrow result does not establish equivalence or rule out every confound.
+      - paragraph:
+        - 'link "GitHub : Auto eureka scientist agent harness"':
+          - /url: https://github.com/BurnyCoder/auto-eureka-scientist-agent-harness
+        - 'link "Live site : Auto eureka scientist agent harness"':
+          - /url: https://burnycoder.github.io/auto-eureka-scientist-agent-harness/
+        - 'link "Project hologram : Auto eureka scientist agent harness"':
+          - /url: /hypercurious-lab-website/figures/08-1-architecture.webp
+    - article "Auto but actually fact checker evaluator":
+      - paragraph: 09 Docking bay 9 of 20
+      - heading "Auto but actually fact checker evaluator" [level=2]:
+        - link "Auto but actually fact checker evaluator":
+          - /url: https://github.com/BurnyCoder/auto-but-actually-fact-checker-evaluator
+      - paragraph: Configurable rigorous LLM fact-checker with UI. Every claim gets an accuracy score, every verdict label and evaluative condition gets a 0–100 % score plus a confidence %, and the corrected text can be re-checked iteratively until it is accurate. Fact-check it from the perspective of various good scientists. You can run it anywhere from one non-agentic API call up to Claude Code / Codex agents with subagents. Uses Gradio, OpenAI Python SDK, Anthropic Python SDK, scikit-learn, statsmodels, matplotlib.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/auto-but-actually-fact-checker-evaluator/blob/473f8db472fef23c522dbe671defa7ab04cc610b/README.md
+      - paragraph: A pre-registered benchmark harness compares configurations on the same items. The data is SciFact claims, labelled SUPPORT vs CONTRADICT. These SciFact runs use n = 200 balanced claims, gpt-6-luna, and one call per claim; A–C were pre-specified and D was post hoc.
+      - paragraph: Search-enabled configurations scored higher in this experiment. No improvement from the rigorous prompt was detected with search (B − C = −0.025 [−0.061, +0.010]) or without it (D − A = +0.010). This does not establish equality.
+      - paragraph: Does "iterate until accurate" produce correct text? Only partly (Exp07, pre-registered). Treat the loop's "accurate" label as a claim to verify, not a verification.
+      - paragraph:
+        - 'link "GitHub : Auto but actually fact checker evaluator"':
+          - /url: https://github.com/BurnyCoder/auto-but-actually-fact-checker-evaluator
+        - 'link "Project hologram : Auto but actually fact checker evaluator"':
+          - /url: /hypercurious-lab-website/figures/09-1-app.webp
+    - article "Auto fact checker of websites apps":
+      - paragraph: 10 Docking bay 10 of 20
+      - heading "Auto fact checker of websites apps" [level=2]:
+        - link "Auto fact checker of websites apps":
+          - /url: https://github.com/BurnyCoder/auto-fact-checker-of-websites-apps
+      - paragraph: "Fact-check the claims you see in Chrome and desktop apps (Discord, ...) with a Claude Agent SDK agent: web search, sandboxed bash, sourced corrections, calibrated confidence."
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/auto-fact-checker-of-websites-apps/blob/57da32a23104eb3ae8e23e742f902be7f73f4247/README.md
+      - paragraph: "Why: misinformation reaches people wherever they read, not only on web pages. A Chrome extension underlines claims inline on web pages; for everything else, Windows OCR reads the screen and a click-through overlay boxes each claim."
+      - paragraph: "H1. Web tools (fact-check sites blocked) vs answering from memory: +21.7 accuracy points (95 % CI +11.7 to +30.8; n = 120; Holm-adjusted p < 0.001) → supported. H2. Allowing existing fact-check sites vs blocking them: +1.7 accuracy points (95 % CI -5.8 to +9.2; n = 120; Holm-adjusted p = 0.412) → not supported (inconclusive at this sample size)."
+      - paragraph: "H3. Reading the claim through rendering + Windows OCR vs exact text: +0.8 points (one-sided 95 % lower bound -2.0; margin −3; n = 500; mean OCR character error rate 1.09 %) → non-inferior. Confidence calibration (product setting): mean stated confidence 78.5 % vs accuracy 71.7 %; Brier 0.157, ECE 0.104."
+      - paragraph:
+        - 'link "GitHub : Auto fact checker of websites apps"':
+          - /url: https://github.com/BurnyCoder/auto-fact-checker-of-websites-apps
+        - 'link "Live site : Auto fact checker of websites apps"':
+          - /url: https://burnycoder.github.io/auto-fact-checker-of-websites-apps/
+        - 'link "Project hologram : Auto fact checker of websites apps"':
+          - /url: /hypercurious-lab-website/figures/10-1-architecture.webp
+    - article "Reinforcement learning in Trackmania-like racing game":
+      - paragraph: 11 Docking bay 11 of 20
+      - heading "Reinforcement learning in Trackmania-like racing game" [level=2]:
+        - link "Reinforcement learning in Trackmania-like racing game":
+          - /url: https://github.com/BurnyCoder/reinforcement-learning-in-trackmania-like-racing-game
+      - paragraph: "RacingMania: an original 3D time-attack racing game for the browser, and reinforcement learning drivers trained on a batched GPU port of its car physics."
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/reinforcement-learning-in-trackmania-like-racing-game/blob/3ddfb2ea14d4f782a64dcae3e084dc61e6a846a9/README.md
+      - paragraph: The research question is whether one policy, trained with PPO (Schulman et al. 2017) on tens of thousands of procedurally generated tracks, can drive tracks it has never seen, and how it compares with a classical scripted driver and with specialists trained on a single track.
+      - paragraph: On the 971 unseen test tracks the generalist finished 81.5 % (95 % CI 79.0 % to 83.8 %) with a success-weighted speed (SWS) of 1.214 [1.177, 1.250]; 1.0 means the scripted driver's reference time on every track (the scripted driver itself scores 0.998 in its official evaluation). It falls off corners that are tighter than any it practised on, and drivers trained on a single track mostly fail on other tracks.
+      - paragraph: "Preliminary: 1 seed per trained configuration, so the intervals reflect only which tracks were sampled, not seed-to-seed variation; the preregistered tests of H1-H3 have not run yet. Training was paused on 2026-11-14."
+      - paragraph:
+        - 'link "GitHub : Reinforcement learning in Trackmania-like racing game"':
+          - /url: https://github.com/BurnyCoder/reinforcement-learning-in-trackmania-like-racing-game
+        - 'link "Live site : Reinforcement learning in Trackmania-like racing game"':
+          - /url: https://burnycoder.github.io/reinforcement-learning-in-trackmania-like-racing-game/
+        - 'link "Project hologram : Reinforcement learning in Trackmania-like racing game"':
+          - /url: /hypercurious-lab-website/figures/11-1-diagram-system.webp
+    - article "Verifying verifier of verifier LLM reinforcement learning":
+      - paragraph: 12 Docking bay 12 of 20
+      - heading "Verifying verifier of verifier LLM reinforcement learning" [level=2]:
+        - link "Verifying verifier of verifier LLM reinforcement learning":
+          - /url: https://github.com/BurnyCoder/verifying-verifier-of-verifier-llm-reinforcement-learning
+      - paragraph: Verifying a verifier of a verifier! Instead of just a second verifier verifying a first verifier, also have a third verifier verifying the second verifier of the first verifier!
+      - paragraph: DeepSeek and others showed that in LLM RLVR, when you have an LLM as a judge, you can also try a second LLM as a judge that judges the first LLM as a judge.
+      - paragraph: So I thought of adding a third LLM as a judge that judges the second judge that judges the first judge.
+      - paragraph: An experimental study of three recursive LLM judges as online GRPO rewards with exact evidence audits.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/verifying-verifier-of-verifier-llm-reinforcement-learning/blob/4b0a8de96b6c7cb8a875d698ceb7a217883c2b40/README.md
+      - paragraph: Whether a further level helps when its verdict is the online reinforcement-learning reward had not been measured against exact ground truth. A small language model solves numbered arithmetic problems.
+      - paragraph: "Positive: a second judge helped. Negative: a third judge did not help. Negative: with Qwen2.5-1.5B-Instruct judges, the third judge collapsed training."
+      - paragraph: The preregistered three-seed held-out comparison has not run, so every result above is a single-seed development estimate on 32 problems.
+      - paragraph:
+        - 'link "GitHub : Verifying verifier of verifier LLM reinforcement learning"':
+          - /url: https://github.com/BurnyCoder/verifying-verifier-of-verifier-llm-reinforcement-learning
+        - 'link "Live site : Verifying verifier of verifier LLM reinforcement learning"':
+          - /url: https://burnycoder.github.io/verifying-verifier-of-verifier-llm-reinforcement-learning/
+        - 'link "Project hologram : Verifying verifier of verifier LLM reinforcement learning"':
+          - /url: /hypercurious-lab-website/figures/12-1-architecture.webp
+    - article "Top AI papers visualized alphaXiv":
+      - paragraph: 13 Docking bay 13 of 20
+      - heading "Top AI papers visualized alphaXiv" [level=2]:
+        - link "Top AI papers visualized alphaXiv":
+          - /url: https://github.com/BurnyCoder/top-ai-papers-visualized-alphaxiv
+      - paragraph: Searchable semantic atlas of alphaXiv papers with clustering into topics and with downloadable data and projection fidelity benchmarks.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/top-ai-papers-visualized-alphaxiv/blob/876acb57ef74850551fdbc01aadc20f62bf789ee/README.md
+      - paragraph: A flat picture cannot keep every neighborhood of a 3,072-dimensional space. Readers still treat "close on the map" as "related". The atlas measures how often that holds, so the interface can show the true related papers when the map misleads.
+      - paragraph: OpenAI text-embedding-3-large turns each title and abstract into a vector. Exact cosine nearest neighbors in that vector space define each paper's ten "true" related papers. UMAP lays the vectors out in two dimensions for the map.
+      - paragraph: UMAP kept more original neighbors than PCA, and PCA more than shuffled positions, at every measured seed of every edition. In every edition most of a paper's true neighbors were not among its ten nearest dots, so the map alone is a poor guide to a paper's closest relatives. The full catalog's cross-seed test is still pending.
+      - paragraph:
+        - 'link "GitHub : Top AI papers visualized alphaXiv"':
+          - /url: https://github.com/BurnyCoder/top-ai-papers-visualized-alphaxiv
+        - 'link "Live site : Top AI papers visualized alphaXiv"':
+          - /url: https://burnycoder.github.io/top-ai-papers-visualized-alphaxiv/
+        - 'link "Project hologram : Top AI papers visualized alphaXiv"':
+          - /url: /hypercurious-lab-website/figures/13-1-architecture.webp
+    - article "Phylogenetic geometry of tree of life in LLMs mechanistic interpretability":
+      - paragraph: 14 Docking bay 14 of 20
+      - heading "Phylogenetic geometry of tree of life in LLMs mechanistic interpretability" [level=2]:
+        - link "Phylogenetic geometry of tree of life in LLMs mechanistic interpretability":
+          - /url: https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability
+      - paragraph: "Do LLMs arrange animal species along the tree of life? Does the geometry of representations in hidden states that an LLM computes match the phylogenetic tree? What shape does the geometry take: tree, clusters, gradient, curved manifold? For about 400 animal species names (lion, house sparrow, honey bee,…)."
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/9325fd51de9492d7e2f1b913fd30e2a84f6bc6bc/README.md
+      - paragraph: Given three animals from the same broad group, does the model place the pair with the most recent common ancestor closest together?
+      - paragraph: English names carry clues of their own. The study therefore compares relatives within the same broad group and checks spelling, token count, Wikipedia sitelinks, and word co-occurrence as alternative explanations.
+      - paragraph: Qwen identified the closest relatives above chance on the final panel. Its advantage over both untrained networks depends on whether uncertainty is estimated across families or whole orders. The low-dimensional plots and graph-distance comparisons do not establish a nested tree-shaped manifold. In short, inside familiar groups the model's geometry partly mirrors the tree of life, but how and why remain open.
+      - paragraph:
+        - 'link "GitHub : Phylogenetic geometry of tree of life in LLMs mechanistic interpretability"':
+          - /url: https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability
+        - 'link "Live site : Phylogenetic geometry of tree of life in LLMs mechanistic interpretability"':
+          - /url: https://burnycoder.github.io/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/
+        - 'link "Project hologram : Phylogenetic geometry of tree of life in LLMs mechanistic interpretability"':
+          - /url: /hypercurious-lab-website/figures/14-1-architecture.webp
+    - article "Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas":
+      - paragraph: 15 Docking bay 15 of 20
+      - heading "Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas" [level=2]:
+        - link "Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas":
+          - /url: https://github.com/BurnyCoder/circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas
+      - paragraph: Interactive colourful atlas of various popular circuits and manifolds from various mechanistic interpretability papers that I find interesting! Cited atlas of circuits, manifolds, neurons, SAE features, steering vectors and attribution graphs found inside neural networks, recomputed on open models.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas/blob/6bd40b535be585ddbcbb317f418383ed36a7a4d5/README.md
+      - paragraph: Interpretability results are scattered across blog posts, Distill articles, Transformer Circuits papers, arXiv and LessWrong. Many have never been re-run outside the original lab, and many concern closed models.
+      - paragraph: The atlas puts circuits and geometry in one place. It labels fidelity explicitly (recomputed / replicated / redrawn) and reports replication verdicts, failures included. The tests use matched controls (random heads/directions, shuffled labels, random-init models). Changes made after results for a claim had been seen are listed in its post-review section and flagged post-hoc everywhere.
+      - paragraph: "The classic circuits replicate on the open models they were found in. Geometry: some replicates, several passes turned out to be uninformative. Emotions: valence replicates strongly, but PC2 does not track arousal and steering (weaker than the paper's) does not move preferences."
+      - paragraph:
+        - 'link "GitHub : Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas"':
+          - /url: https://github.com/BurnyCoder/circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas
+        - 'link "Live site : Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas"':
+          - /url: https://burnycoder.github.io/circuits-and-manifolds-from-mechanistic-interpretability-in-llms-and-other-models-atlas/
+        - 'link "Project hologram : Circuits and manifolds from mechanistic interpretability in LLMs and other models atlas"':
+          - /url: /hypercurious-lab-website/figures/15-1-explorer-nn.webp
+    - article "Occam's razor reinforcement learning LLM as a judge":
+      - paragraph: 16 Docking bay 16 of 20
+      - heading "Occam's razor reinforcement learning LLM as a judge" [level=2]:
+        - link "Occam's razor reinforcement learning LLM as a judge":
+          - /url: https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge
+      - paragraph: Can an LLM judge reward simpler, fully justified solutions better than merely rewarding short outputs? This project studies that question with Qwen3.5, group-relative reinforcement learning, deterministic correctness checks, and an independent Gemma 4 evaluator across mathematics, introductory physics, and Python programming.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge/blob/e89d734a5e4d2ebd656b0a5b280a93196f9bcc1d/README.md
+      - paragraph: The proposed contribution is a controlled comparison of an adequacy-gated semantic simplicity reward against matched length and prompting alternatives. Under the reward rule, correct answers missing essential reasoning earn correctness credit but no simplicity bonus.
+      - paragraph: "Status: the exploratory Occam pilot finished its scheduled updates and saved a checkpoint, without a demonstrated learning signal. All sampled traces hit the completion cap and failed verification; this does not establish that every mathematical statement in them was wrong. The correctness gate never admitted a trace to the training judge, so this pilot did not test the semantic reward's effectiveness."
+      - paragraph: Independent Gemma 4 evaluation is planned and has not run. The training judge still fails qualification; the training-only waiver preserves that failure. No measured comparison exists yet.
+      - paragraph:
+        - 'link "GitHub : Occam''s razor reinforcement learning LLM as a judge"':
+          - /url: https://github.com/BurnyCoder/occams-razor-reinforcement-learning-llm-as-a-judge
+        - 'link "Live site : Occam''s razor reinforcement learning LLM as a judge"':
+          - /url: https://burnycoder.github.io/occams-razor-reinforcement-learning-llm-as-a-judge/
+        - 'link "Project hologram : Occam''s razor reinforcement learning LLM as a judge"':
+          - /url: /hypercurious-lab-website/figures/16-1-architecture.webp
+    - article "Truth through multi-agentic good-faith disagreement":
+      - paragraph: 17 Docking bay 17 of 20
+      - heading "Truth through multi-agentic good-faith disagreement" [level=2]:
+        - link "Truth through multi-agentic good-faith disagreement":
+          - /url: https://github.com/BurnyCoder/truth-through-multi-agentic-good-faith-disagreement
+      - paragraph: "Truth Through Good-Faith Disagreement: Preregistered multi-agent epistemic deliberation experiment using Claude Code + Claude Haiku. Spawn a diverse panel of agents holding genuinely different beliefs and disciplinary lenses (e.g., 9 perspectives for \"Is AI conscious?\" and 5 ML paradigms for \"Which AI should I use here?\"). Have each agent commit privately in Round 0 to an answer, confidence, and falsification conditions before seeing peers. Require Rapoport Steelmanning (checked by a blind Ideological Turing Test against secret decoy strawmans), Double Crux isolation, evidence-gated anti-sycophancy belief updates, and consensus-free synthesis."
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/truth-through-multi-agentic-good-faith-disagreement/blob/e8fe8b8543652b954dbec4ed818c0e4e248dff47/README.md
+      - paragraph: When you ask one AI a hard or contested question, you usually get one smoothed-over answer.
+      - paragraph: On claude-haiku-5-5, the protocol (GFD-Full) did not beat cheaper baselines on objective multiple-choice questions. It tied Vanilla-MAD and Adversarial-ZeroSum at 82.2% (37/45) and cost 2.63× as much as Vanilla-MAD per Track A item.
+      - paragraph: "What remains positive is exploratory: A same-family LLM judge preferred GFD-Full's Track B \"epistemic maps\" over Vanilla-MAD's 14–0. Against Adversarial-ZeroSum the preference was not significant in either run. Remaining caveats: a same-family judge, one judge model, and 16 questions."
+      - paragraph:
+        - 'link "GitHub : Truth through multi-agentic good-faith disagreement"':
+          - /url: https://github.com/BurnyCoder/truth-through-multi-agentic-good-faith-disagreement
+        - 'link "Live site : Truth through multi-agentic good-faith disagreement"':
+          - /url: https://burnycoder.github.io/truth-through-multi-agentic-good-faith-disagreement/
+        - 'link "Project hologram : Truth through multi-agentic good-faith disagreement"':
+          - /url: /hypercurious-lab-website/figures/17-1-fig3-pareto-compute.webp
+    - article "Quantum gravity bench":
+      - paragraph: 18 Docking bay 18 of 20
+      - heading "Quantum gravity bench" [level=2]:
+        - link "Quantum gravity bench":
+          - /url: https://github.com/BurnyCoder/quantum-gravity-bench
+      - paragraph: "LLMs are solving the Riemann hypothesis, but are they solving the biggest problems in physics? Let's measure it using quantum gravity bench: Can an AI system originate a novel theory of quantum gravity that the physics community accepts as a research programme on the level of loop quantum gravity, causal sets, causal dynamical triangulations or string theory? A grand-challenge benchmark. Score so far: 0."
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/quantum-gravity-bench/blob/c4ceda9bb2c0fdc9afb7476b1415cda190407dde/README.md
+      - paragraph: The Planck energy (≈1.22 × 10¹⁹ GeV, CODATA 2022) is about 10¹⁵ times the LHC record collision energy. No direct test is in sight, so whether physicists take a theory up as a research programme is the bar we can actually measure. To pass, a lab has to put forward work that independent physicists find worth building on. Flooding arXiv does not get there.
+      - paragraph: "Problem-solving benchmarks measure solving posed problems, not originating theories. We know of no benchmark for originating a research programme. Status (rules v1.0, checked 2026-12-03): 0 of 9 tracked AI labs have passed."
+      - paragraph:
+        - 'link "GitHub : Quantum gravity bench"':
+          - /url: https://github.com/BurnyCoder/quantum-gravity-bench
+        - 'link "Live site : Quantum gravity bench"':
+          - /url: https://burnycoder.github.io/quantum-gravity-bench/
+    - article "Explanatory power reinforcement learning LLM as a judge":
+      - paragraph: 19 Docking bay 19 of 20
+      - heading "Explanatory power reinforcement learning LLM as a judge" [level=2]:
+        - link "Explanatory power reinforcement learning LLM as a judge":
+          - /url: https://github.com/BurnyCoder/explanatory-power-reinforcement-learning-llm-as-a-judge
+      - paragraph: Training LLMs for Explanatory Power via Dr. GRPO with a 9-Criterion Philosophy-of-Science LLM-as-a-Judge. Evaluate Karl Popper's falsifiability, Charles Sanders Peirce's surprise reduction, Ray Solomonoff's compression, and David Deutsch's “hard-to-vary” test. 100% Local Qwen3.5 / Gemma 4 / Phi-4.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/explanatory-power-reinforcement-learning-llm-as-a-judge/blob/589660532448d6e2e3556642c6d8b5f38f7d6e89/README.md
+      - paragraph: When you ask an AI "Why does ice float in water?" or "Why did the experiment produce this result?", a typical AI often sounds smart by writing long, confident paragraphs packed with fancy buzzwords — without actually explaining the cause, stating what should happen if you change a detail, or telling you what evidence would prove it wrong.
+      - paragraph: Does Dr. GRPO RL with a 9-criterion philosophy-of-science LLM-as-a-Judge improve explanatory power? Not yet empirically determined — RL training (M1–S3) is queued for the next compute session after finishing the final untrained baseline (B2, re-queued cleanly under the post-audit 512-token cap and ep_rubric_v3 judge schema).
+      - paragraph:
+        - 'link "GitHub : Explanatory power reinforcement learning LLM as a judge"':
+          - /url: https://github.com/BurnyCoder/explanatory-power-reinforcement-learning-llm-as-a-judge
+        - 'link "Live site : Explanatory power reinforcement learning LLM as a judge"':
+          - /url: https://burnycoder.github.io/explanatory-power-reinforcement-learning-llm-as-a-judge/
+        - 'link "Project hologram : Explanatory power reinforcement learning LLM as a judge"':
+          - /url: /hypercurious-lab-website/figures/19-1-architecture-diagram.webp
+    - article "General physics attention residuals transformer":
+      - paragraph: 20 Docking bay 20 of 20
+      - heading "General physics attention residuals transformer" [level=2]:
+        - link "General physics attention residuals transformer":
+          - /url: https://github.com/BurnyCoder/general-physics-attention-residuals-transformer
+      - paragraph: Learned attention over network depth in GPhyT for coarse-grid physics forecasts. It uses the official GPhyT backbone and FLA's Attention Residuals operator, trains matched models on two physics datasets, and evaluates free-running forecasts across paired seeds.
+      - paragraph:
+        - link "From the README":
+          - /url: https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/6d3109955ac821a6ee1a0640b3f033023d86b91b/README.md
+      - paragraph: Block Attention Residuals reduce the paired 12-step error endpoint by 24.52% versus GPhyT without Attention Residuals (95% CI 11.56–35.58%, exact paired p = 0.03125, six pairs).
+      - paragraph: "Still much worse than a very simple baseline on convection: persistence means predicting that the next frame will look exactly like the last observed frame. Every trained variant lost badly to this simple rule on convection under the study's fixed error measure. Learning the routing weights did not clearly beat fixed averaging: the trained Uniform Block control had lower convection error but higher radiative-flow error than Block on the same three seeds."
+      - paragraph: All 18 training runs and 31 original evaluations completed, but these forecasts are not physically reliable substitutes for a simulator. The conclusions apply to the tested datasets, resolution, model size, and training budget.
+      - paragraph:
+        - 'link "GitHub : General physics attention residuals transformer"':
+          - /url: https://github.com/BurnyCoder/general-physics-attention-residuals-transformer
+        - 'link "Live site : General physics attention residuals transformer"':
+          - /url: https://burnycoder.github.io/general-physics-attention-residuals-transformer/
+        - 'link "Project hologram : General physics attention residuals transformer"':
+          - /url: /hypercurious-lab-website/figures/20-1-architecture.webp
+  - paragraph: Hypercurious Lab
+  - paragraph:
+    - link "burnyverse.com":
+      - /url: https://burnyverse.com/
+    - link "GitHub":
+      - /url: https://github.com/BurnyCoder
+    - link "Back to the launch pad":
+      - /url: "#top"
+  - paragraph: Built among the stars. No particles were harmed.

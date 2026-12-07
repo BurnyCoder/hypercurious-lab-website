@@ -49,11 +49,18 @@ A sketch is one pure function, `draw(ctx, t, w, h, palette)`, that paints one fr
 
 ## Hologram viewer (`src/lightbox/`)
 
-A native `<dialog>` opened with `showModal()`, so focus handling, Escape and the inert page behind come from the browser. Without JavaScript the button is a plain link to the first figure.
+A native `<dialog>` opened with `showModal()`, so focus handling, Escape and the inert page behind come from the browser. Without JavaScript the button is a plain link to the first figure. When the figure changes, a visually hidden live region says which one is shown (“Figure 2 of 2: …”); the visible caption is hidden from screen readers because it repeats the image's alt text.
 
 ## Quality tiers and fallbacks
 
-`src/core/quality.js` defines three tiers (`TIERS`) and picks one from what the device reports. A frame-time monitor lowers the tier when frames stay slow. `?quality=high|medium|low` pins a tier and switches the monitor off.
+`src/core/quality.js` defines three tiers (`TIERS`) and picks one from what the device reports. A frame-time monitor lowers the tier when frames stay slow: it collects frames over windows of time (not a number of frames, which on a slow device would take many seconds), compares the median frame of each window with a budget, and steps down after two slow windows in a row. Frames longer than a background tab's pause are ignored. `?quality=high|medium|low` pins a tier and switches the monitor off; `?stats` loads a small readout (`src/hud/stats.js`) of the tier in use and the frame times.
+
+Two things keep the page's main thread cheap, both found by profiling a phone-sized page with a slowed-down processor (`results/README.md`):
+
+- Looping CSS animations (thruster flames, beacons, the title's letters) run only on the hero and on platforms near the viewport (`.is-near`, set by `src/platforms/platforms.js`). A running animation is ticked every frame wherever its element is.
+- The custom properties that carry the platform motion are registered with `@property` as not inherited, so changing one restyles one element instead of everything inside the platform.
+
+In the 3D scene, see-through double-sided materials that only add light are drawn in one pass (`forceSinglePass`); three.js otherwise draws them twice and looks their shader program up again each time.
 
 | Situation | What happens |
 |---|---|
@@ -65,3 +72,14 @@ A native `<dialog>` opened with `showModal()`, so focus handling, Escape and the
 ## Tests (`tests/`)
 
 Content and provenance (`content`, `readme`, `render-html`), pure logic (`core`, `cameraPath`, `config`), smoke tests that draw every backdrop and update every robot for many frames (`sketches`, `robots`, `scene`), and the DOM modules under jsdom (`ui`, `lightbox`).
+
+## Checks in real browsers (`scripts/`, `results/`)
+
+The tests above run without a browser. Four scripts check the running site and write their raw results into `results/`:
+
+| Script | What it does |
+|---|---|
+| `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, the hologram viewer from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, text contrast measured from pixels, and the accessibility tree |
+| `measure-slow-devices.mjs` | Frame times with the integrated graphics, with software rendering, and at phone size with the processor slowed down |
+| `check-screen-reader.mjs` | Runs NVDA silently and writes down what it says while the script tabs through the page |
+| `report-checks.mjs` | Writes `results/README.md`, the tables that the README and the reviews refer to |

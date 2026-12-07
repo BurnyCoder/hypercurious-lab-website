@@ -1,0 +1,490 @@
+{
+  "site": "http://localhost:5173/hypercurious-lab-website/",
+  "date": "2026-12-07",
+  "integrated": [
+    {
+      "quality": "high",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "high",
+      "frameTimes": {
+        "hero": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 25.4
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 19.4
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 17.5
+        }
+      },
+      "tierAtEnd": "high"
+    },
+    {
+      "quality": "medium",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "medium",
+      "frameTimes": {
+        "hero": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 25
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 21
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 17.8
+        }
+      },
+      "tierAtEnd": "medium"
+    },
+    {
+      "quality": "low",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "low",
+      "frameTimes": {
+        "hero": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 17,
+          "maxMs": 18.3
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 17.6
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 17,
+          "maxMs": 27.8
+        }
+      },
+      "tierAtEnd": "low"
+    },
+    {
+      "quality": "automatic",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "high",
+      "frameTimes": {
+        "hero": {
+          "frames": 241,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 18
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 23.1
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 23.2
+        }
+      },
+      "tierAtEnd": "high"
+    },
+    {
+      "quality": "high",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 2,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "high",
+      "frameTimes": {
+        "hero": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 18.3
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 18
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 19.3
+        }
+      },
+      "tierAtEnd": "high"
+    },
+    {
+      "quality": "medium",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 2,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "medium",
+      "frameTimes": {
+        "hero": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 20.2
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 24
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 19.6
+        }
+      },
+      "tierAtEnd": "medium"
+    },
+    {
+      "quality": "low",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 2,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "low",
+      "frameTimes": {
+        "hero": {
+          "frames": 241,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 17.6
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 18.3
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 17,
+          "maxMs": 18.5
+        }
+      },
+      "tierAtEnd": "low"
+    },
+    {
+      "quality": "automatic",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 2,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "high",
+      "frameTimes": {
+        "hero": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 18.1
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 17.4
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 20.6
+        }
+      },
+      "tierAtEnd": "high"
+    }
+  ],
+  "software": [
+    {
+      "quality": "high",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "high",
+      "frameTimes": {
+        "hero": {
+          "frames": 24,
+          "medianMs": 166.8,
+          "p95Ms": 200,
+          "maxMs": 200
+        },
+        "platform": {
+          "frames": 25,
+          "medianMs": 166.6,
+          "p95Ms": 183.4,
+          "maxMs": 200
+        },
+        "scrolling": {
+          "frames": 24,
+          "medianMs": 166.7,
+          "p95Ms": 216.7,
+          "maxMs": 216.7
+        }
+      },
+      "tierAtEnd": "high"
+    },
+    {
+      "quality": "medium",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "medium",
+      "frameTimes": {
+        "hero": {
+          "frames": 101,
+          "medianMs": 33.4,
+          "p95Ms": 50.1,
+          "maxMs": 116.7
+        },
+        "platform": {
+          "frames": 109,
+          "medianMs": 33.4,
+          "p95Ms": 50,
+          "maxMs": 50.1
+        },
+        "scrolling": {
+          "frames": 100,
+          "medianMs": 33.4,
+          "p95Ms": 50.1,
+          "maxMs": 50.1
+        }
+      },
+      "tierAtEnd": "medium"
+    },
+    {
+      "quality": "low",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "low",
+      "frameTimes": {
+        "hero": {
+          "frames": 115,
+          "medianMs": 33.3,
+          "p95Ms": 50,
+          "maxMs": 66.7
+        },
+        "platform": {
+          "frames": 122,
+          "medianMs": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 50.1
+        },
+        "scrolling": {
+          "frames": 114,
+          "medianMs": 33.3,
+          "p95Ms": 50,
+          "maxMs": 66.7
+        }
+      },
+      "tierAtEnd": "low"
+    },
+    {
+      "quality": "automatic",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixelRatio": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "tierAtStart": "high",
+      "frameTimes": {
+        "hero": {
+          "frames": 101,
+          "medianMs": 33.4,
+          "p95Ms": 66.6,
+          "maxMs": 66.7
+        },
+        "platform": {
+          "frames": 115,
+          "medianMs": 33.3,
+          "p95Ms": 50,
+          "maxMs": 50.1
+        },
+        "scrolling": {
+          "frames": 110,
+          "medianMs": 33.3,
+          "p95Ms": 50,
+          "maxMs": 50.1
+        }
+      },
+      "tierAtEnd": "low"
+    }
+  ],
+  "phone": [
+    {
+      "quality": "automatic",
+      "cpuSlowdown": 1,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 2.625,
+      "viewport": [
+        412,
+        839
+      ],
+      "tierAtStart": "low",
+      "frameTimes": {
+        "hero": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 21.9
+        },
+        "platform": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 21.1
+        },
+        "scrolling": {
+          "frames": 240,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 18.8
+        }
+      },
+      "tierAtEnd": "low"
+    },
+    {
+      "quality": "automatic",
+      "cpuSlowdown": 4,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 2.625,
+      "viewport": [
+        412,
+        839
+      ],
+      "tierAtStart": "low",
+      "frameTimes": {
+        "hero": {
+          "frames": 120,
+          "medianMs": 33.3,
+          "p95Ms": 50,
+          "maxMs": 50.7
+        },
+        "platform": {
+          "frames": 106,
+          "medianMs": 33.4,
+          "p95Ms": 50.1,
+          "maxMs": 66.6
+        },
+        "scrolling": {
+          "frames": 104,
+          "medianMs": 33.4,
+          "p95Ms": 50.1,
+          "maxMs": 51.1
+        }
+      },
+      "tierAtEnd": "low"
+    },
+    {
+      "quality": "automatic",
+      "cpuSlowdown": 6,
+      "hardware": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "pixelRatio": 2.625,
+      "viewport": [
+        412,
+        839
+      ],
+      "tierAtStart": "low",
+      "frameTimes": {
+        "hero": {
+          "frames": 48,
+          "medianMs": 83.3,
+          "p95Ms": 116.5,
+          "maxMs": 133.3
+        },
+        "platform": {
+          "frames": 50,
+          "medianMs": 83.3,
+          "p95Ms": 116.6,
+          "maxMs": 133.4
+        },
+        "scrolling": {
+          "frames": 51,
+          "medianMs": 83.3,
+          "p95Ms": 100,
+          "maxMs": 116.7
+        }
+      },
+      "tierAtEnd": "low"
+    }
+  ]
+}
