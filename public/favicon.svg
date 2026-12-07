@@ -1,0 +1,11 @@
+<!-- public/favicon.svg: the site's icon (browser tab, bookmarks).
+     A small picture of the site itself: the collider ring around the galaxy's
+     bright core, with one particle bunch on the ring. Colours are the palette
+     of src/styles/tokens.css. Named in index.html by <link rel="icon">. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#05030f" />
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#9d7bff" stroke-width="5" />
+  <path d="M32 11a21 21 0 0 1 18.2 10.5" fill="none" stroke="#5ef2ff" stroke-width="5" stroke-linecap="round" />
+  <circle cx="32" cy="32" r="7.5" fill="#ffc857" />
+  <circle cx="13.8" cy="42.5" r="4.5" fill="#ff5fd2" />
+</svg>
