@@ -22,6 +22,10 @@
 //   npm run check:browsers                             (optionally: -- <site url> --headed | --accessibility-only)
 // Writes results/browser-check.json (browser-check-headed.json with --headed),
 // results/aria-snapshot.yml and results/screenshots/.
+// With a site url (the published site, say) it writes
+// results/browser-check-deployed.json (-deployed-headed.json with --headed)
+// instead and leaves the screenshots, the accessibility results and the
+// reading order alone: those describe the code in this folder.
 // --headed opens visible browser windows for about two minutes; they use the
 // machine's real graphics hardware, so their frame times are the meaningful ones.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -38,6 +42,8 @@ const HEADED = args.includes('--headed');
 const ACCESSIBILITY_ONLY = args.includes('--accessibility-only');
 /** Address of the running site (the Vite dev server by default). */
 const SITE = args.find((arg) => !arg.startsWith('--')) ?? DEV_SITE;
+/** True when another address than the dev server's was given: the run checks a deployed copy of the site. */
+const DEPLOYED = SITE !== DEV_SITE;
 const RESULTS = fileURLToPath(new URL('../results/', import.meta.url));
 const SHOTS = fileURLToPath(new URL('../results/screenshots/', import.meta.url));
 
@@ -72,7 +78,7 @@ function watchProblems(page) {
 
 /** Save a screenshot, scaled down, as WebP. */
 async function saveShot(page, name) {
-  if (HEADED) return; // the headless run owns the screenshots
+  if (HEADED || DEPLOYED) return; // the headless run against the dev server owns the screenshots
   await sharp(await page.screenshot()).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 72 }).toFile(`${SHOTS}${name}.webp`);
 }
 
@@ -370,11 +376,11 @@ async function main() {
   for (const [name, type] of Object.entries(ENGINES)) {
     const browser = await type.launch({ headless: !HEADED });
     report.engines[name] = { version: browser.version(), desktop: await checkDesktop(name, browser), phone: await checkPhone(name, browser) };
-    if (name === 'chromium' && !HEADED) report.accessibility = await checkAccessibility(browser);
+    if (name === 'chromium' && !HEADED && !DEPLOYED) report.accessibility = await checkAccessibility(browser);
     await browser.close();
     console.log(name, 'done');
   }
-  const file = HEADED ? 'browser-check-headed.json' : 'browser-check.json';
+  const file = `browser-check${DEPLOYED ? '-deployed' : ''}${HEADED ? '-headed' : ''}.json`;
   writeFileSync(`${RESULTS}${file}`, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`wrote results/${file}`);
 }

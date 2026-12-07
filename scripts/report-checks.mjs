@@ -62,29 +62,39 @@ function engineRows(report, mode) {
 const out = ['# Results of the checks', '', 'Written by `npm run report:checks` from the other files in this folder. Do not edit by hand.', ''];
 
 // --- Browser engines ---------------------------------------------------------------------
-const headless = load('browser-check.json');
-const headed = load('browser-check-headed.json');
-if (headless || headed) {
+// One file per way of running check-browsers.mjs; a file is listed only when that run was made.
+const runs = [
+  ['browser-check.json', 'headless'],
+  ['browser-check-headed.json', 'headed'],
+  ['browser-check-deployed.json', 'headless, deployed site'],
+  ['browser-check-deployed-headed.json', 'headed, deployed site'],
+]
+  .map(([file, mode]) => ({ file, mode, report: load(file) }))
+  .filter((run) => run.report);
+if (runs.length) {
   out.push(
     '## Three browser engines',
     '',
-    `From \`npm run check:browsers\`${headless ? ` (${headless.date}, \`browser-check.json\`)` : ''}${headed ? ` and \`npm run check:browsers -- --headed\` (${headed.date}, \`browser-check-headed.json\`)` : ''}.`,
+    'From `npm run check:browsers`; `-- --headed` opens windows, and a site address as an argument checks a deployed copy of the site instead of the code in this folder.',
+    '',
+    ...runs.map((run) => `- \`${run.file}\`: ${run.mode}, ${run.report.date}, ${run.report.site}`),
+    '',
     'A headless browser has no window and may draw with software instead of the graphics card; a headed one is a normal window. Frame times are the typical frame in ms with a slow frame in brackets (95 of 100 frames are faster); 16.7 ms is 60 frames per second.',
     '',
     table(
       ['Engine', 'Mode', 'Graphics hardware as reported', 'Quality tier', 'Frames: hero', 'Frames: platform', 'Frames: scrolling', 'Platforms arrived with a drawn backdrop', 'Viewer keyboard checks', 'Missing features', 'Console and network', 'Phone size: sideways scroll; platforms arrived'],
-      [...(headless ? engineRows(headless, 'headless') : []), ...(headed ? engineRows(headed, 'headed') : [])],
+      runs.flatMap((run) => engineRows(run.report, run.mode)),
     ),
     '',
   );
-  const problems = [headless, headed]
-    .filter(Boolean)
-    .flatMap((report) => Object.entries(report.engines).flatMap(([name, e]) => [...e.desktop.problems, ...e.phone.problems, ...e.desktop.visit.failures, ...e.phone.visit.failures].map((p) => `- ${name}${report.headed ? ' (headed)' : ''}: ${p}`)));
-  out.push(problems.length ? `Problems reported:\n\n${problems.join('\n')}` : 'No console errors, failed requests or platforms that failed to arrive in any engine.', '');
+  const problems = runs.flatMap((run) =>
+    Object.entries(run.report.engines).flatMap(([name, e]) => [...e.desktop.problems, ...e.phone.problems, ...e.desktop.visit.failures, ...e.phone.visit.failures].map((p) => `- ${name} (${run.mode}): ${p}`)),
+  );
+  out.push(problems.length ? `Problems reported:\n\n${problems.join('\n')}` : 'No console errors, failed requests or platforms that failed to arrive in any engine or run.', '');
 }
 
 // --- Accessibility rules and contrast ----------------------------------------------------------
-const accessibility = headless?.accessibility;
+const accessibility = load('browser-check.json')?.accessibility;
 if (accessibility) {
   const states = { top: 'Top of the page', allPlatformsShown: 'All platforms shown', viewerOpen: 'Hologram viewer open' };
   out.push(
