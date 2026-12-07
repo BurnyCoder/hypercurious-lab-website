@@ -157,7 +157,9 @@ scripts/                README snapshots, figures, screenshots, and the browser,
 tests/                  tests
 docs/                   architecture and content notes, README images
 results/                raw results of the checks, and a readable summary of them (results/README.md)
-reports/reviews/        reviews of the site against its own claims
+reports/plan.md         the plan the site was built from
+reports/progress.md     what is done, where it landed, what is open
+reports/reviews/        reviews of the site against its own claims and against the plan
 ```
 
 ## Sources this builds on

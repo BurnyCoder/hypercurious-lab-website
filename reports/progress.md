@@ -1,0 +1,32 @@
+# Progress
+
+Last updated: 2026-12-07. The plan is [plan.md](plan.md).
+
+**Status: every step of the plan is done and the site is published** at <https://burnycoder.github.io/hypercurious-lab-website/>. An [audit of the site against the plan](reviews/2026-12-07-plan-audit.md) found one planned feature missing (the robots' flocking); it has been built. The same audit lists where the result departs from the plan on purpose.
+
+## The steps of the plan
+
+| Step | What | Where it landed |
+|---|---|---|
+| 1 | Scaffold, public repository, GitHub Pages, placeholder deployed | First commit of the repository |
+| 2 | Content: the owner's text, the list of fixes, HTML at build time | [#1](https://github.com/BurnyCoder/hypercurious-lab-website/pull/1) |
+| 3 | Static platforms, fonts, starfield fallback | [#2](https://github.com/BurnyCoder/hypercurious-lab-website/pull/2) |
+| 4 | Galaxy, collider ring, scroll-driven camera | [#3](https://github.com/BurnyCoder/hypercurious-lab-website/pull/3) |
+| 5 | Beams, collisions, bloom, quality tiers, pause | [#4](https://github.com/BurnyCoder/hypercurious-lab-website/pull/4) |
+| 6 | Robot fleet | [#5](https://github.com/BurnyCoder/hypercurious-lab-website/pull/5), and the flock in [#13](https://github.com/BurnyCoder/hypercurious-lab-website/pull/13) |
+| 7 | Platform motion, ring map, microcopy | [#6](https://github.com/BurnyCoder/hypercurious-lab-website/pull/6) |
+| 8 | The twenty backdrops | [#7](https://github.com/BurnyCoder/hypercurious-lab-website/pull/7) |
+| 9 | README snapshots, top-up text, figures, hologram viewer | [#8](https://github.com/BurnyCoder/hypercurious-lab-website/pull/8) |
+| 10 | README, docs, review, accessibility and performance pass, final deploy | [#9](https://github.com/BurnyCoder/hypercurious-lab-website/pull/9), [#10](https://github.com/BurnyCoder/hypercurious-lab-website/pull/10) |
+
+## After the plan
+
+| What | Where it landed |
+|---|---|
+| Checks in three browser engines, accessibility rules, a screen reader, slower hardware; the fixes they led to; `?stats`; site icon | [#11](https://github.com/BurnyCoder/hypercurious-lab-website/pull/11) |
+| The same browser check against the published site | [#12](https://github.com/BurnyCoder/hypercurious-lab-website/pull/12) |
+| Audit against the plan; the flock | [#13](https://github.com/BurnyCoder/hypercurious-lab-website/pull/13), and the pull request that adds this file |
+
+## Not done, and why
+
+Nothing of the plan is left. The open items are the README's [to-do list](../README.md#to-do): a real phone, Safari on Apple hardware and a daily screen-reader user (none of which the development machine has), and the choice of a licence (the owner's decision).
