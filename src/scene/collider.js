@@ -150,6 +150,11 @@ function createDetector(hue) {
         transparent: true,
         opacity,
         side: THREE.DoubleSide,
+        // One pass: three.js draws a see-through double-sided material twice per
+        // frame (back faces, then front) and looks its shader program up again each
+        // time. Added light gives the same sum in any order, so once is enough.
+        // Source: https://threejs.org/docs/#api/en/materials/Material.forceSinglePass
+        forceSinglePass: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       }),
@@ -168,6 +173,7 @@ function createDetector(hue) {
         transparent: true,
         opacity: 0.16,
         side: THREE.DoubleSide,
+        forceSinglePass: true, // as for the shells above
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       }),

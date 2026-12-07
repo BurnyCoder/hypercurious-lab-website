@@ -9,6 +9,47 @@
  * takes the fractional drift and the tilt.
  */
 
+/* The motion properties are registered as not inherited. A plain custom
+   property is inherited, so changing --bob on a platform made the browser
+   work out the style of every element inside it again (about 100 elements per
+   change, measured in a DevTools trace); registered like this, only the
+   element that uses the property is restyled. Browsers without @property
+   treat them as plain custom properties: same picture, more work.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/@property */
+@property --bob {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --rig-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --rig-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --rig-tilt {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Looping animations (thruster flames, beacons, the hero's letters) run only
+   near the viewport. A running CSS animation is ticked every frame wherever
+   its element is, and the page has about a hundred of them (three flames and
+   a beacon per platform, the title's letters); .is-near is kept up to date
+   by src/platforms/platforms.js.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-play-state */
+.js .hero:not(.is-near) *,
+.js .hero:not(.is-near) *::before,
+.js .hero:not(.is-near) *::after,
+.js .platform:not(.is-near) * {
+  animation-play-state: paused;
+}
+
 /* Bob: the whole craft. */
 .js .platform {
   transform: translateY(var(--bob, 0px));
