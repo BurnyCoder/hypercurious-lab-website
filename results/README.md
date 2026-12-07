@@ -21,8 +21,8 @@ A headless browser has no window and may draw with software instead of the graph
 | firefox 159.0 | headed | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.2) | 16.7 (18.9) | 16.7 (18.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | webkit 27.2 | headed | Apple GPU | low | 47 (55) | 88 (96) | 91 (103) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (16.9) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.7) | 16.7 (18.9) | 16.7 (20) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headed, deployed site | Apple GPU | low | 43 (49) | 78 (88) | 82 (98) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (18.2) | 17.5 (18.3) | 16.8 (18.3) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headed, deployed site | Apple GPU | low | 54 (61) | 86 (100) | 91 (109) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 
 No console errors, failed requests or platforms that failed to arrive in any engine or run.
 

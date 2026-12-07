@@ -38,22 +38,22 @@
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "frameTimes": {
           "hero": {
-            "frames": 238,
+            "frames": 240,
             "medianMs": 16.7,
             "p95Ms": 16.9,
-            "maxMs": 50
+            "maxMs": 17.5
           },
           "platform": {
             "frames": 240,
             "medianMs": 16.7,
             "p95Ms": 16.9,
-            "maxMs": 25
+            "maxMs": 21.5
           },
           "scrolling": {
             "frames": 240,
             "medianMs": 16.7,
             "p95Ms": 16.9,
-            "maxMs": 24.4
+            "maxMs": 17.4
           }
         },
         "visit": {
@@ -117,20 +117,20 @@
           "hero": {
             "frames": 240,
             "medianMs": 16.7,
-            "p95Ms": 19.7,
-            "maxMs": 21.2
+            "p95Ms": 18.2,
+            "maxMs": 20.5
           },
           "platform": {
             "frames": 240,
-            "medianMs": 16.7,
-            "p95Ms": 18.9,
-            "maxMs": 20.5
+            "medianMs": 17.5,
+            "p95Ms": 18.3,
+            "maxMs": 19.9
           },
           "scrolling": {
             "frames": 240,
-            "medianMs": 16.7,
-            "p95Ms": 20,
-            "maxMs": 20.5
+            "medianMs": 16.8,
+            "p95Ms": 18.3,
+            "maxMs": 20.4
           }
         },
         "visit": {
@@ -192,22 +192,22 @@
         "renderer": "Apple GPU",
         "frameTimes": {
           "hero": {
-            "frames": 92,
-            "medianMs": 43,
-            "p95Ms": 49,
-            "maxMs": 53
+            "frames": 75,
+            "medianMs": 54,
+            "p95Ms": 61,
+            "maxMs": 65
           },
           "platform": {
-            "frames": 51,
-            "medianMs": 78,
-            "p95Ms": 88,
-            "maxMs": 92
+            "frames": 46,
+            "medianMs": 86,
+            "p95Ms": 100,
+            "maxMs": 114
           },
           "scrolling": {
-            "frames": 47,
-            "medianMs": 82,
-            "p95Ms": 98,
-            "maxMs": 107
+            "frames": 44,
+            "medianMs": 91,
+            "p95Ms": 109,
+            "maxMs": 110
           }
         },
         "visit": {
