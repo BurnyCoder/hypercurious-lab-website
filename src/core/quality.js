@@ -72,37 +72,47 @@ export function lowerTier(tier) {
 /**
  * Watches frame times and reports when the device cannot keep up.
  *
- * Frames are averaged over fixed windows. If the average frame time of
- * `strikes` consecutive windows exceeds `budgetMs`, `onSlow` is called once
- * and counting restarts. Very long frames (tab was in the background, a
- * breakpoint) are ignored so they cannot trigger a downgrade by themselves.
+ * Frames are grouped into windows of `windowMs` of animation. If the median
+ * frame time of `strikes` consecutive windows exceeds `budgetMs`, `onSlow`
+ * is called once and counting restarts.
+ *
+ * Why windows of time: a window of a fixed number of frames lasts longer the
+ * slower the device is, so the devices that most need a lower tier would wait
+ * longest for it (measured with software rendering: about 6 frames a second on
+ * the high tier, where a 90-frame window lasted 15 seconds).
+ * Why the median: a few long frames (a shader compiling, an image decoding)
+ * raise an average but leave the median alone.
+ * Why very long frames are skipped: a page in the background, or one the
+ * browser throttles to a frame a second, is not a slow device.
  *
  * @param {object} options
  * @param {()=>void} options.onSlow - called when a downgrade is warranted
- * @param {number} [options.budgetMs=40] - average frame time that counts as too slow (25 fps).
+ * @param {number} [options.budgetMs=40] - median frame time that counts as too slow (25 fps).
  *   Deliberately above 33.3 ms: a screen or power-saving mode that limits
  *   animation to 30 frames per second is not an overloaded device.
- * @param {number} [options.windowFrames=90] - frames per averaging window
+ * @param {number} [options.windowMs=1500] - animation time per window
+ * @param {number} [options.minFrames=3] - a window needs at least this many frames
  * @param {number} [options.strikes=2] - consecutive slow windows required
- * @param {number} [options.ignoreAboveMs=250] - frames longer than this are skipped
+ * @param {number} [options.ignoreAboveMs=900] - frames longer than this are skipped
  */
-export function createFrameMonitor({ onSlow, budgetMs = 40, windowFrames = 90, strikes = 2, ignoreAboveMs = 250 }) {
-  let sum = 0; // total ms in the current window
-  let frames = 0; // frames in the current window
+export function createFrameMonitor({ onSlow, budgetMs = 40, windowMs = 1500, minFrames = 3, strikes = 2, ignoreAboveMs = 900 }) {
+  const samples = []; // frame times of the current window, in ms
+  let total = 0; // their sum
   let slowWindows = 0; // consecutive slow windows so far
 
   return {
     /** Record one frame's duration in milliseconds. */
     sample(frameMs) {
       if (frameMs > ignoreAboveMs) return; // not representative of rendering cost
-      sum += frameMs;
-      frames += 1;
-      if (frames < windowFrames) return;
-      // Window complete: judge its average, then start a new window.
-      const average = sum / frames;
-      sum = 0;
-      frames = 0;
-      slowWindows = average > budgetMs ? slowWindows + 1 : 0;
+      samples.push(frameMs);
+      total += frameMs;
+      if (total < windowMs || samples.length < minFrames) return;
+      // Window complete: judge its median, then start a new window.
+      samples.sort((a, b) => a - b);
+      const median = samples[Math.floor(samples.length / 2)];
+      samples.length = 0;
+      total = 0;
+      slowWindows = median > budgetMs ? slowWindows + 1 : 0;
       if (slowWindows >= strikes) {
         slowWindows = 0;
         onSlow();

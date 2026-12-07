@@ -128,14 +128,39 @@ describe('quality tiers', () => {
 
   it('reports slowness only after consecutive slow windows', () => {
     const onSlow = vi.fn();
-    const monitor = createFrameMonitor({ onSlow, budgetMs: 30, windowFrames: 10, strikes: 2 });
+    // Windows of 400 ms: ten 40 ms frames, or twenty-five 16 ms frames.
+    const monitor = createFrameMonitor({ onSlow, budgetMs: 30, windowMs: 400, strikes: 2 });
     for (let i = 0; i < 10; i += 1) monitor.sample(40); // one slow window
     expect(onSlow).not.toHaveBeenCalled();
-    for (let i = 0; i < 10; i += 1) monitor.sample(16); // a fast window resets the count
+    for (let i = 0; i < 25; i += 1) monitor.sample(16); // a fast window resets the count
     for (let i = 0; i < 10; i += 1) monitor.sample(40);
     expect(onSlow).not.toHaveBeenCalled();
     for (let i = 0; i < 10; i += 1) monitor.sample(40); // second consecutive slow window
     expect(onSlow).toHaveBeenCalledTimes(1);
+  });
+
+  it('reacts within a few seconds however slow the device is', () => {
+    // Windows are measured in time, not in frames, so a device that manages
+    // only six frames a second is noticed as quickly as one that manages twenty.
+    for (const frameMs of [50, 166, 300, 800]) {
+      const onSlow = vi.fn();
+      const monitor = createFrameMonitor({ onSlow }); // defaults
+      let elapsed = 0;
+      while (!onSlow.mock.calls.length && elapsed < 60000) {
+        monitor.sample(frameMs);
+        elapsed += frameMs;
+      }
+      expect(elapsed, `${frameMs} ms frames`).toBeLessThanOrEqual(5000);
+    }
+  });
+
+  it('is not fooled by occasional hitches between smooth frames', () => {
+    // The median of a window ignores a few long frames (a shader compiling,
+    // an image decoding), which an average would not.
+    const onSlow = vi.fn();
+    const monitor = createFrameMonitor({ onSlow });
+    for (let i = 0; i < 4000; i += 1) monitor.sample(i % 20 === 0 ? 600 : 16.7);
+    expect(onSlow).not.toHaveBeenCalled();
   });
 
   it('does not treat a steady 30 frames per second as slow', () => {
@@ -149,8 +174,9 @@ describe('quality tiers', () => {
 
   it('ignores frames so long they cannot be rendering cost', () => {
     const onSlow = vi.fn();
-    const monitor = createFrameMonitor({ onSlow, windowFrames: 5, strikes: 1 });
+    const monitor = createFrameMonitor({ onSlow, windowMs: 100, strikes: 1 });
     for (let i = 0; i < 50; i += 1) monitor.sample(5000); // tab was in the background
+    for (let i = 0; i < 50; i += 1) monitor.sample(1000); // a browser throttling a hidden page to one frame a second
     expect(onSlow).not.toHaveBeenCalled();
   });
 });
