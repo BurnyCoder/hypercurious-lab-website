@@ -73,6 +73,70 @@ export function orbit(out, t, p) {
   return out;
 }
 
+/** Scratch point for flock(): where the flock's centre will be a moment later. */
+const later = [0, 0, 0];
+
+/**
+ * The point a flock's leader flies at: it roams the stretch of ring ahead of
+ * the camera, weaving from one side of the pipe to the other and up and down.
+ */
+function flockCentre(out, t, p, view) {
+  const angle = view.ringAngle + p.ahead + Math.sin(t * p.swaySpeed + p.phase) * p.sway; // along the ring
+  const radius = RING_RADIUS + Math.sin(t * p.weave + p.phase) * p.reach; // across the pipe
+  out[0] = Math.cos(angle) * radius;
+  out[1] = p.height + Math.sin(t * p.weave * 0.7 + p.phase * 1.3) * p.rise;
+  out[2] = Math.sin(angle) * radius;
+  return out;
+}
+
+/**
+ * Flock: several robots fly as one group, in a V like migrating birds
+ * (https://en.wikipedia.org/wiki/V_formation). Members share every parameter
+ * except `slot`: slot 0 is the leader at the point of the V, odd slots trail
+ * behind it on one side, even slots on the other.
+ *
+ * This is a fixed formation, not a simulation of flocking. Reynolds' boids
+ * (https://www.red3d.com/cwr/boids/) get a flock from three steering rules,
+ * separation, alignment and cohesion, which need every member's position and
+ * velocity from the frame before. Here the same three properties hold by
+ * construction, so the behaviour stays a pure function of time: each member
+ * has its own slot (separation), all slots follow one path, so they head the
+ * same way (alignment), and the slots stay `spacing` apart (cohesion).
+ * @param {object} p - { ahead, sway, swaySpeed, weave, reach, height, rise, spacing, slot, phase }
+ */
+export function flock(out, t, p, view) {
+  flockCentre(out, t, p, view);
+  if (!p.slot) return out; // the leader flies at the centre itself
+  // Direction of travel: from where the centre is now to where it is a quarter of a second later.
+  flockCentre(later, t + 0.25, p, view);
+  let dx = later[0] - out[0];
+  let dy = later[1] - out[1];
+  let dz = later[2] - out[2];
+  let length = Math.hypot(dx, dy, dz);
+  if (length < 1e-9) {
+    // The centre is standing still (a turning point of its path): head along the ring instead.
+    dx = -out[2];
+    dy = 0;
+    dz = out[0];
+    length = Math.hypot(dx, dz);
+  }
+  dx /= length;
+  dy /= length;
+  dz /= length;
+  // Sideways: level, and at a right angle to the direction of travel.
+  // (direction × world up) = (-dz, 0, dx); straight up or down has no "sideways", so fall back to +X.
+  const level = Math.hypot(dx, dz);
+  const sideX = level > 1e-9 ? -dz / level : 1;
+  const sideZ = level > 1e-9 ? dx / level : 0;
+  const row = Math.ceil(p.slot / 2); // slots 1 and 2 form the first row behind the leader, 3 and 4 the second
+  const back = row * p.spacing;
+  const aside = (p.slot % 2 ? 1 : -1) * row * p.spacing * 0.7; // 0.7: a V a little narrower than it is long
+  out[0] += -dx * back + sideX * aside;
+  out[1] += -dy * back;
+  out[2] += -dz * back + sideZ * aside;
+  return out;
+}
+
 /**
  * Escort: hover in the visitor's view, off to one side, drifting slowly.
  * @param {object} p - { side (+1 right / -1 left), x, y (resting NDC position), depth, phase }
@@ -126,4 +190,4 @@ export function probe(out, t, p, view) {
 }
 
 /** Behaviours by name, as used in the fleet roster. */
-export const BEHAVIOURS = { patrol, surf, orbit, escort, probe };
+export const BEHAVIOURS = { patrol, surf, orbit, flock, escort, probe };

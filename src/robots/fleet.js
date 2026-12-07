@@ -49,10 +49,19 @@ export const MORPHOLOGIES = {
 };
 
 /**
+ * What the members of the flock share (see flock() in behaviours.js): the
+ * stretch of ring they roam and how far apart they fly. The same `phase` puts
+ * them on one path; each member adds its own `slot` in the V.
+ */
+const FLOCK = { ahead: 0.42, sway: 0.2, swaySpeed: 0.11, weave: 0.23, reach: 12, height: 7, rise: 5, spacing: 5, phase: 2 };
+
+/**
  * The roster, in priority order: a device that can afford N robots gets the
  * first N. The first twelve are the twelve different body plans; the last two
- * are second copies in other colours. `scale` makes far-away robots bigger so
- * they still read; `follow` is how quickly a robot closes on its target (1/s).
+ * are two more origami cranes in other colours, the wingmen of the first
+ * crane: together the three fly as a flock. `scale` makes far-away robots
+ * bigger so they still read; `follow` is how quickly a robot closes on its
+ * target (1/s).
  */
 export const ROSTER = [
   { body: 'gyro', behaviour: 'probe', scale: 0.9, follow: 2.4, params: { side: 1, x: 0.86, y: 0.1, depth: 17 } },
@@ -63,12 +72,12 @@ export const ROSTER = [
   { body: 'cubeSwarm', behaviour: 'escort', scale: 1.5, follow: 1.3, params: { side: 1, x: 0.62, y: 0.62, depth: 44 } },
   { body: 'blimp', behaviour: 'escort', scale: 1.1, follow: 0.9, params: { side: -1, x: 0.8, y: -0.4, depth: 26 } },
   { body: 'squid', behaviour: 'patrol', scale: 1.5, follow: 2.2, params: { ahead: 0.52, sway: 0.2, swaySpeed: 0.15, wind: -0.6, spread: 7 } },
-  { body: 'crane', behaviour: 'orbit', scale: 3, follow: 1.5, params: { radius: 84, speed: -0.055, height: 22 } },
+  { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 0 } },
   { body: 'monocopter', behaviour: 'escort', scale: 0.9, follow: 1.4, params: { side: 1, x: 0.84, y: -0.45, depth: 22 } },
   { body: 'tensegrity', behaviour: 'orbit', scale: 3, follow: 1.5, params: { radius: 44, speed: 0.09, height: 12 } },
   { body: 'brittleStar', behaviour: 'patrol', scale: 1.4, follow: 2.2, params: { ahead: 0.74, sway: 0.18, swaySpeed: 0.12, wind: 0.5, spread: 4.5 } },
-  { body: 'jellyfish', behaviour: 'orbit', scale: 3.2, follow: 1.2, params: { radius: 98, speed: 0.04, height: 30 } },
-  { body: 'dragonfly', behaviour: 'surf', scale: 1.4, follow: 5, params: { lap: 0.61, direction: -1, height: 3.2 } },
+  { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 1 } },
+  { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 2 } },
 ];
 
 const UP = new THREE.Vector3(0, 1, 0);

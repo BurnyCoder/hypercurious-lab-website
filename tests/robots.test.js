@@ -11,7 +11,7 @@ import { TIERS } from '../src/core/quality.js';
 import { RING_RADIUS } from '../src/scene/cameraPath.js';
 import { BEAM_SPEED } from '../src/scene/beams.js';
 import { createFleet, MORPHOLOGIES, ROSTER } from '../src/robots/fleet.js';
-import { patrol, surf, orbit, escort, probe, probeStation, screenToWorld } from '../src/robots/behaviours.js';
+import { BEHAVIOURS, patrol, surf, orbit, flock, escort, probe, probeStation, screenToWorld } from '../src/robots/behaviours.js';
 import { drawnTwiceForNothing } from './helpers.js';
 
 /** A camera at the origin looking down -Z, described the way behaviours expect. */
@@ -118,6 +118,57 @@ describe('behaviours', () => {
     expect(Math.hypot(out[0], out[2])).toBeCloseTo(70, 6);
   });
 
+  describe('flock', () => {
+    /** One flock: every member has these parameters and its own slot (0 is the leader). */
+    const FLOCK = { ahead: 0.42, sway: 0.2, swaySpeed: 0.11, weave: 0.23, reach: 12, height: 7, rise: 5, spacing: 5, phase: 2 };
+    /** Target of the member in `slot` at time t, as a vector. */
+    const member = (slot, t) => new THREE.Vector3(...flock(out, t, { ...FLOCK, slot }, VIEW));
+    /** Times spread over several periods of the flock's path. */
+    const times = Array.from({ length: 180 }, (_, i) => i * 1.7);
+
+    it('keeps its members together, but never on top of each other', () => {
+      for (const t of times) {
+        const [a, b, c] = [0, 1, 2].map((slot) => member(slot, t));
+        for (const distance of [a.distanceTo(b), a.distanceTo(c), b.distanceTo(c)]) {
+          expect(distance).toBeGreaterThan(FLOCK.spacing * 0.9); // separation
+          expect(distance).toBeLessThan(FLOCK.spacing * 2); // cohesion
+        }
+      }
+    });
+
+    it('flies in a V: the leader in front, one wingman behind it on each side', () => {
+      const up = new THREE.Vector3(0, 1, 0);
+      for (const t of times) {
+        const leader = member(0, t);
+        // The direction of travel: where the leader is a moment later.
+        const heading = member(0, t + 0.25).sub(leader).normalize();
+        const sideways = new THREE.Vector3().crossVectors(heading, up);
+        const [right, left] = [1, 2].map((slot) => member(slot, t).sub(leader));
+        expect(right.dot(heading)).toBeLessThan(0); // behind the leader
+        expect(left.dot(heading)).toBeLessThan(0);
+        expect(right.dot(sideways)).toBeGreaterThan(0); // one on each side
+        expect(left.dot(sideways)).toBeLessThan(0);
+      }
+    });
+
+    it('roams the stretch of ring the camera is flying past', () => {
+      let travelled = 0;
+      let previous = member(0, 0);
+      for (const t of times) {
+        const leader = member(0, t);
+        // Along the ring: within `sway` of the point `ahead` of the camera.
+        const angle = Math.atan2(leader.z, leader.x);
+        expect(Math.abs(angle - (VIEW.ringAngle + FLOCK.ahead))).toBeLessThanOrEqual(FLOCK.sway + 1e-9);
+        // Across the ring: weaves to both sides of the pipe, no further than `reach`.
+        expect(Math.abs(Math.hypot(leader.x, leader.z) - RING_RADIUS)).toBeLessThanOrEqual(FLOCK.reach + 1e-9);
+        expect(Math.abs(leader.y - FLOCK.height)).toBeLessThanOrEqual(FLOCK.rise + 1e-9);
+        travelled += leader.distanceTo(previous);
+        previous = leader;
+      }
+      expect(travelled).toBeGreaterThan(100); // it keeps moving
+    });
+  });
+
   it('escort stays on screen, on its own side', () => {
     const params = { side: -1, x: 0.86, y: 0.3, depth: 20, phase: 3 };
     for (let t = 0; t < 200; t += 1.3) {
@@ -162,6 +213,38 @@ describe('fleet', () => {
     const firstTwelve = new Set(ROSTER.slice(0, 12).map((entry) => entry.body));
     expect(firstTwelve.size).toBe(12);
     for (const entry of ROSTER) expect(MORPHOLOGIES[entry.body]).toBeTypeOf('function');
+  });
+
+  it('gives every behaviour to at least one robot', () => {
+    expect(new Set(ROSTER.map((entry) => entry.behaviour))).toEqual(new Set(Object.keys(BEHAVIOURS)));
+  });
+
+  it('the high tier flies a flock of three: one shared path, a slot each', () => {
+    const members = createFleet({ count: TIERS.high.robots }).robots.filter((robot) => robot.holder.visible && robot.behaviourName === 'flock');
+    expect(members).toHaveLength(3);
+    // The same phase puts every member on the same path (the fleet gives other robots a phase each).
+    expect(new Set(members.map((robot) => robot.params.phase)).size).toBe(1);
+    expect(members.map((robot) => robot.params.slot).sort()).toEqual([0, 1, 2]);
+  });
+
+  it.each(Object.entries(TIERS))('the %s tier never flies a wingman without its leader', (name, tier) => {
+    const members = ROSTER.slice(0, tier.robots).filter((entry) => entry.behaviour === 'flock');
+    if (members.length) expect(members.some((entry) => entry.params.slot === 0)).toBe(true);
+  });
+
+  it('flock members end up flying side by side, not scattered', () => {
+    const fleet = createFleet();
+    const frame = { camera: createCamera(), progress: 4, pointer: { x: 0, y: 0 } };
+    for (let i = 0; i < 600; i += 1) fleet.update(1 / 60, i / 60, frame); // ten seconds
+    const members = fleet.robots.filter((robot) => robot.behaviourName === 'flock');
+    for (const a of members) {
+      for (const b of members) {
+        if (a === b) continue;
+        const distance = a.holder.position.distanceTo(b.holder.position);
+        expect(distance).toBeGreaterThan(a.params.spacing * 0.5);
+        expect(distance).toBeLessThan(a.params.spacing * 2.5);
+      }
+    }
   });
 
   it.each(Object.entries(TIERS))('flies as many robots as the %s tier allows', (name, tier) => {
