@@ -46,7 +46,8 @@ export function createLightbox({ projects, root = document }) {
   const frame = element('div', 'holo__frame');
   const title = element('p', 'holo__title', { id: 'holo-title' });
   const close = element('button', 'holo__close', { type: 'button', 'aria-label': microcopy.hologramClose }, '×');
-  const bar = element('header', 'holo__bar');
+  // A <div>, not a <header>: inside a dialog a <header> is exposed as the page's banner landmark.
+  const bar = element('div', 'holo__bar');
   bar.append(title, close);
 
   const figure = element('figure', 'holo__figure');
@@ -56,17 +57,22 @@ export function createLightbox({ projects, root = document }) {
   const image = element('img', 'holo__image', { alt: '', decoding: 'async' });
   screen.append(image);
   const caption = element('figcaption', 'holo__caption');
-  const captionText = element('span', 'holo__text');
+  // The caption is the image's alt text word for word, so it is shown but not
+  // read: the image already says it.
+  const captionText = element('span', 'holo__text', { 'aria-hidden': 'true' });
   const source = element('a', 'holo__source', {}, microcopy.hologramSource);
   caption.append(captionText, source);
   figure.append(screen, caption);
 
   const nav = element('nav', 'holo__nav', { 'aria-label': microcopy.hologramNav });
   const previous = element('button', 'holo__step', { type: 'button', 'aria-label': microcopy.hologramPrev }, '←');
-  // aria-live: a screen reader announces "2 / 2" when the figure changes.
-  const count = element('span', 'holo__count', { 'aria-live': 'polite' });
+  // "2 / 2" for the eye; for a screen reader the same in words, with what the
+  // figure shows, in a live region: its new text is read when the figure changes.
+  // Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions
+  const count = element('span', 'holo__count', { 'aria-hidden': 'true' });
+  const status = element('span', 'holo__status visually-hidden', { 'aria-live': 'polite' });
   const next = element('button', 'holo__step', { type: 'button', 'aria-label': microcopy.hologramNext }, '→');
-  nav.append(previous, count, next);
+  nav.append(previous, count, status, next);
 
   frame.append(bar, figure, nav);
   // The cone of light the figure is projected in: decoration only.
@@ -94,6 +100,7 @@ export function createLightbox({ projects, root = document }) {
     captionText.textContent = shown.caption ?? '';
     source.href = shown.source;
     count.textContent = microcopy.hologramCount(current + 1, figures.length);
+    status.textContent = microcopy.hologramStatus(current + 1, figures.length, shown.alt);
   }
   // 'error' also ends the loading state, so a failed image shows its alt text.
   for (const type of ['load', 'error']) image.addEventListener(type, () => screen.classList.remove('is-loading'));

@@ -100,6 +100,31 @@ describe('hologram viewer', () => {
     expect(nav.getAttribute('aria-label')).toBe(microcopy.hologramNav);
   });
 
+  it('says in words which figure is shown, whenever it changes', () => {
+    const viewer = createLightbox({ projects });
+    viewer.open(1);
+    const { dialog, count, steps } = parts();
+    const status = dialog.querySelector('.holo__status');
+    // A polite live region: a screen reader reads its new text when the figure changes.
+    expect(status.getAttribute('aria-live')).toBe('polite');
+    expect(status.textContent).toBe(microcopy.hologramStatus(1, 2, 'Architecture of the first project'));
+    click(steps[1]);
+    expect(status.textContent).toBe(microcopy.hologramStatus(2, 2, 'Figure from the repository'));
+    // The bare "2 / 2" is for the eye; read aloud it is "two slash two".
+    expect(count.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('does not read a caption twice or announce a page landmark inside the dialog', () => {
+    const viewer = createLightbox({ projects });
+    viewer.open(1);
+    const { dialog, image, text } = parts();
+    // The caption is the image's alt text word for word: the image says it, the caption is for the eye.
+    expect(text.textContent).toBe(image.alt);
+    expect(text.getAttribute('aria-hidden')).toBe('true');
+    // <header> inside a dialog is exposed as the page's banner (heard with NVDA).
+    expect(dialog.querySelector('header, footer, main')).toBeNull();
+  });
+
   it('steps through the figures and wraps round at both ends', () => {
     const viewer = createLightbox({ projects });
     viewer.open(1);
