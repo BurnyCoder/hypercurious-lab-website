@@ -1,6 +1,6 @@
 {
   "site": "http://localhost:5173/hypercurious-lab-website/",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "integrated": [
     {
       "quality": "high",
@@ -14,21 +14,21 @@
       "tierAtStart": "high",
       "frameTimes": {
         "hero": {
-          "frames": 240,
+          "frames": 236,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 17.8
+          "maxMs": 83.1
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 17.5
+          "p95Ms": 17,
+          "maxMs": 22.5
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
+          "p95Ms": 16.9,
           "maxMs": 17.6
         }
       },
@@ -49,19 +49,19 @@
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 18.9
+          "maxMs": 19.4
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 17.9
+          "maxMs": 17.4
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 17.1
+          "maxMs": 17.5
         }
       },
       "tierAtEnd": "medium"
@@ -81,19 +81,19 @@
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 17.6
+          "maxMs": 17.4
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.9,
-          "maxMs": 17.3
+          "p95Ms": 16.8,
+          "maxMs": 17.7
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 17.8
+          "p95Ms": 17.1,
+          "maxMs": 17.6
         }
       },
       "tierAtEnd": "low"
@@ -112,20 +112,20 @@
         "hero": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.9,
-          "maxMs": 18.7
+          "p95Ms": 17,
+          "maxMs": 17.7
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 18.1
+          "maxMs": 17.9
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 17.2
+          "p95Ms": 16.9,
+          "maxMs": 17.5
         }
       },
       "tierAtEnd": "high"
@@ -142,22 +142,22 @@
       "tierAtStart": "high",
       "frameTimes": {
         "hero": {
-          "frames": 241,
-          "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 25.6
-        },
-        "platform": {
           "frames": 240,
           "medianMs": 16.7,
+          "p95Ms": 17,
+          "maxMs": 17.5
+        },
+        "platform": {
+          "frames": 241,
+          "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 18
+          "maxMs": 23.2
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 18.4
+          "p95Ms": 16.9,
+          "maxMs": 22.4
         }
       },
       "tierAtEnd": "high"
@@ -177,19 +177,19 @@
           "frames": 241,
           "medianMs": 16.7,
           "p95Ms": 17,
-          "maxMs": 21
+          "maxMs": 20.8
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.9,
-          "maxMs": 21.4
+          "p95Ms": 17.1,
+          "maxMs": 18.6
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 18
+          "maxMs": 17.8
         }
       },
       "tierAtEnd": "medium"
@@ -206,22 +206,22 @@
       "tierAtStart": "low",
       "frameTimes": {
         "hero": {
-          "frames": 241,
+          "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 17.9
+          "maxMs": 19.9
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 18.4
+          "p95Ms": 17,
+          "maxMs": 29
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 18.6
+          "maxMs": 17.5
         }
       },
       "tierAtEnd": "low"
@@ -240,20 +240,20 @@
         "hero": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 17.2
+          "p95Ms": 16.9,
+          "maxMs": 17.3
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.8,
-          "maxMs": 20
+          "p95Ms": 17,
+          "maxMs": 18.1
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.9,
-          "maxMs": 17.3
+          "p95Ms": 17.2,
+          "maxMs": 22.9
         }
       },
       "tierAtEnd": "high"
@@ -272,22 +272,22 @@
       "tierAtStart": "high",
       "frameTimes": {
         "hero": {
-          "frames": 25,
-          "medianMs": 166.6,
-          "p95Ms": 183.4,
-          "maxMs": 200.1
+          "frames": 18,
+          "medianMs": 216.7,
+          "p95Ms": 250,
+          "maxMs": 250
         },
         "platform": {
-          "frames": 25,
-          "medianMs": 150.1,
-          "p95Ms": 166.7,
-          "maxMs": 233.2
+          "frames": 19,
+          "medianMs": 216.6,
+          "p95Ms": 333.4,
+          "maxMs": 333.4
         },
         "scrolling": {
-          "frames": 25,
-          "medianMs": 166.6,
-          "p95Ms": 183.3,
-          "maxMs": 183.4
+          "frames": 18,
+          "medianMs": 233.3,
+          "p95Ms": 250.1,
+          "maxMs": 250.1
         }
       },
       "tierAtEnd": "high"
@@ -304,22 +304,22 @@
       "tierAtStart": "medium",
       "frameTimes": {
         "hero": {
-          "frames": 110,
-          "medianMs": 33.3,
-          "p95Ms": 50.1,
-          "maxMs": 66.7
+          "frames": 83,
+          "medianMs": 49.9,
+          "p95Ms": 66.7,
+          "maxMs": 83.3
         },
         "platform": {
-          "frames": 117,
-          "medianMs": 33.3,
-          "p95Ms": 50,
-          "maxMs": 50.1
+          "frames": 86,
+          "medianMs": 50,
+          "p95Ms": 50.1,
+          "maxMs": 83.2
         },
         "scrolling": {
-          "frames": 108,
-          "medianMs": 33.3,
-          "p95Ms": 50,
-          "maxMs": 50.1
+          "frames": 78,
+          "medianMs": 50,
+          "p95Ms": 66.7,
+          "maxMs": 116.6
         }
       },
       "tierAtEnd": "medium"
@@ -336,22 +336,22 @@
       "tierAtStart": "low",
       "frameTimes": {
         "hero": {
-          "frames": 140,
-          "medianMs": 33.3,
-          "p95Ms": 50,
-          "maxMs": 66.6
+          "frames": 102,
+          "medianMs": 33.4,
+          "p95Ms": 66.7,
+          "maxMs": 83.3
         },
         "platform": {
-          "frames": 134,
-          "medianMs": 33.3,
-          "p95Ms": 33.4,
-          "maxMs": 33.4
+          "frames": 101,
+          "medianMs": 33.4,
+          "p95Ms": 50,
+          "maxMs": 50.1
         },
         "scrolling": {
-          "frames": 122,
-          "medianMs": 33.3,
-          "p95Ms": 33.4,
-          "maxMs": 50.1
+          "frames": 80,
+          "medianMs": 50,
+          "p95Ms": 83.4,
+          "maxMs": 116.7
         }
       },
       "tierAtEnd": "low"
@@ -368,25 +368,25 @@
       "tierAtStart": "high",
       "frameTimes": {
         "hero": {
-          "frames": 111,
-          "medianMs": 33.3,
-          "p95Ms": 50,
-          "maxMs": 66.7
+          "frames": 93,
+          "medianMs": 33.4,
+          "p95Ms": 66.7,
+          "maxMs": 83.4
         },
         "platform": {
-          "frames": 117,
-          "medianMs": 33.3,
-          "p95Ms": 50,
-          "maxMs": 50
-        },
-        "scrolling": {
-          "frames": 110,
+          "frames": 98,
           "medianMs": 33.4,
           "p95Ms": 50,
-          "maxMs": 50.1
+          "maxMs": 83.3
+        },
+        "scrolling": {
+          "frames": 87,
+          "medianMs": 49.9,
+          "p95Ms": 83.3,
+          "maxMs": 116.7
         }
       },
-      "tierAtEnd": "medium"
+      "tierAtEnd": "low"
     }
   ],
   "phone": [
@@ -404,20 +404,20 @@
         "hero": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 17,
-          "maxMs": 18
+          "p95Ms": 16.9,
+          "maxMs": 23.5
         },
         "platform": {
           "frames": 240,
           "medianMs": 16.7,
           "p95Ms": 16.9,
-          "maxMs": 21.1
+          "maxMs": 22.9
         },
         "scrolling": {
           "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 16.9,
-          "maxMs": 17.4
+          "p95Ms": 17.1,
+          "maxMs": 18
         }
       },
       "tierAtEnd": "low"
@@ -434,22 +434,22 @@
       "tierAtStart": "low",
       "frameTimes": {
         "hero": {
-          "frames": 146,
-          "medianMs": 33.3,
-          "p95Ms": 33.5,
-          "maxMs": 50.1
+          "frames": 143,
+          "medianMs": 33.2,
+          "p95Ms": 34.3,
+          "maxMs": 50.3
         },
         "platform": {
-          "frames": 181,
+          "frames": 238,
           "medianMs": 16.7,
-          "p95Ms": 33.4,
-          "maxMs": 50
+          "p95Ms": 17,
+          "maxMs": 33.4
         },
         "scrolling": {
-          "frames": 198,
+          "frames": 240,
           "medianMs": 16.7,
-          "p95Ms": 33.4,
-          "maxMs": 50.1
+          "p95Ms": 16.9,
+          "maxMs": 33.3
         }
       },
       "tierAtEnd": "low"
@@ -466,22 +466,22 @@
       "tierAtStart": "low",
       "frameTimes": {
         "hero": {
-          "frames": 76,
-          "medianMs": 50,
-          "p95Ms": 66.8,
-          "maxMs": 66.9
+          "frames": 64,
+          "medianMs": 66.6,
+          "p95Ms": 100,
+          "maxMs": 166.8
         },
         "platform": {
-          "frames": 96,
-          "medianMs": 33.5,
-          "p95Ms": 66.6,
-          "maxMs": 66.7
+          "frames": 119,
+          "medianMs": 33.3,
+          "p95Ms": 50.3,
+          "maxMs": 66.8
         },
         "scrolling": {
-          "frames": 97,
-          "medianMs": 33.5,
-          "p95Ms": 66.6,
-          "maxMs": 81.6
+          "frames": 101,
+          "medianMs": 33.4,
+          "p95Ms": 66.5,
+          "maxMs": 100
         }
       },
       "tierAtEnd": "low"
