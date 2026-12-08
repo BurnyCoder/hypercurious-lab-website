@@ -23,7 +23,7 @@ These pictures are screenshots of the real page, made by `npm run capture:screen
 **In technical terms.** A static single page built with [Vite](https://vite.dev/). All text is rendered into `index.html` at build time, so it is real, selectable, indexable HTML that works without JavaScript. On top of that, three optional layers are added in the browser:
 
 1. a fixed [three.js](https://threejs.org/) WebGL scene (galaxy particles, instanced collider ring, counter-rotating beams, collision sprays, robot fleet, bloom) whose camera follows the scroll position;
-2. the platforms themselves: HTML and CSS hulls that fly in, bob and tilt;
+2. the platforms themselves: HTML and CSS craft that fly in, bob and lean into the scroll, each as one piece (deck, keel, fins and thrusters together);
 3. one 2D canvas per platform that draws a schematic animation of the project.
 
 ## Features
@@ -56,7 +56,7 @@ flowchart LR
     scroll --> scene["scene/*<br/>galaxy, collider, beams, collisions"]
     scroll --> hud["hud/hud.js<br/>ring map, counter, pause"]
     loop --> robots["robots/*<br/>fleet of 12 body plans"]
-    loop --> platforms["platforms/platforms.js<br/>fly-in, bob, tilt"]
+    loop --> platforms["platforms/platforms.js<br/>fly-in, bob, lean in flight"]
     loop --> sketches["sketches/*<br/>20 animated backdrops"]
     main --> lightbox["lightbox/lightbox.js<br/>hologram viewer"]
   end
@@ -109,10 +109,12 @@ npm run dev        # http://localhost:5173/hypercurious-lab-website/
 | `npm run fetch:snapshots` | Saves each project's README at its current commit (needs the [GitHub CLI](https://cli.github.com/), signed in) |
 | `npm run fetch:figures` | Downloads the listed figures at the pinned commits and converts them to WebP |
 | `npm run capture:screenshots` | Re-takes the README screenshots and the link-preview card and prints frame times (needs Chrome and a running `npm run dev`) |
-| `npm run check:browsers` | Loads the site in Chromium, Firefox and WebKit (the engine of Safari) with [Playwright](https://playwright.dev/), checks every platform, the hologram viewer and a phone-sized screen, runs the [axe-core](https://github.com/dequelabs/axe-core) accessibility rules and measures text contrast. Once: `npx playwright install chromium firefox webkit`. Add `-- --headed` for visible windows, whose frame times use the real graphics hardware, and a site address (`-- https://burnycoder.github.io/hypercurious-lab-website/`) to check the published site instead of the dev server |
+| `npm run check:browsers` | Loads the site in Chromium, Firefox and WebKit (the engine of Safari) with [Playwright](https://playwright.dev/), checks every platform, that each one flies as one piece (thrusters under the deck), the hologram viewer and a phone-sized screen, runs the [axe-core](https://github.com/dequelabs/axe-core) accessibility rules and measures text contrast. Once: `npx playwright install chromium firefox webkit`. Add `-- --headed` for visible windows, whose frame times use the real graphics hardware, and a site address (`-- https://burnycoder.github.io/hypercurious-lab-website/`) to check the published site instead of the dev server |
 | `npm run measure:slow-devices` | Frame times on integrated graphics, with software rendering, and at phone size with the processor slowed down |
+| `npm run measure:platform-layer` | Frames drawn with and without the layer each platform near the screen gets, measured in turn in the slow situations of the command above |
+| `npm run measure:builds -- before=<folder> after=<folder>` | The same in-turn measurement for two built copies of the site (two `dist` folders), to tell whether a change made it slower whatever else the machine is doing |
 | `npm run check:screen-reader` | Windows only: runs the [NVDA](https://www.nvaccess.org/) screen reader silently against the site and writes down what it says (set `NVDA_PATH` to a folder that holds `nvda.exe`; a portable copy is enough) |
-| `npm run report:checks` | Turns the results of the three commands above into [results/README.md](results/README.md) |
+| `npm run report:checks` | Turns the results of the five commands above into [results/README.md](results/README.md) |
 
 **Useful while looking at the site**
 
@@ -176,7 +178,7 @@ Further sources are cited in comments next to the code that uses them.
 
 The reviews are in [reports/reviews/](reports/reviews/); every measurement behind this section is in [results/README.md](results/README.md), which a script writes from the raw results.
 
-- Checked: every outbound link resolves; the site in three browser engines on Windows (Chromium, Firefox, and WebKit, the engine of Safari), on a desktop-sized and a phone-sized screen; keyboard use of the hologram viewer; pause and reduced-motion behaviour; the medium and low tiers; the page without WebGL; the axe-core accessibility rules in three states of the page; text contrast measured from pixels; what the NVDA screen reader says while tabbing through the page and using the pause button and the hologram viewer; frame times on a dedicated graphics card, on integrated graphics, with software rendering, and at phone size with the processor slowed down.
+- Checked: every outbound link resolves; the site in three browser engines on Windows (Chromium, Firefox, and WebKit, the engine of Safari), on a desktop-sized and a phone-sized screen; that each platform flies as one piece during a fast scroll in all three (the thrusters stay under the deck, and the platform is level again afterwards); keyboard use of the hologram viewer; pause and reduced-motion behaviour; the medium and low tiers; the page without WebGL; the axe-core accessibility rules in three states of the page; text contrast measured from pixels; what the NVDA screen reader says while tabbing through the page and using the pause button and the hologram viewer; frame times on a dedicated graphics card, on integrated graphics, with software rendering, and at phone size with the processor slowed down; the frames drawn before and after the change that made the platforms fly as one piece, measured in turn.
 - Not checked, because it cannot be done from the development machine: a real phone (the slowed-down processor still draws with a laptop's graphics; use `?stats` on the phone); Safari itself on Apple hardware (WebKit for Windows has no graphics acceleration, so its frame times say nothing about Safari); a person listening to a screen reader (the NVDA result is a text transcript, its reading keys were not used, and VoiceOver, TalkBack and JAWS were not tried).
 
 ## To do

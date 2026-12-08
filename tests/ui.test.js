@@ -5,7 +5,10 @@
 // by the comment on the first line). jsdom has no layout engine and lacks
 // ResizeObserver and IntersectionObserver, so small stand-ins are installed.
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createPlatforms, deckBob, rigMotion, splitTitle } from '../src/platforms/platforms.js';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createPlatforms, craftMotion, splitTitle } from '../src/platforms/platforms.js';
 import { createHud, createPingSchedule } from '../src/hud/hud.js';
 import { createStats, summariseFrames } from '../src/hud/stats.js';
 import { microcopy } from '../content/microcopy.js';
@@ -30,28 +33,70 @@ beforeEach(() => {
 });
 
 describe('platform motion maths', () => {
-  it('moves the deck by whole pixels only, within its amplitude', () => {
-    for (let t = 0; t < 30; t += 0.137) {
-      const bob = deckBob(t, 3);
-      expect(Number.isInteger(bob)).toBe(true);
-      expect(Math.abs(bob)).toBeLessThanOrEqual(5);
+  /** Pointer in the middle of the window: no pointer shift. */
+  const centred = { x: 0, y: 0 };
+
+  it('moves the craft by whole pixels only and within its bounds, even for extreme scroll speeds', () => {
+    for (const lag of [-50, -1, 0, 1, 50]) {
+      for (let t = 0; t < 30; t += 0.137) {
+        const pose = craftMotion(t, 3, lag, { x: 1, y: -1 });
+        expect(Number.isInteger(pose.x)).toBe(true);
+        expect(Number.isInteger(pose.y)).toBe(true);
+        expect(Math.abs(pose.x)).toBeLessThanOrEqual(7);
+        expect(Math.abs(pose.y)).toBeLessThanOrEqual(5 + 14 + 4); // bob + flight + pointer
+        expect(Math.abs(pose.tilt)).toBeLessThanOrEqual(1.6);
+      }
     }
   });
 
-  it('keeps the rig drift small and bounded, even for extreme scroll speeds', () => {
-    for (const lag of [-50, -1, 0, 1, 50]) {
-      const rig = rigMotion(12.3, 4, lag, { x: 1, y: -1 });
-      expect(Math.abs(rig.x)).toBeLessThanOrEqual(7);
-      expect(Math.abs(rig.y)).toBeLessThanOrEqual(9 + 14 + 4);
-      expect(Math.abs(rig.tilt)).toBeLessThanOrEqual(0.5 + 1.6);
+  it('keeps the craft level at rest and at reading speed, so its text is not rotated while it is read', () => {
+    // Math.abs: a lean of -0 degrees is level too.
+    for (const lag of [0, 0.019, -0.019]) expect(Math.abs(craftMotion(7, 2, lag, centred).tilt)).toBe(0);
+    // At rest with the pointer centred only the bob is left.
+    for (let t = 0; t < 30; t += 0.137) {
+      const pose = craftMotion(t, 3, 0, centred);
+      expect(Math.abs(pose.x)).toBe(0);
+      expect(Math.abs(pose.y)).toBeLessThanOrEqual(5);
     }
+  });
+
+  it('starts to lean without a jump just past reading speed, up to the full lean in fast flight', () => {
+    const justPast = Math.abs(craftMotion(7, 2, 0.021, centred).tilt);
+    expect(justPast).toBeGreaterThan(0);
+    expect(justPast).toBeLessThan(0.05);
+    expect(Math.abs(craftMotion(7, 2, 0.4, centred).tilt)).toBeCloseTo(1.6);
+  });
+
+  it('shifts against the pointer on both axes, like the backdrop behind it', () => {
+    const rest = craftMotion(0, 0, 0, centred); // time 0, platform 0: the bob is at 0
+    expect(craftMotion(0, 0, 0, { x: 1, y: 0 }).x).toBeLessThan(rest.x); // pointer right: craft left
+    // The pointer's y is +up and CSS y grows downwards: pointer up moves the craft down.
+    expect(craftMotion(0, 0, 0, { x: 0, y: 1 }).y).toBeGreaterThan(rest.y);
   });
 
   it('leans neighbouring platforms opposite ways when flying', () => {
-    const still = { x: 0, y: 0 };
-    const even = rigMotion(0, 2, 1, still).tilt - rigMotion(0, 2, 0, still).tilt;
-    const odd = rigMotion(0, 3, 1, still).tilt - rigMotion(0, 3, 0, still).tilt;
-    expect(Math.sign(even)).toBe(-Math.sign(odd));
+    const even = craftMotion(0, 2, 1, centred).tilt;
+    const odd = craftMotion(0, 3, 1, centred).tilt;
+    expect(Math.abs(even)).toBeCloseTo(1.6);
+    expect(even).toBe(-odd);
+  });
+});
+
+describe('platform motion styles', () => {
+  it('gives the hull and the deck no movement of their own: only the whole platform moves', () => {
+    // Read as text: jsdom applies no stylesheets and has no layout engine.
+    // The path is built with node:path: in a jsdom test, Vite rewrites
+    // `new URL(..., import.meta.url)` into an address on its dev server.
+    const styles = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'styles');
+    const rules = ['motion.css', 'platform.css'].flatMap((name) => {
+      const css = readFileSync(join(styles, name), 'utf8');
+      // Without comments, every innermost "selector { declarations }" pair (also inside @media).
+      return [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({ selector: selector.trim(), body }));
+    });
+    const moves = (body) => /(^|[;\s])(transform|translate|rotate|scale)\s*:/.test(body);
+    expect(rules.filter((rule) => /platform__(rig|deck)/.test(rule.selector) && moves(rule.body)).map((rule) => rule.selector)).toEqual([]);
+    // The platform itself does move; without this the test would pass on an empty stylesheet.
+    expect(rules.some((rule) => rule.selector === '.js .platform' && /transform:\s*translate\(var\(--craft-x/.test(rule.body))).toBe(true);
   });
 });
 
@@ -89,19 +134,48 @@ describe('platforms', () => {
     expect(platforms[1].classList.contains('is-docked')).toBe(true);
   });
 
-  it('animates only platforms near the viewport, and nothing while paused', () => {
+  it('moves a near platform as one piece: the pose goes on the article, nothing on its hull or deck', () => {
     const { platforms, craft } = setup();
     const [fire] = intersectionCallbacks;
     fire([{ target: platforms[0], isIntersecting: true }]);
     const state = { lag: 0.3, pointer: { x: 0.5, y: 0 } };
 
-    craft.update(0, 5, state); // paused
-    expect(platforms[0].style.getPropertyValue('--bob')).toBe('');
+    craft.update(0, 5, state); // paused and level: nothing to write
+    expect(platforms[0].getAttribute('style')).toBeNull();
 
     craft.update(0.016, 5, state);
-    expect(platforms[0].style.getPropertyValue('--bob')).toMatch(/^-?\d+px$/); // whole pixels
-    expect(platforms[0].querySelector('.platform__rig').style.getPropertyValue('--rig-tilt')).toMatch(/deg$/);
-    expect(platforms[2].style.getPropertyValue('--bob')).toBe(''); // off screen: untouched
+    const style = platforms[0].style;
+    expect(style.getPropertyValue('--craft-x')).toMatch(/^-?\d+px$/); // whole pixels
+    expect(style.getPropertyValue('--craft-y')).toMatch(/^-?\d+px$/);
+    expect(style.getPropertyValue('--craft-tilt')).toMatch(/^-?[\d.]+deg$/);
+    // The hull (rig) and the deck get no motion of their own, so they cannot drift apart.
+    for (const part of platforms[0].children) expect(part.getAttribute('style')).toBeNull();
+    expect(platforms[2].getAttribute('style')).toBeNull(); // off screen: untouched
+  });
+
+  it('levels a craft that was leaning when motion is paused, so its text is not left rotated', () => {
+    const { platforms, craft } = setup();
+    const [fire] = intersectionCallbacks;
+    fire([{ target: platforms[0], isIntersecting: true }]);
+    const pointer = { x: 0, y: 0 };
+    const style = platforms[0].style;
+
+    craft.update(0.016, 5, { lag: 0.3, pointer }); // in flight
+    expect(parseFloat(style.getPropertyValue('--craft-tilt'))).not.toBe(0);
+    const height = style.getPropertyValue('--craft-y');
+
+    craft.update(0, 5, { lag: 0, pointer }); // paused
+    expect(style.getPropertyValue('--craft-tilt')).toBe('0deg');
+    expect(style.getPropertyValue('--craft-y')).toBe(height); // held where it was
+  });
+
+  it('parks a platform level when it leaves the viewport in mid-flight', () => {
+    const { platforms, craft } = setup();
+    const [fire] = intersectionCallbacks;
+    fire([{ target: platforms[0], isIntersecting: true }]);
+    craft.update(0.016, 5, { lag: 0.3, pointer: { x: 0, y: 0 } }); // in flight
+    fire([{ target: platforms[0], isIntersecting: false }]); // out of sight: no more updates
+    expect(platforms[0].style.getPropertyValue('--craft-tilt')).toBe('0deg');
   });
 
   it('marks what is near the viewport, so CSS can stop the looping animations of everything else', () => {

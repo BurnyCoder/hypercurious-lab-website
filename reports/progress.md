@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-07. The plan is [plan.md](plan.md).
+Last updated: 2026-12-08. The plan is [plan.md](plan.md).
 
 **Status: every step of the plan is done and the site is published** at <https://burnycoder.github.io/hypercurious-lab-website/>. An [audit of the site against the plan](reviews/2026-12-07-plan-audit.md) found one planned feature missing (the robots' flocking); it has been built. The same audit lists where the result departs from the plan on purpose.
 
@@ -26,6 +26,7 @@ Last updated: 2026-12-07. The plan is [plan.md](plan.md).
 | Checks in three browser engines, accessibility rules, a screen reader, slower hardware; the fixes they led to; `?stats`; site icon | [#11](https://github.com/BurnyCoder/hypercurious-lab-website/pull/11) |
 | The same browser check against the published site | [#12](https://github.com/BurnyCoder/hypercurious-lab-website/pull/12) |
 | Audit against the plan; the flock | [#13](https://github.com/BurnyCoder/hypercurious-lab-website/pull/13), and the pull request that adds this file |
+| Each platform flies as one piece: the flight motion moved from the hull to the whole craft, so the thrusters stay under the deck; a check of that in three browser engines; frame counts of two variants measured in turn | [#15](https://github.com/BurnyCoder/hypercurious-lab-website/pull/15) |
 
 ## Not done, and why
 

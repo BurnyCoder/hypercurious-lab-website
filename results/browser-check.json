@@ -1,6 +1,6 @@
 {
   "site": "http://localhost:5173/hypercurious-lab-website/",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "headed": false,
   "engines": {
     "chromium": {
@@ -38,22 +38,22 @@
         "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "frameTimes": {
           "hero": {
-            "frames": 98,
-            "medianMs": 33.3,
-            "p95Ms": 50.1,
-            "maxMs": 566.7
+            "frames": 85,
+            "medianMs": 33.4,
+            "p95Ms": 66.7,
+            "maxMs": 566.6
           },
           "platform": {
-            "frames": 130,
-            "medianMs": 33.3,
-            "p95Ms": 33.4,
-            "maxMs": 49.9
-          },
-          "scrolling": {
-            "frames": 125,
+            "frames": 123,
             "medianMs": 33.3,
             "p95Ms": 33.4,
             "maxMs": 50.1
+          },
+          "scrolling": {
+            "frames": 112,
+            "medianMs": 33.3,
+            "p95Ms": 50,
+            "maxMs": 66.7
           }
         },
         "visit": {
@@ -61,6 +61,14 @@
           "failures": []
         },
         "tierAfterwards": "low",
+        "motion": {
+          "samples": 134,
+          "onePiece": true,
+          "maxLeanDeg": 1.6,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 44.4
+        },
         "problems": [],
         "graphicsDriverNotes": 4,
         "cancelledRequests": 0
@@ -75,6 +83,14 @@
         },
         "pageWidth": 412,
         "noSidewaysScroll": true,
+        "motion": {
+          "samples": 449,
+          "onePiece": true,
+          "maxLeanDeg": 0.56,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 10.1
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -115,22 +131,22 @@
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
         "frameTimes": {
           "hero": {
-            "frames": 210,
-            "medianMs": 16.8,
-            "p95Ms": 33.4,
-            "maxMs": 36.8
+            "frames": 201,
+            "medianMs": 17.5,
+            "p95Ms": 35.1,
+            "maxMs": 37.3
           },
           "platform": {
-            "frames": 45,
-            "medianMs": 100,
-            "p95Ms": 133.7,
-            "maxMs": 136.2
+            "frames": 44,
+            "medianMs": 97.4,
+            "p95Ms": 133.4,
+            "maxMs": 199.5
           },
           "scrolling": {
-            "frames": 35,
-            "medianMs": 116.1,
-            "p95Ms": 216.7,
-            "maxMs": 233.3
+            "frames": 22,
+            "medianMs": 183.2,
+            "p95Ms": 298.6,
+            "maxMs": 383.4
           }
         },
         "visit": {
@@ -138,6 +154,14 @@
           "failures": []
         },
         "tierAfterwards": "low",
+        "motion": {
+          "samples": 52,
+          "onePiece": true,
+          "maxLeanDeg": 1.6,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 44.4
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 1
@@ -152,6 +176,14 @@
         },
         "pageWidth": 390,
         "noSidewaysScroll": true,
+        "motion": {
+          "samples": 273,
+          "onePiece": true,
+          "maxLeanDeg": 0.56,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 9.6
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -192,22 +224,22 @@
         "renderer": "Apple GPU",
         "frameTimes": {
           "hero": {
-            "frames": 84,
-            "medianMs": 47,
-            "p95Ms": 55,
-            "maxMs": 82
+            "frames": 88,
+            "medianMs": 45,
+            "p95Ms": 53,
+            "maxMs": 61
           },
           "platform": {
-            "frames": 51,
-            "medianMs": 78,
-            "p95Ms": 96,
-            "maxMs": 107
+            "frames": 48,
+            "medianMs": 79,
+            "p95Ms": 120,
+            "maxMs": 125
           },
           "scrolling": {
-            "frames": 46,
-            "medianMs": 86,
-            "p95Ms": 97,
-            "maxMs": 104
+            "frames": 29,
+            "medianMs": 141,
+            "p95Ms": 176,
+            "maxMs": 198
           }
         },
         "visit": {
@@ -215,6 +247,14 @@
           "failures": []
         },
         "tierAfterwards": "low",
+        "motion": {
+          "samples": 72,
+          "onePiece": true,
+          "maxLeanDeg": 1.6,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 44.3
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -229,6 +269,14 @@
         },
         "pageWidth": 393,
         "noSidewaysScroll": true,
+        "motion": {
+          "samples": 15,
+          "onePiece": true,
+          "maxLeanDeg": 0.56,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 9.6
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -360,7 +408,7 @@
         "fontSizePx": 18,
         "required": 4.5,
         "typical": 16.57,
-        "nearWorst": 16.29,
+        "nearWorst": 16.25,
         "passes": true
       },
       {
@@ -375,7 +423,7 @@
         "selector": ".platform.is-focus [data-readme-text] p",
         "fontSizePx": 18,
         "required": 4.5,
-        "typical": 10.93,
+        "typical": 10.92,
         "nearWorst": 10.27,
         "passes": true
       },
@@ -400,7 +448,7 @@
         "fontSizePx": 8,
         "required": 4.5,
         "typical": 11.42,
-        "nearWorst": 7.33,
+        "nearWorst": 7.41,
         "passes": true
       },
       {
@@ -424,7 +472,7 @@
         "fontSizePx": 14.4,
         "required": 4.5,
         "typical": 15.22,
-        "nearWorst": 10.96,
+        "nearWorst": 10.99,
         "passes": true
       },
       {

@@ -1,7 +1,8 @@
 // scripts/report-checks.mjs — turn the results files into one readable page.
 //
-// Global context: check-browsers.mjs, measure-slow-devices.mjs and
-// check-screen-reader.mjs write raw results into results/. The README, the
+// Global context: check-browsers.mjs, measure-slow-devices.mjs,
+// measure-in-turn.mjs and check-screen-reader.mjs write raw results
+// into results/. The README, the
 // docs and the reviews quote numbers only from the page this script writes,
 // results/README.md, so no number is typed by hand and one command
 // (`npm run report:checks`) refreshes all of them.
@@ -91,6 +92,26 @@ if (runs.length) {
     Object.entries(run.report.engines).flatMap(([name, e]) => [...e.desktop.problems, ...e.phone.problems, ...e.desktop.visit.failures, ...e.phone.visit.failures].map((p) => `- ${name} (${run.mode}): ${p}`)),
   );
   out.push(problems.length ? `Problems reported:\n\n${problems.join('\n')}` : 'No console errors, failed requests or platforms that failed to arrive in any engine or run.', '');
+
+  // Runs made before this check existed have no `motion` and are left out.
+  const yes = (ok) => (ok ? 'yes' : 'NO');
+  const motionRows = runs.flatMap((run) =>
+    Object.entries(run.report.engines).flatMap(([name, engine]) =>
+      [['desktop', engine.desktop], [`phone size, ${engine.phone.screenWidth} px wide`, engine.phone]]
+        .filter(([, screen]) => screen.motion)
+        .map(([screen, { motion }]) => [`${name} ${engine.version}`, run.mode, screen, motion.samples, yes(motion.onePiece), `${motion.maxLeanDeg}°`, yes(motion.levelAfterwards), yes(motion.wholePixelsWhenLevel), `${motion.deckRoomPx} px`]),
+    ),
+  );
+  if (motionRows.length) {
+    out.push(
+      '### Each platform flies as one piece',
+      '',
+      'The same command flings the page (4 px per millisecond for 1.2 s) and reads every platform near the screen on every frame for 4 s. "One piece": the hull (keel, fins, thrusters) and the deck never had a transform of their own, so they can only move with the platform. "Room beside a deck": the least distance between a landed deck and the nearer edge of the screen; a negative number would mean the lean pushed text off the screen.',
+      '',
+      table(['Engine', 'Mode', 'Screen', 'Readings', 'One piece', 'Greatest lean', 'Level after the fling', 'On whole pixels when level', 'Least room beside a deck'], motionRows),
+      '',
+    );
+  }
 }
 
 // --- Accessibility rules and contrast ----------------------------------------------------------
@@ -133,7 +154,7 @@ if (slow) {
   out.push(
     '## Slower hardware',
     '',
-    `From \`npm run measure:slow-devices\` (${slow.date}, \`slow-devices.json\`)${slowBefore ? `; the "before" columns are the same script run on ${slowBefore.date} before the two speed fixes (\`slow-devices-before.json\`)` : ''}. Frame times as above: typical (slow) in ms, for hero / platform / scrolling.`,
+    `From \`npm run measure:slow-devices\` (${slow.date}, \`slow-devices.json\`)${slowBefore ? `; the "before" columns are the same script run on ${slowBefore.date} before the two speed fixes (\`slow-devices-before.json\`)` : ''}. Frame times as above: typical (slow) in ms, for hero / platform / scrolling. These are absolute numbers and move with whatever else the machine is running at the time, the software-rendering rows most; to compare two versions of the site, measure them in turn (below).`,
     '',
   );
   for (const [key, label] of Object.entries(groups)) {
@@ -150,6 +171,54 @@ if (slow) {
       '',
     );
   }
+}
+
+// --- Two variants measured in turn (measure-in-turn.mjs) --------------------------------------------
+/** The middle value of a list of numbers (the mean of the two middle ones for an even count). */
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length / 2;
+  return sorted.length % 2 ? sorted[Math.floor(mid)] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+/** The table of an in-turn report: per situation and reading, the frames each variant drew in each round and (in brackets) their median. */
+function inTurnTable(report) {
+  const readings = { hero: 'Hero (no platform on the screen)', platform: 'At rest on a platform', scrolling: 'Scrolling' };
+  const cell = (runsOf, reading) => {
+    const counts = runsOf.map((run) => run[reading].frames);
+    return `${counts.join(', ')} (${median(counts)})`;
+  };
+  return table(
+    ['Situation', 'Reading', ...report.variants],
+    report.situations.flatMap((s) => Object.entries(readings).map(([key, label]) => [s.name, label, ...report.variants.map((variant) => cell(s.runs.filter((run) => run.variant === variant), key))])),
+  );
+}
+const IN_TURN = 'The two are measured alternately, and each round swaps which goes first, so that whatever else the machine is doing falls on both alike. The numbers are frames drawn in 4 s, one per round, with the median in brackets; 240 is 60 frames per second. More is better.';
+
+const layer = load('platform-layer.json');
+if (layer) {
+  out.push(
+    '## Platform layer',
+    '',
+    `From \`npm run measure:platform-layer\` (${layer.date}, \`platform-layer.json\`, ${count(layer.rounds, 'round')}). Each platform near the screen gets a layer of its own (\`will-change: transform\` in \`src/styles/motion.css\`), so the browser moves a finished picture instead of painting the platform again on every frame. Here the same code runs with the layer taken away and with it. ${IN_TURN}`,
+    '',
+    inTurnTable(layer),
+    '',
+  );
+  // The comparison is only trusted if the page reported the value each variant was meant to have.
+  const wrong = layer.situations.flatMap((s) => s.runs.filter((run) => (run.willChange === 'transform') !== (run.variant === 'layer')).map((run) => `- ${s.name}, round ${run.round + 1}, "${run.variant}": the page reported \`will-change: ${run.willChange}\``));
+  out.push(wrong.length ? `The switch did not take effect in:\n\n${wrong.join('\n')}` : 'In every run the page reported the `will-change` value its variant was meant to have.', '');
+}
+
+const builds = load('build-comparison.json');
+if (builds) {
+  out.push(
+    '## Two builds in turn',
+    '',
+    `From \`npm run measure:builds\` (${builds.date}, \`build-comparison.json\`, ${count(builds.rounds, 'round')}): two built copies of the site, ${builds.variants.map((v) => `\`${v}\``).join(' and ')}. ${IN_TURN}`,
+    '',
+    inTurnTable(builds),
+    '',
+  );
 }
 
 // --- Screen reader ---------------------------------------------------------------------------------

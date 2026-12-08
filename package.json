@@ -17,6 +17,8 @@
     "capture:screenshots": "node scripts/capture-screenshots.mjs",
     "check:browsers": "node scripts/check-browsers.mjs",
     "measure:slow-devices": "node scripts/measure-slow-devices.mjs",
+    "measure:platform-layer": "node scripts/measure-in-turn.mjs layer",
+    "measure:builds": "node scripts/measure-in-turn.mjs builds",
     "check:screen-reader": "node scripts/check-screen-reader.mjs",
     "report:checks": "node scripts/report-checks.mjs"
   },

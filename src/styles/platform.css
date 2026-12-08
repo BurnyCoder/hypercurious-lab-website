@@ -7,9 +7,13 @@
  *                     backdrop (.platform__stage > canvas.platform__sketch)
  * Colours come from the inline --hue (see tokens.css).
  *
+ * One-piece rule: rig and deck never move against each other. src/platforms
+ * moves the whole article (see src/styles/motion.css), so the thrusters stay
+ * under the deck they belong to.
+ *
  * Legibility rule: the deck is never rotated or scaled at rest, because text
- * inside a 3D-transformed layer is rasterised as a texture and turns soft.
- * Depth is suggested by the rig, which src/platforms shifts in parallax.
+ * on a rotated or scaled layer turns soft. The article leans only while the
+ * visitor is scrolling briskly.
  */
 
 /* The fleet: a single column with lots of space between craft, so the scene

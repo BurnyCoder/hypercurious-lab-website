@@ -8,7 +8,7 @@
 // Data flow per frame (one shared loop, src/core/loop.js):
 //   scroll position -> flight progress (src/core/scroll.js)
 //                   -> ring map and ship marker (src/hud)
-//                   -> platform bob and rig parallax (src/platforms)
+//                   -> pose of each platform: bob, lean in flight (src/platforms)
 //                   -> backdrop sketches of the platforms in view (src/sketches)
 //                   -> camera pose, robots, scene render (src/scene, src/robots)
 // Outside the loop: the hologram viewer (src/lightbox) opens on a button click.
@@ -161,7 +161,7 @@ async function main() {
   const platforms = [...document.querySelectorAll('.platform')];
   const loop = createLoop();
 
-  // Phase: platform motion (fly-in, bob, rig parallax) and the floating title letters.
+  // Phase: platform motion (fly-in, bob, lean in flight) and the floating title letters.
   const craft = createPlatforms({ platforms, heroTitle: document.getElementById('lab-name') });
 
   const pinned = pinnedQuality();
@@ -233,7 +233,7 @@ async function main() {
   });
 
   // Pointer position in normalised device coordinates (-1..1, +y up), shared
-  // by the camera parallax and the platform rigs.
+  // by the camera parallax and the platforms.
   const pointer = { x: 0, y: 0 };
   window.addEventListener(
     'pointermove',

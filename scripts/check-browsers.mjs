@@ -4,7 +4,8 @@
 // Global context: the site is developed in Chromium. This script loads it in
 // Chromium, Firefox and WebKit (the engine of Safari) with Playwright and
 // checks, in each: no console errors, WebGL running, every platform arriving
-// with its backdrop drawn, the hologram viewer working from the keyboard, no
+// with its backdrop drawn, each platform flying as one piece (its thrusters
+// staying under its deck), the hologram viewer working from the keyboard, no
 // sideways scrolling on a phone-sized screen, and how long frames take.
 // In Chromium it also runs the axe-core accessibility rules and saves the
 // accessibility tree (what a screen reader is given) for reading.
@@ -33,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit, devices } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import sharp from 'sharp';
-import { DEV_SITE, frameTimes, graphicsHardware, openSite } from './browser-helpers.mjs';
+import { DEV_SITE, flyPlatforms, frameTimes, graphicsHardware, openSite } from './browser-helpers.mjs';
 
 const args = process.argv.slice(2);
 /** --headed opens real browser windows, which use the machine's graphics hardware. */
@@ -200,6 +201,7 @@ async function checkDesktop(name, browser) {
   result.frameTimes.platform = await frameTimes(page, 4000);
   result.frameTimes.scrolling = await frameTimes(page, 4000, { scroll: true });
   result.tierAfterwards = await page.evaluate(() => window.__lab.tier);
+  result.motion = await flyPlatforms(page); // each platform flies as one piece
   await page.evaluate(() => document.querySelectorAll('.platform')[2].scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(1500);
   await saveShot(page, `${name}-platform`);
@@ -231,6 +233,8 @@ async function checkPhone(name, browser) {
   // The page must never be wider than the screen.
   result.pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   result.noSidewaysScroll = result.pageWidth <= result.screenWidth;
+  // Platforms here are taller than the screen: leaning must not push a deck past its edge.
+  result.motion = await flyPlatforms(page);
   await page.evaluate(() => document.querySelectorAll('.platform')[2].scrollIntoView({ block: 'start' }));
   await page.waitForTimeout(2500);
   await saveShot(page, `${name}-phone`);

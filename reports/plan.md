@@ -30,7 +30,7 @@ What the repo survey found (read remotely with `gh api`, nothing cloned):
 Three stacked layers:
 
 1. **Galaxy collider (fixed WebGL canvas, Three.js).** A spiral galaxy of additive star points; a collider ring that encircles the whole galaxy, built from instanced magnet segments; two counter-rotating beams of particle bunches; four detector stations where collisions throw out sprays of curved tracks like an event display. Scrolling moves the camera along a spline: wide establishing shot in the hero, then a flight along the ring. A collision fires in the current project's colour each time a new platform takes focus. Bloom on capable devices only.
-2. **Platforms (real HTML).** A hero ("Hypercurious Lab", `Studying the science of AI`, `Led by AI researcher Libor "Burny" Burian https://burnyverse.com/` as a link), then 20 `<article>` platforms in your order, alternating left/right at different depths. Each hull is CSS + inline SVG: chamfered deck, glowing rim in the project's hue, fins, thrusters with flickering plasma, a blinking beacon, an ID plate. Platforms fly in from deep space, bob with their own phase, and tilt slightly with scroll speed and pointer. Each carries: number, title linking to GitHub, your verbatim text, the README top-up, and buttons (GitHub, live site when one exists, hologram when figures exist).
+2. **Platforms (real HTML).** A hero ("Hypercurious Lab", `Studying the science of AI`, `Led by AI researcher Libor "Burny" Burian https://burnyverse.com/` as a link), then 20 `<article>` platforms in your order, alternating left/right at different depths. Each hull is CSS + inline SVG: chamfered deck, glowing rim in the project's hue, fins, thrusters with flickering plasma, a blinking beacon, an ID plate. Platforms fly in from deep space, bob with their own phase, lean slightly with scroll speed and shift a little against the pointer, always as one piece (deck and hull together). Each carries: number, title linking to GitHub, your verbatim text, the README top-up, and buttons (GitHub, live site when one exists, hologram when figures exist).
 3. **Backdrops (one 2D canvas per platform).** The per-project animation, behind the text under a legibility scrim. Schematic only: no plotted data, no numbers.
 
 **Robot fleet (in the WebGL scene).** Flying AI robots of exotic, deliberately different morphologies, each built procedurally from three.js primitives (no downloaded models), each with a glowing "brain" core and an eye, tinted from the site palette. Twelve body plans:
@@ -136,7 +136,7 @@ src/scene/{galaxy,collider,beams,collisions,cameraPath}.js
 src/robots/morphologies/<name>.js  build(palette) -> { group, update(t, dt) }, 12 files
 src/robots/behaviours.js      patrol, beam-surf, orbit, flock, visit-platform, look-at-pointer
 src/robots/fleet.js           spawns robots per quality tier, pointer raycast, barrel-roll
-src/platforms/platforms.js    hull tilt and bob, fly-in, focus tracking
+src/platforms/platforms.js    bob, lean in flight, pointer shift, fly-in, focus tracking
 src/sketches/runner.js        visibility, canvas allocation and release
 src/sketches/kit.js           shared drawing helpers and palette
 src/sketches/<slug>.js        draw(ctx, t, w, h, palette), 20 files
@@ -161,7 +161,7 @@ Points checked against current docs (three r187 manual and migration guide, Vite
 
 Performance and legibility rules:
 
-- Tilt, bob and perspective apply to the hull only; the text panel moves by whole pixels so text stays crisp.
+- A platform moves as one piece: the text panel and the hull share one transform, so the thrusters cannot drift away from the deck. It moves by whole pixels and is level at rest and at reading-speed scrolling; it leans only in brisk flight, so text is never rotated while it is read. (First built with the tilt and a larger drift on the hull only; that made the thrusters fly differently than the platform and was changed on 2026-12-08.)
 - WebGL pixel ratio capped at 1.5 (1 on phones), point size clamped, no bloom on phones, no `backdrop-filter`.
 - Sketch canvases run at pixel ratio 1, are allocated only near the viewport and released when far away.
 - Native scrolling throughout; the scroll handler stores a target and the single loop damps toward it. Camera progress is derived from article positions, and height-only resizes from the mobile URL bar are ignored.
