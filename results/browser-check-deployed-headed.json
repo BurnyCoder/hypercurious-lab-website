@@ -1,6 +1,6 @@
 {
   "site": "https://burnycoder.github.io/hypercurious-lab-website/",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "headed": true,
   "engines": {
     "chromium": {
@@ -38,22 +38,22 @@
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "frameTimes": {
           "hero": {
-            "frames": 240,
+            "frames": 238,
             "medianMs": 16.7,
             "p95Ms": 16.9,
-            "maxMs": 17.5
+            "maxMs": 50.2
           },
           "platform": {
             "frames": 240,
             "medianMs": 16.7,
             "p95Ms": 16.9,
-            "maxMs": 21.5
+            "maxMs": 18
           },
           "scrolling": {
             "frames": 240,
             "medianMs": 16.7,
-            "p95Ms": 16.9,
-            "maxMs": 17.4
+            "p95Ms": 17,
+            "maxMs": 17.6
           }
         },
         "visit": {
@@ -61,6 +61,14 @@
           "failures": []
         },
         "tierAfterwards": "high",
+        "motion": {
+          "samples": 470,
+          "onePiece": true,
+          "maxLeanDeg": 1.6,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 44.3
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -75,6 +83,14 @@
         },
         "pageWidth": 412,
         "noSidewaysScroll": true,
+        "motion": {
+          "samples": 458,
+          "onePiece": true,
+          "maxLeanDeg": 0.56,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 10.1
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -116,21 +132,21 @@
         "frameTimes": {
           "hero": {
             "frames": 240,
-            "medianMs": 16.7,
-            "p95Ms": 18.2,
-            "maxMs": 20.5
+            "medianMs": 17,
+            "p95Ms": 20,
+            "maxMs": 22.4
           },
           "platform": {
-            "frames": 240,
-            "medianMs": 17.5,
-            "p95Ms": 18.3,
-            "maxMs": 19.9
+            "frames": 241,
+            "medianMs": 17.2,
+            "p95Ms": 19,
+            "maxMs": 21.8
           },
           "scrolling": {
-            "frames": 240,
-            "medianMs": 16.8,
-            "p95Ms": 18.3,
-            "maxMs": 20.4
+            "frames": 239,
+            "medianMs": 17.2,
+            "p95Ms": 18.4,
+            "maxMs": 34.8
           }
         },
         "visit": {
@@ -138,6 +154,14 @@
           "failures": []
         },
         "tierAfterwards": "medium",
+        "motion": {
+          "samples": 447,
+          "onePiece": true,
+          "maxLeanDeg": 1.6,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 44.3
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -152,6 +176,14 @@
         },
         "pageWidth": 390,
         "noSidewaysScroll": true,
+        "motion": {
+          "samples": 458,
+          "onePiece": true,
+          "maxLeanDeg": 0.56,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 9.6
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -192,22 +224,22 @@
         "renderer": "Apple GPU",
         "frameTimes": {
           "hero": {
-            "frames": 75,
-            "medianMs": 54,
-            "p95Ms": 61,
-            "maxMs": 65
+            "frames": 87,
+            "medianMs": 42,
+            "p95Ms": 66,
+            "maxMs": 77
           },
           "platform": {
-            "frames": 46,
-            "medianMs": 86,
-            "p95Ms": 100,
-            "maxMs": 114
+            "frames": 32,
+            "medianMs": 120,
+            "p95Ms": 186,
+            "maxMs": 201
           },
           "scrolling": {
-            "frames": 44,
-            "medianMs": 91,
-            "p95Ms": 109,
-            "maxMs": 110
+            "frames": 22,
+            "medianMs": 200,
+            "p95Ms": 219,
+            "maxMs": 222
           }
         },
         "visit": {
@@ -215,6 +247,14 @@
           "failures": []
         },
         "tierAfterwards": "low",
+        "motion": {
+          "samples": 31,
+          "onePiece": true,
+          "maxLeanDeg": 1.6,
+          "levelAfterwards": true,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 43.2
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0
@@ -229,6 +269,14 @@
         },
         "pageWidth": 393,
         "noSidewaysScroll": true,
+        "motion": {
+          "samples": 19,
+          "onePiece": true,
+          "maxLeanDeg": 0.56,
+          "levelAfterwards": false,
+          "wholePixelsWhenLevel": true,
+          "deckRoomPx": 9.6
+        },
         "problems": [],
         "graphicsDriverNotes": 0,
         "cancelledRequests": 0

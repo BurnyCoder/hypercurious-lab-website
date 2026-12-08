@@ -8,7 +8,7 @@ From `npm run check:browsers`; `-- --headed` opens windows, and a site address a
 
 - `browser-check.json`: headless, 2026-12-08, http://localhost:5173/hypercurious-lab-website/
 - `browser-check-headed.json`: headed, 2026-12-07, http://localhost:5173/hypercurious-lab-website/
-- `browser-check-deployed-headed.json`: headed, deployed site, 2026-12-07, https://burnycoder.github.io/hypercurious-lab-website/
+- `browser-check-deployed-headed.json`: headed, deployed site, 2026-12-08, https://burnycoder.github.io/hypercurious-lab-website/
 
 A headless browser has no window and may draw with software instead of the graphics card; a headed one is a normal window. Frame times are the typical frame in ms with a slow frame in brackets (95 of 100 frames are faster); 16.7 ms is 60 frames per second.
 
@@ -20,9 +20,9 @@ A headless browser has no window and may draw with software instead of the graph
 | chromium 159.0.8154.6 | headed | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.1) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | firefox 159.0 | headed | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.2) | 16.7 (18.9) | 16.7 (18.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | webkit 27.2 | headed | Apple GPU | low | 47 (55) | 88 (96) | 91 (103) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (16.9) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (18.2) | 17.5 (18.3) | 16.8 (18.3) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headed, deployed site | Apple GPU | low | 54 (61) | 86 (100) | 91 (109) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (16.9) | 16.7 (16.9) | 16.7 (17) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 17 (20) | 17.2 (19) | 17.2 (18.4) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headed, deployed site | Apple GPU | low | 42 (66) | 120 (186) | 200 (219) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 
 No console errors, failed requests or platforms that failed to arrive in any engine or run.
 
@@ -38,6 +38,12 @@ The same command flings the page (4 px per millisecond for 1.2 s) and reads ever
 | firefox 159.0 | headless | phone size, 390 px wide | 273 | yes | 0.56° | yes | yes | 9.6 px |
 | webkit 27.2 | headless | desktop | 72 | yes | 1.6° | yes | yes | 44.3 px |
 | webkit 27.2 | headless | phone size, 393 px wide | 15 | yes | 0.56° | yes | yes | 9.6 px |
+| chromium 159.0.8154.6 | headed, deployed site | desktop | 470 | yes | 1.6° | yes | yes | 44.3 px |
+| chromium 159.0.8154.6 | headed, deployed site | phone size, 412 px wide | 458 | yes | 0.56° | yes | yes | 10.1 px |
+| firefox 159.0 | headed, deployed site | desktop | 447 | yes | 1.6° | yes | yes | 44.3 px |
+| firefox 159.0 | headed, deployed site | phone size, 390 px wide | 458 | yes | 0.56° | yes | yes | 9.6 px |
+| webkit 27.2 | headed, deployed site | desktop | 31 | yes | 1.6° | yes | yes | 43.2 px |
+| webkit 27.2 | headed, deployed site | phone size, 393 px wide | 19 | yes | 0.56° | NO | yes | 9.6 px |
 
 ## Accessibility rules (axe-core, Chromium)
 
