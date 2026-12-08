@@ -24,7 +24,7 @@ Last updated: 2026-12-08. The plan is [plan.md](plan.md).
 | What | Where it landed |
 |---|---|
 | Checks in three browser engines, accessibility rules, a screen reader, slower hardware; the fixes they led to; `?stats`; site icon | [#11](https://github.com/BurnyCoder/hypercurious-lab-website/pull/11) |
-| The same browser check against the published site | [#12](https://github.com/BurnyCoder/hypercurious-lab-website/pull/12) |
+| The same browser check against the published site | [#12](https://github.com/BurnyCoder/hypercurious-lab-website/pull/12); again with the one-piece flight and the scroll easing fix deployed in [#17](https://github.com/BurnyCoder/hypercurious-lab-website/pull/17) |
 | Audit against the plan; the flock | [#13](https://github.com/BurnyCoder/hypercurious-lab-website/pull/13), and the pull request that adds this file |
 | Each platform flies as one piece: the flight motion moved from the hull to the whole craft, so the thrusters stay under the deck; a check of that in three browser engines; frame counts of two variants measured in turn | [#15](https://github.com/BurnyCoder/hypercurious-lab-website/pull/15) |
 | Scroll easing on real time: where frames take longer than a tenth of a second, the camera no longer trails the page and a platform is level again soon after a fling (found by the check of the published site) | [#16](https://github.com/BurnyCoder/hypercurious-lab-website/pull/16) |
