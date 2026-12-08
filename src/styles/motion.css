@@ -58,14 +58,24 @@
 /* One column (the breakpoint of platform.css): a platform is narrow and taller
    than the screen there, and it turns about its own centre, so the part in
    view mostly slides sideways, by half its height times the sine of the lean.
-   A third of the lean keeps the deck's corners on the screen. Measured on
-   2026-12-08: the tallest platform on a 320 px wide screen is 1823 px, with
-   16 px beside the deck, 7 px of which the pointer shift can use; the full
-   lean of 1.6deg would slide its corners 25 px, 0.56deg slides them 9 px. */
+   For a platform 1800 px tall that is 25 px at the full 1.6deg and 9 px at
+   0.56deg, and a phone leaves about 16 px beside the deck. So a third of the
+   lean is applied; `npm run check:browsers` flings a phone-sized page and
+   reports whether every deck stayed on the screen (results/README.md). */
 @media (max-width: 54rem) {
   .js .platform {
     --lean: 0.35;
   }
+}
+/* A layer of its own for each platform near the viewport. While the visitor
+   scrolls, the pose changes every frame; without a layer the browser paints
+   the platform again each time (text, gradients, shadows), with one it moves
+   the finished picture. Only near platforms get one, because a layer costs
+   memory. What it buys is measured by `npm run measure:platform-layer`
+   (results/README.md, "Platform layer").
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/will-change */
+.js .platform.is-near {
+  will-change: transform;
 }
 
 /* Fly-in: until a platform is first seen it waits off to its side, further
