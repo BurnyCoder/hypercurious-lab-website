@@ -20,7 +20,7 @@ Each platform additionally has one 2D canvas behind its text for the animated ba
 
 ## The frame loop
 
-There is exactly one `requestAnimationFrame` loop (`src/core/loop.js`). Every animated module registers a task and is called once per frame with `(dt, time, realDt)`. `dt` and `time` stop while motion is paused; `realDt` keeps running so scrolling stays smooth. Because there is one loop, there is one switch for all decorative motion (`setMotionPaused` in `src/main.js`), used by the pause button and by `prefers-reduced-motion`.
+There is exactly one `requestAnimationFrame` loop (`src/core/loop.js`). Every animated module registers a task and is called once per frame with `(dt, time, realDt)`. `dt` and `time` stop while motion is paused; `realDt` keeps running so scrolling stays smooth. `dt` is capped at a tenth of a second, so nothing jumps after the tab was in the background; `realDt` is the whole frame however long it took, so the eased scroll position (the camera and the platforms' lean follow it) arrives equally fast at any frame rate. Because there is one loop, there is one switch for all decorative motion (`setMotionPaused` in `src/main.js`), used by the pause button and by `prefers-reduced-motion`.
 
 ## Scroll to flight
 

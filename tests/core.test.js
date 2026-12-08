@@ -225,6 +225,28 @@ describe('animation loop', () => {
     expect(loop.time).toBe(before);
   });
 
+  it('caps the animation step but not the real time, so scroll easing keeps pace when frames are slow', () => {
+    // Measured in WebKit at phone size without graphics acceleration: frames took
+    // 500 to 690 ms. With the real time capped like the animation step, the eased
+    // scroll closed the same share of its distance per frame however long the frame
+    // took, so the camera and the platforms' lean ran at about a sixth of real speed.
+    const env = fakeRaf();
+    const loop = createLoop(env);
+    const calls = [];
+    let lag = 1; // distance the eased scroll still has to travel, eased as in createScrollTracker
+    loop.add((dt, time, realDt) => {
+      calls.push([dt, realDt]);
+      lag = damp(lag, 0, 5, realDt);
+    });
+    loop.start();
+    env.step(0);
+    env.step(600);
+    expect(calls.at(-1)[0]).toBeLessThanOrEqual(0.1); // decorative motion does not jump
+    expect(calls.at(-1)[1]).toBeCloseTo(0.6, 10); // the scroll easing gets the whole frame
+    env.step(1200);
+    expect(lag).toBeLessThan(0.01); // exp(-5 * 1.2) = 0.0025: arrived after 1.2 s, as at any frame rate
+  });
+
   it('clamps the jump after a long gap and lets tasks unregister', () => {
     const env = fakeRaf();
     const loop = createLoop(env);

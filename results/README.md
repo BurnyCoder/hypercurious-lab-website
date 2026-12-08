@@ -8,21 +8,21 @@ From `npm run check:browsers`; `-- --headed` opens windows, and a site address a
 
 - `browser-check.json`: headless, 2026-12-08, http://localhost:5173/hypercurious-lab-website/
 - `browser-check-headed.json`: headed, 2026-12-07, http://localhost:5173/hypercurious-lab-website/
-- `browser-check-deployed-headed.json`: headed, deployed site, 2026-12-07, https://burnycoder.github.io/hypercurious-lab-website/
+- `browser-check-deployed-headed.json`: headed, deployed site, 2026-12-08, https://burnycoder.github.io/hypercurious-lab-website/
 
 A headless browser has no window and may draw with software instead of the graphics card; a headed one is a normal window. Frame times are the typical frame in ms with a slow frame in brackets (95 of 100 frames are faster); 16.7 ms is 60 frames per second.
 
 | Engine | Mode | Graphics hardware as reported | Quality tier | Frames: hero | Frames: platform | Frames: scrolling | Platforms arrived with a drawn backdrop | Viewer keyboard checks | Missing features | Console and network | Phone size: sideways scroll; platforms arrived |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| chromium 159.0.8154.6 | headless | Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)) | high → low | 33.4 (66.7) | 33.3 (33.4) | 33.3 (50) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headless | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium → low | 17.5 (35.1) | 97.4 (133.4) | 183.2 (298.6) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headless | Apple GPU | low | 45 (53) | 79 (120) | 141 (176) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| chromium 159.0.8154.6 | headless | Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)) | high → low | 33.4 (66.6) | 50 (50.1) | 50 (99.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headless | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium → low | 31.9 (50.1) | 133.8 (218.4) | 149.8 (599.8) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headless | Apple GPU | medium → low | 207 (278) | 152 (216) | 238 (425) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | chromium 159.0.8154.6 | headed | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.1) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | firefox 159.0 | headed | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.2) | 16.7 (18.9) | 16.7 (18.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | webkit 27.2 | headed | Apple GPU | low | 47 (55) | 88 (96) | 91 (103) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (16.9) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (18.2) | 17.5 (18.3) | 16.8 (18.3) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headed, deployed site | Apple GPU | low | 54 (61) | 86 (100) | 91 (109) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (16.9) | 16.7 (16.9) | 16.7 (17) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 17 (20) | 17.2 (19) | 17.2 (18.4) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headed, deployed site | Apple GPU | low | 42 (66) | 120 (186) | 200 (219) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 
 No console errors, failed requests or platforms that failed to arrive in any engine or run.
 
@@ -32,12 +32,18 @@ The same command flings the page (4 px per millisecond for 1.2 s) and reads ever
 
 | Engine | Mode | Screen | Readings | One piece | Greatest lean | Level after the fling | On whole pixels when level | Least room beside a deck |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| chromium 159.0.8154.6 | headless | desktop | 134 | yes | 1.6° | yes | yes | 44.4 px |
-| chromium 159.0.8154.6 | headless | phone size, 412 px wide | 449 | yes | 0.56° | yes | yes | 10.1 px |
-| firefox 159.0 | headless | desktop | 52 | yes | 1.6° | yes | yes | 44.4 px |
-| firefox 159.0 | headless | phone size, 390 px wide | 273 | yes | 0.56° | yes | yes | 9.6 px |
-| webkit 27.2 | headless | desktop | 72 | yes | 1.6° | yes | yes | 44.3 px |
-| webkit 27.2 | headless | phone size, 393 px wide | 15 | yes | 0.56° | yes | yes | 9.6 px |
+| chromium 159.0.8154.6 | headless | desktop | 156 | yes | 1.6° | yes | yes | 44.3 px |
+| chromium 159.0.8154.6 | headless | phone size, 412 px wide | 349 | yes | 0.56° | yes | yes | 10.1 px |
+| firefox 159.0 | headless | desktop | 29 | yes | 1.6° | yes | yes | 44.4 px |
+| firefox 159.0 | headless | phone size, 390 px wide | 135 | yes | 0.56° | yes | yes | 9.6 px |
+| webkit 27.2 | headless | desktop | 57 | yes | 1.6° | yes | yes | 45.9 px |
+| webkit 27.2 | headless | phone size, 393 px wide | 21 | yes | 0.16° | yes | yes | 14.1 px |
+| chromium 159.0.8154.6 | headed, deployed site | desktop | 470 | yes | 1.6° | yes | yes | 44.3 px |
+| chromium 159.0.8154.6 | headed, deployed site | phone size, 412 px wide | 458 | yes | 0.56° | yes | yes | 10.1 px |
+| firefox 159.0 | headed, deployed site | desktop | 447 | yes | 1.6° | yes | yes | 44.3 px |
+| firefox 159.0 | headed, deployed site | phone size, 390 px wide | 458 | yes | 0.56° | yes | yes | 9.6 px |
+| webkit 27.2 | headed, deployed site | desktop | 31 | yes | 1.6° | yes | yes | 43.2 px |
+| webkit 27.2 | headed, deployed site | phone size, 393 px wide | 19 | yes | 0.56° | NO | yes | 9.6 px |
 
 ## Accessibility rules (axe-core, Chromium)
 
@@ -54,7 +60,7 @@ axe cannot judge text over gradients and a moving scene, so each text is photogr
 | Text (CSS selector) | Size | Required | Typical | Near-worst | Passes |
 | --- | --- | --- | --- | --- | --- |
 | `.hero__eyebrow` | 14.4 px | 4.5:1 | 15.22:1 | 15.22:1 | yes |
-| `.hero__tagline` | 32 px | 3:1 | 17.5:1 | 16.94:1 | yes |
+| `.hero__tagline` | 32 px | 3:1 | 17.5:1 | 16.73:1 | yes |
 | `.hero__lead` | 20 px | 4.5:1 | 11.4:1 | 11.4:1 | yes |
 | `.hero__lead a` | 20 px | 4.5:1 | 15.22:1 | 15.22:1 | yes |
 | `.hero__cue` | 11.52 px | 4.5:1 | 6.36:1 | 6.36:1 | yes |
@@ -62,17 +68,17 @@ axe cannot judge text over gradients and a moving scene, so each text is photogr
 | `.platform.is-focus .platform__label` | 11.52 px | 4.5:1 | 5.4:1 | 5.3:1 | yes |
 | `.platform.is-focus .platform__label > :first-child` | 11.52 px | 4.5:1 | 13.41:1 | 13.41:1 | yes |
 | `.platform.is-focus .platform__title a` | 28 px | 3:1 | 12.65:1 | 12.55:1 | yes |
-| `.platform.is-focus .platform__text p` | 18 px | 4.5:1 | 16.57:1 | 16.25:1 | yes |
+| `.platform.is-focus .platform__text p` | 18 px | 4.5:1 | 16.57:1 | 16.27:1 | yes |
 | `.platform.is-focus .platform__more-label a` | 11.2 px | 4.5:1 | 12.81:1 | 12.78:1 | yes |
-| `.platform.is-focus [data-readme-text] p` | 18 px | 4.5:1 | 10.92:1 | 10.27:1 | yes |
+| `.platform.is-focus [data-readme-text] p` | 18 px | 4.5:1 | 10.92:1 | 10.29:1 | yes |
 | `.platform.is-focus .btn` | 12.48 px | 4.5:1 | 13.06:1 | 13.05:1 | yes |
 | `.platform.is-focus .btn--holo` | 12.48 px | 4.5:1 | 13.15:1 | 13.14:1 | yes |
-| `.ringmap__count` | 8 px | 4.5:1 | 11.42:1 | 7.41:1 | yes |
+| `.ringmap__count` | 8 px | 4.5:1 | 11.42:1 | 7.28:1 | yes |
 | `.ringmap__count b` | 20 px | 3:1 | 15.31:1 | 15.22:1 | yes |
 | `.footer__name` | 32 px | 3:1 | 17.5:1 | 17.5:1 | yes |
 | `.footer__links a` | 14.4 px | 4.5:1 | 15.22:1 | 10.99:1 | yes |
 | `.footer__note` | 13.6 px | 4.5:1 | 11.45:1 | 8.42:1 | yes |
-| `#holo-title` | 16.8 px | 4.5:1 | 12.31:1 | 12.2:1 | yes |
+| `#holo-title` | 16.8 px | 4.5:1 | 12.31:1 | 12.1:1 | yes |
 | `.holo__text` | 14.4 px | 4.5:1 | 11.02:1 | 10.9:1 | yes |
 | `.holo__source` | 12 px | 4.5:1 | 13.59:1 | 13.51:1 | yes |
 | `.holo__count` | 12.8 px | 4.5:1 | 11.1:1 | 11.05:1 | yes |
