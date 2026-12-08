@@ -11,8 +11,14 @@
 //     time   - total animation time in seconds (frozen while paused)
 //     realDt - real seconds since the last frame (for scroll easing, which
 //              must keep working while decorative motion is paused)
-// requestAnimationFrame already stops in background tabs; the delta is clamped
-// so the first frame after returning does not make everything jump.
+// requestAnimationFrame already stops in background tabs; the animation step
+// is capped so the first frame after returning does not make everything jump.
+// The real time is not capped. Scroll easing shrinks the distance to the real
+// scroll position by a fixed share per second, so with the whole frame time it
+// arrives equally fast at any frame rate, and after a long gap it simply is
+// where the page is. Capped, it ran slow on any device that draws fewer than
+// ten frames a second: the camera trailed the page and the platforms stayed
+// leaning for seconds after the visitor had stopped scrolling.
 // Source: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
 
 /** Longest step a single frame may advance the animation, in seconds. */
@@ -35,8 +41,8 @@ export function createLoop({ raf = (cb) => requestAnimationFrame(cb), caf = (id)
     handle = raf(frame); // schedule the next frame first, so a throwing task cannot stop the loop
     const realMs = last < 0 ? 16.7 : timestamp - last; // assume one 60 Hz frame for the very first
     last = timestamp;
-    const realDt = Math.min(realMs / 1000, MAX_DT);
-    const dt = paused ? 0 : realDt;
+    const realDt = realMs / 1000; // the whole frame, however long it took
+    const dt = paused ? 0 : Math.min(realDt, MAX_DT);
     time += dt;
     for (const listener of frameListeners) listener(realMs);
     for (const task of tasks) task(dt, time, realDt);
