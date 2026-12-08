@@ -20,9 +20,9 @@ A headless browser has no window and may draw with software instead of the graph
 | chromium 159.0.8154.6 | headed | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.1) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | firefox 159.0 | headed | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.2) | 16.7 (18.9) | 16.7 (18.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 | webkit 27.2 | headed | Apple GPU | low | 47 (55) | 88 (96) | 91 (103) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (16.9) | 16.7 (16.9) | 16.7 (17) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 17 (20) | 17.2 (19) | 17.2 (18.4) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headed, deployed site | Apple GPU | low | 42 (66) | 120 (186) | 200 (219) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.3) | 16.7 (17) | 16.7 (17) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 18.2 (163.7) | 17 (18.3) | 16.8 (33.4) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headed, deployed site | Apple GPU | low | 72 (85) | 108 (127) | 189 (218) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
 
 No console errors, failed requests or platforms that failed to arrive in any engine or run.
 
@@ -39,11 +39,11 @@ The same command flings the page (4 px per millisecond for 1.2 s) and reads ever
 | webkit 27.2 | headless | desktop | 57 | yes | 1.6° | yes | yes | 45.9 px |
 | webkit 27.2 | headless | phone size, 393 px wide | 21 | yes | 0.16° | yes | yes | 14.1 px |
 | chromium 159.0.8154.6 | headed, deployed site | desktop | 470 | yes | 1.6° | yes | yes | 44.3 px |
-| chromium 159.0.8154.6 | headed, deployed site | phone size, 412 px wide | 458 | yes | 0.56° | yes | yes | 10.1 px |
-| firefox 159.0 | headed, deployed site | desktop | 447 | yes | 1.6° | yes | yes | 44.3 px |
-| firefox 159.0 | headed, deployed site | phone size, 390 px wide | 458 | yes | 0.56° | yes | yes | 9.6 px |
-| webkit 27.2 | headed, deployed site | desktop | 31 | yes | 1.6° | yes | yes | 43.2 px |
-| webkit 27.2 | headed, deployed site | phone size, 393 px wide | 19 | yes | 0.56° | NO | yes | 9.6 px |
+| chromium 159.0.8154.6 | headed, deployed site | phone size, 412 px wide | 460 | yes | 0.56° | yes | yes | 10.1 px |
+| firefox 159.0 | headed, deployed site | desktop | 420 | yes | 1.6° | yes | yes | 44.3 px |
+| firefox 159.0 | headed, deployed site | phone size, 390 px wide | 452 | yes | 0.56° | yes | yes | 9.6 px |
+| webkit 27.2 | headed, deployed site | desktop | 55 | yes | 1.6° | yes | yes | 44.4 px |
+| webkit 27.2 | headed, deployed site | phone size, 393 px wide | 21 | yes | 0.17° | yes | yes | 14 px |
 
 ## Accessibility rules (axe-core, Chromium)
 

@@ -38,22 +38,22 @@
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "frameTimes": {
           "hero": {
-            "frames": 238,
+            "frames": 239,
             "medianMs": 16.7,
-            "p95Ms": 16.9,
-            "maxMs": 50.2
+            "p95Ms": 17.3,
+            "maxMs": 49.8
           },
           "platform": {
-            "frames": 240,
+            "frames": 237,
             "medianMs": 16.7,
-            "p95Ms": 16.9,
-            "maxMs": 18
+            "p95Ms": 17,
+            "maxMs": 33.4
           },
           "scrolling": {
             "frames": 240,
             "medianMs": 16.7,
             "p95Ms": 17,
-            "maxMs": 17.6
+            "maxMs": 18.3
           }
         },
         "visit": {
@@ -84,7 +84,7 @@
         "pageWidth": 412,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 458,
+          "samples": 460,
           "onePiece": true,
           "maxLeanDeg": 0.56,
           "levelAfterwards": true,
@@ -131,22 +131,22 @@
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
         "frameTimes": {
           "hero": {
-            "frames": 240,
-            "medianMs": 17,
-            "p95Ms": 20,
-            "maxMs": 22.4
+            "frames": 100,
+            "medianMs": 18.2,
+            "p95Ms": 163.7,
+            "maxMs": 233.4
           },
           "platform": {
-            "frames": 241,
-            "medianMs": 17.2,
-            "p95Ms": 19,
-            "maxMs": 21.8
+            "frames": 240,
+            "medianMs": 17,
+            "p95Ms": 18.3,
+            "maxMs": 20.6
           },
           "scrolling": {
-            "frames": 239,
-            "medianMs": 17.2,
-            "p95Ms": 18.4,
-            "maxMs": 34.8
+            "frames": 218,
+            "medianMs": 16.8,
+            "p95Ms": 33.4,
+            "maxMs": 36.5
           }
         },
         "visit": {
@@ -155,7 +155,7 @@
         },
         "tierAfterwards": "medium",
         "motion": {
-          "samples": 447,
+          "samples": 420,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
@@ -177,7 +177,7 @@
         "pageWidth": 390,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 458,
+          "samples": 452,
           "onePiece": true,
           "maxLeanDeg": 0.56,
           "levelAfterwards": true,
@@ -224,22 +224,22 @@
         "renderer": "Apple GPU",
         "frameTimes": {
           "hero": {
-            "frames": 87,
-            "medianMs": 42,
-            "p95Ms": 66,
-            "maxMs": 77
+            "frames": 56,
+            "medianMs": 72,
+            "p95Ms": 85,
+            "maxMs": 89
           },
           "platform": {
-            "frames": 32,
-            "medianMs": 120,
-            "p95Ms": 186,
-            "maxMs": 201
+            "frames": 39,
+            "medianMs": 108,
+            "p95Ms": 127,
+            "maxMs": 134
           },
           "scrolling": {
             "frames": 22,
-            "medianMs": 200,
-            "p95Ms": 219,
-            "maxMs": 222
+            "medianMs": 189,
+            "p95Ms": 218,
+            "maxMs": 231
           }
         },
         "visit": {
@@ -248,12 +248,12 @@
         },
         "tierAfterwards": "low",
         "motion": {
-          "samples": 31,
+          "samples": 55,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
           "wholePixelsWhenLevel": true,
-          "deckRoomPx": 43.2
+          "deckRoomPx": 44.4
         },
         "problems": [],
         "graphicsDriverNotes": 0,
@@ -270,12 +270,12 @@
         "pageWidth": 393,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 19,
+          "samples": 21,
           "onePiece": true,
-          "maxLeanDeg": 0.56,
-          "levelAfterwards": false,
+          "maxLeanDeg": 0.17,
+          "levelAfterwards": true,
           "wholePixelsWhenLevel": true,
-          "deckRoomPx": 9.6
+          "deckRoomPx": 14
         },
         "problems": [],
         "graphicsDriverNotes": 0,
