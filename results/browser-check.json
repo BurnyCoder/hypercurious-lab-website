@@ -40,20 +40,20 @@
           "hero": {
             "frames": 85,
             "medianMs": 33.4,
-            "p95Ms": 66.7,
-            "maxMs": 566.6
+            "p95Ms": 66.6,
+            "maxMs": 583.4
           },
           "platform": {
-            "frames": 123,
-            "medianMs": 33.3,
-            "p95Ms": 33.4,
-            "maxMs": 50.1
+            "frames": 94,
+            "medianMs": 50,
+            "p95Ms": 50.1,
+            "maxMs": 66.7
           },
           "scrolling": {
-            "frames": 112,
-            "medianMs": 33.3,
-            "p95Ms": 50,
-            "maxMs": 66.7
+            "frames": 71,
+            "medianMs": 50,
+            "p95Ms": 99.9,
+            "maxMs": 100.1
           }
         },
         "visit": {
@@ -62,12 +62,12 @@
         },
         "tierAfterwards": "low",
         "motion": {
-          "samples": 134,
+          "samples": 156,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
           "wholePixelsWhenLevel": true,
-          "deckRoomPx": 44.4
+          "deckRoomPx": 44.3
         },
         "problems": [],
         "graphicsDriverNotes": 4,
@@ -84,7 +84,7 @@
         "pageWidth": 412,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 449,
+          "samples": 349,
           "onePiece": true,
           "maxLeanDeg": 0.56,
           "levelAfterwards": true,
@@ -131,22 +131,22 @@
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
         "frameTimes": {
           "hero": {
-            "frames": 201,
-            "medianMs": 17.5,
-            "p95Ms": 35.1,
-            "maxMs": 37.3
+            "frames": 130,
+            "medianMs": 31.9,
+            "p95Ms": 50.1,
+            "maxMs": 53.8
           },
           "platform": {
-            "frames": 44,
-            "medianMs": 97.4,
-            "p95Ms": 133.4,
-            "maxMs": 199.5
+            "frames": 29,
+            "medianMs": 133.8,
+            "p95Ms": 218.4,
+            "maxMs": 232.1
           },
           "scrolling": {
-            "frames": 22,
-            "medianMs": 183.2,
-            "p95Ms": 298.6,
-            "maxMs": 383.4
+            "frames": 17,
+            "medianMs": 149.8,
+            "p95Ms": 599.8,
+            "maxMs": 599.8
           }
         },
         "visit": {
@@ -155,7 +155,7 @@
         },
         "tierAfterwards": "low",
         "motion": {
-          "samples": 52,
+          "samples": 29,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
@@ -177,7 +177,7 @@
         "pageWidth": 390,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 273,
+          "samples": 135,
           "onePiece": true,
           "maxLeanDeg": 0.56,
           "levelAfterwards": true,
@@ -193,7 +193,7 @@
       "version": "27.2",
       "desktop": {
         "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
-        "tier": "low",
+        "tier": "medium",
         "webgl": true,
         "robots": true,
         "backdrops": true,
@@ -224,22 +224,22 @@
         "renderer": "Apple GPU",
         "frameTimes": {
           "hero": {
-            "frames": 88,
-            "medianMs": 45,
-            "p95Ms": 53,
-            "maxMs": 61
+            "frames": 21,
+            "medianMs": 207,
+            "p95Ms": 278,
+            "maxMs": 302
           },
           "platform": {
-            "frames": 48,
-            "medianMs": 79,
-            "p95Ms": 120,
-            "maxMs": 125
+            "frames": 26,
+            "medianMs": 152,
+            "p95Ms": 216,
+            "maxMs": 219
           },
           "scrolling": {
-            "frames": 29,
-            "medianMs": 141,
-            "p95Ms": 176,
-            "maxMs": 198
+            "frames": 17,
+            "medianMs": 238,
+            "p95Ms": 425,
+            "maxMs": 425
           }
         },
         "visit": {
@@ -248,12 +248,12 @@
         },
         "tierAfterwards": "low",
         "motion": {
-          "samples": 72,
+          "samples": 57,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
           "wholePixelsWhenLevel": true,
-          "deckRoomPx": 44.3
+          "deckRoomPx": 45.9
         },
         "problems": [],
         "graphicsDriverNotes": 0,
@@ -270,12 +270,12 @@
         "pageWidth": 393,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 15,
+          "samples": 21,
           "onePiece": true,
-          "maxLeanDeg": 0.56,
+          "maxLeanDeg": 0.16,
           "levelAfterwards": true,
           "wholePixelsWhenLevel": true,
-          "deckRoomPx": 9.6
+          "deckRoomPx": 14.1
         },
         "problems": [],
         "graphicsDriverNotes": 0,
@@ -344,7 +344,7 @@
         "fontSizePx": 32,
         "required": 3,
         "typical": 17.5,
-        "nearWorst": 16.94,
+        "nearWorst": 16.73,
         "passes": true
       },
       {
@@ -408,7 +408,7 @@
         "fontSizePx": 18,
         "required": 4.5,
         "typical": 16.57,
-        "nearWorst": 16.25,
+        "nearWorst": 16.27,
         "passes": true
       },
       {
@@ -424,7 +424,7 @@
         "fontSizePx": 18,
         "required": 4.5,
         "typical": 10.92,
-        "nearWorst": 10.27,
+        "nearWorst": 10.29,
         "passes": true
       },
       {
@@ -448,7 +448,7 @@
         "fontSizePx": 8,
         "required": 4.5,
         "typical": 11.42,
-        "nearWorst": 7.41,
+        "nearWorst": 7.28,
         "passes": true
       },
       {
@@ -488,7 +488,7 @@
         "fontSizePx": 16.8,
         "required": 4.5,
         "typical": 12.31,
-        "nearWorst": 12.2,
+        "nearWorst": 12.1,
         "passes": true
       },
       {
