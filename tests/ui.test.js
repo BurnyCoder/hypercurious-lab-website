@@ -6,6 +6,7 @@
 // ResizeObserver and IntersectionObserver, so small stand-ins are installed.
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createPlatforms, craftMotion, splitTitle } from '../src/platforms/platforms.js';
 import { createHud, createPingSchedule } from '../src/hud/hud.js';
@@ -66,6 +67,13 @@ describe('platform motion maths', () => {
     expect(Math.abs(craftMotion(7, 2, 0.4, centred).tilt)).toBeCloseTo(1.6);
   });
 
+  it('shifts against the pointer on both axes, like the backdrop behind it', () => {
+    const rest = craftMotion(0, 0, 0, centred); // time 0, platform 0: the bob is at 0
+    expect(craftMotion(0, 0, 0, { x: 1, y: 0 }).x).toBeLessThan(rest.x); // pointer right: craft left
+    // The pointer's y is +up and CSS y grows downwards: pointer up moves the craft down.
+    expect(craftMotion(0, 0, 0, { x: 0, y: 1 }).y).toBeGreaterThan(rest.y);
+  });
+
   it('leans neighbouring platforms opposite ways when flying', () => {
     const even = craftMotion(0, 2, 1, centred).tilt;
     const odd = craftMotion(0, 3, 1, centred).tilt;
@@ -77,8 +85,11 @@ describe('platform motion maths', () => {
 describe('platform motion styles', () => {
   it('gives the hull and the deck no movement of their own: only the whole platform moves', () => {
     // Read as text: jsdom applies no stylesheets and has no layout engine.
-    const rules = ['motion', 'platform'].flatMap((name) => {
-      const css = readFileSync(fileURLToPath(new URL(`../src/styles/${name}.css`, import.meta.url).href), 'utf8');
+    // The path is built with node:path: in a jsdom test, Vite rewrites
+    // `new URL(..., import.meta.url)` into an address on its dev server.
+    const styles = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'styles');
+    const rules = ['motion.css', 'platform.css'].flatMap((name) => {
+      const css = readFileSync(join(styles, name), 'utf8');
       // Without comments, every innermost "selector { declarations }" pair (also inside @media).
       return [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({ selector: selector.trim(), body }));
     });
@@ -156,6 +167,15 @@ describe('platforms', () => {
     craft.update(0, 5, { lag: 0, pointer }); // paused
     expect(style.getPropertyValue('--craft-tilt')).toBe('0deg');
     expect(style.getPropertyValue('--craft-y')).toBe(height); // held where it was
+  });
+
+  it('parks a platform level when it leaves the viewport in mid-flight', () => {
+    const { platforms, craft } = setup();
+    const [fire] = intersectionCallbacks;
+    fire([{ target: platforms[0], isIntersecting: true }]);
+    craft.update(0.016, 5, { lag: 0.3, pointer: { x: 0, y: 0 } }); // in flight
+    fire([{ target: platforms[0], isIntersecting: false }]); // out of sight: no more updates
+    expect(platforms[0].style.getPropertyValue('--craft-tilt')).toBe('0deg');
   });
 
   it('marks what is near the viewport, so CSS can stop the looping animations of everything else', () => {

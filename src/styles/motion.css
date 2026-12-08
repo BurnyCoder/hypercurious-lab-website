@@ -4,34 +4,33 @@
  * them into movement. Everything here is inside `.js` (set by src/main.js), so
  * without JavaScript the platforms simply sit still and fully visible.
  *
- * Legibility rule: the platform (and so the deck with its text) moves by
- * whole pixels only (--bob is rounded in JS); the rig, which has no text,
- * takes the fractional drift and the tilt.
+ * One-piece rule: only the platform itself is moved. Its hull (.platform__rig)
+ * and its deck are children without a transform of their own, so the
+ * thrusters cannot fly differently than the deck they hang under.
+ *
+ * Legibility rule: the deck holds text, so the platform moves by whole pixels
+ * (--craft-x and --craft-y are rounded in JS) and leans only in brisk flight
+ * (--craft-tilt is exactly 0deg at rest, at reading speed and when paused).
  */
 
 /* The motion properties are registered as not inherited. A plain custom
-   property is inherited, so changing --bob on a platform made the browser
-   work out the style of every element inside it again (about 100 elements per
+   property is inherited, so changing one on a platform made the browser work
+   out the style of every element inside it again (about 100 elements per
    change, measured in a DevTools trace); registered like this, only the
    element that uses the property is restyled. Browsers without @property
    treat them as plain custom properties: same picture, more work.
    Source: https://developer.mozilla.org/en-US/docs/Web/CSS/@property */
-@property --bob {
+@property --craft-x {
   syntax: '<length>';
   inherits: false;
   initial-value: 0px;
 }
-@property --rig-x {
+@property --craft-y {
   syntax: '<length>';
   inherits: false;
   initial-value: 0px;
 }
-@property --rig-y {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-@property --rig-tilt {
+@property --craft-tilt {
   syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
@@ -50,21 +49,29 @@
   animation-play-state: paused;
 }
 
-/* Bob: the whole craft. */
+/* The pose of the whole craft: shifted, then leaned about its centre. With
+   --craft-tilt at 0deg this is a plain move by whole pixels.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/transform */
 .js .platform {
-  transform: translateY(var(--bob, 0px));
+  transform: translate(var(--craft-x, 0px), var(--craft-y, 0px)) rotate(calc(var(--craft-tilt, 0deg) * var(--lean, 1)));
 }
-
-/* Rig parallax: drifts further than the deck and leans into the flight. */
-.js .platform__rig {
-  transform: translate(var(--rig-x, 0px), var(--rig-y, 0px)) rotate(var(--rig-tilt, 0deg));
-  transform-origin: 50% 100%;
+/* One column (the breakpoint of platform.css): a platform is narrow and taller
+   than the screen there, and it turns about its own centre, so the part in
+   view mostly slides sideways, by half its height times the sine of the lean.
+   A third of the lean keeps the deck's corners on the screen. Measured on
+   2026-12-08: the tallest platform on a 320 px wide screen is 1823 px, with
+   16 px beside the deck, 7 px of which the pointer shift can use; the full
+   lean of 1.6deg would slide its corners 25 px, 0.56deg slides them 9 px. */
+@media (max-width: 54rem) {
+  .js .platform {
+    --lean: 0.35;
+  }
 }
 
 /* Fly-in: until a platform is first seen it waits off to its side, further
    down and transparent; .is-docked (added by JS) brings it home.
    `translate` is a separate property from `transform`, so the fly-in and the
-   bob do not fight.
+   pose do not fight.
    Source: https://developer.mozilla.org/en-US/docs/Web/CSS/translate */
 .js .platform {
   transition:
@@ -98,8 +105,7 @@
 
 /* Visitors who prefer reduced motion: no fly-in and no drift. */
 @media (prefers-reduced-motion: reduce) {
-  .js .platform,
-  .js .platform__rig {
+  .js .platform {
     transform: none;
   }
   .js .platform:not(.is-docked) {
