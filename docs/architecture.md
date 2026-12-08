@@ -26,6 +26,10 @@ There is exactly one `requestAnimationFrame` loop (`src/core/loop.js`). Every an
 
 `src/core/scroll.js` turns the scroll position into a “flight progress” number that is anchored to the platforms: `0` when the hero is centred, `k` when platform `k` is centred, and linear in between. `src/scene/cameraPath.js` maps progress to a camera pose: a wide shot of the galaxy at `0`, a dive to the ring, a lap along the ring with station `k` at progress `k`, and a climb to a top-down view at the end. Scrolling is never intercepted; the loop only reads the position and eases toward it.
 
+## Platform motion (`src/platforms/`)
+
+`platforms.js` gives every platform near the viewport one pose per frame (`craftMotion`): a bob, a sink and a lean that grow with how fast the visitor is scrolling (the distance the eased progress still has to travel), and a small shift against the pointer. The pose is written as custom properties on the `<article>`, and `src/styles/motion.css` turns it into a single transform there. The hull parts (`.platform__rig`: keel, fins, thrusters, beacon) and the text panel (`.platform__deck`) are its children and have no transform of their own, so a platform always moves as one piece. For the sake of the text the pose is in whole pixels, and the lean is exactly zero at rest, at reading-speed scrolling and while motion is paused. In the one-column layout the stylesheet applies only part of the lean: a platform there is taller than the screen and turns about its own centre, so a full lean would slide its corners past the screen edge.
+
 ## The WebGL scene (`src/scene/`)
 
 | File | Draws |
@@ -55,10 +59,11 @@ A native `<dialog>` opened with `showModal()`, so focus handling, Escape and the
 
 `src/core/quality.js` defines three tiers (`TIERS`) and picks one from what the device reports. A frame-time monitor lowers the tier when frames stay slow: it collects frames over windows of time (not a number of frames, which on a slow device would take many seconds), compares the median frame of each window with a budget, and steps down after two slow windows in a row. Frames longer than a background tab's pause are ignored. `?quality=high|medium|low` pins a tier and switches the monitor off; `?stats` loads a small readout (`src/hud/stats.js`) of the tier in use and the frame times.
 
-Two things keep the page's main thread cheap, both found by profiling a phone-sized page with a slowed-down processor (`results/README.md`):
+Three things keep the page's main thread cheap, each found or checked by measuring a phone-sized page with a slowed-down processor (`results/README.md`):
 
 - Looping CSS animations (thruster flames, beacons, the title's letters) run only on the hero and on platforms near the viewport (`.is-near`, set by `src/platforms/platforms.js`). A running animation is ticked every frame wherever its element is.
 - The custom properties that carry the platform motion are registered with `@property` as not inherited, so changing one restyles one element instead of everything inside the platform.
+- A platform near the viewport gets a layer of its own (`will-change: transform`), so a change of its pose moves a finished picture instead of painting the platform again. `npm run measure:platform-layer` switches the layer off and on in turn and counts the frames drawn.
 
 In the 3D scene, see-through double-sided materials that only add light are drawn in one pass (`forceSinglePass`); three.js otherwise draws them twice and looks their shader program up again each time.
 
@@ -75,11 +80,12 @@ Content and provenance (`content`, `readme`, `render-html`), pure logic (`core`,
 
 ## Checks in real browsers (`scripts/`, `results/`)
 
-The tests above run without a browser. Four scripts check the running site and write their raw results into `results/`:
+The tests above run without a browser. Five scripts check the running site and write their raw results into `results/`:
 
 | Script | What it does |
 |---|---|
-| `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, the hologram viewer from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, text contrast measured from pixels, and the accessibility tree |
+| `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, each platform flying as one piece during a fling (hull and deck without a transform of their own, level afterwards, deck on the screen), the hologram viewer from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, text contrast measured from pixels, and the accessibility tree |
 | `measure-slow-devices.mjs` | Frame times with the integrated graphics, with software rendering, and at phone size with the processor slowed down |
+| `measure-in-turn.mjs` | Frames drawn by two variants of the site measured alternately, so that other load on the machine falls on both alike, in the phone-sized and software-rendering situations: the platforms' layer off and on (`measure:platform-layer`), or two built copies of the site (`measure:builds`) |
 | `check-screen-reader.mjs` | Runs NVDA silently and writes down what it says while the script tabs through the page |
 | `report-checks.mjs` | Writes `results/README.md`, the tables that the README and the reviews refer to |
