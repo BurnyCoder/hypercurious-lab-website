@@ -22,6 +22,8 @@ const fixed = applyCorrections(raw); // with typo fixes
 
 describe('parsing content/source.md', () => {
   it('finds the hero lines and 20 projects', () => {
+    // The lead is the owner's sentence with the trailing URL split off; it has no listed fix.
+    expect(raw.hero.lead).toBe('Founded by AI researcher Libor Burian, also known as Burny');
     expect(raw.hero.url).toBe('https://burnyverse.com/');
     expect(raw.hero.tagline).toBe('Studying the science of AI');
     expect(raw.projects).toHaveLength(20);
@@ -74,13 +76,12 @@ describe('typo corrections', () => {
   });
 
   it('applies the fixes the owner approved', () => {
-    expect(fixed.hero.lead).toBe('Led by AI researcher Libor "Burny" Burian');
     expect(fixed.projects[7].paragraphs.join(' ')).toContain('publishes to GitHub and HuggingFace.');
     expect(fixed.projects[3].paragraphs.join(' ')).toContain('PEFT, TRL using');
     expect(fixed.projects[15].title).toBe("Occam's razor reinforcement learning LLM as a judge");
     // No known typo survives anywhere in the corrected content.
     const all = JSON.stringify(fixed);
-    for (const typo of ['Lead by', 'HugginFace', 'GoodFire', 'TLR']) expect(all).not.toContain(typo);
+    for (const typo of ['HugginFace', 'GoodFire', 'TLR']) expect(all).not.toContain(typo);
   });
 });
 

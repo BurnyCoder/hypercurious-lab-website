@@ -1,4 +1,4 @@
-Lead by AI researcher Libor "Burny" Burian https://burnyverse.com/
+Founded by AI researcher Libor Burian, also known as Burny https://burnyverse.com/
 
 Studying the science of AI
 

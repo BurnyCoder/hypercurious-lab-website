@@ -30,7 +30,7 @@ What the repo survey found (read remotely with `gh api`, nothing cloned):
 Three stacked layers:
 
 1. **Galaxy collider (fixed WebGL canvas, Three.js).** A spiral galaxy of additive star points; a collider ring that encircles the whole galaxy, built from instanced magnet segments; two counter-rotating beams of particle bunches; four detector stations where collisions throw out sprays of curved tracks like an event display. Scrolling moves the camera along a spline: wide establishing shot in the hero, then a flight along the ring. A collision fires in the current project's colour each time a new platform takes focus. Bloom on capable devices only.
-2. **Platforms (real HTML).** A hero ("Hypercurious Lab", `Studying the science of AI`, `Led by AI researcher Libor "Burny" Burian https://burnyverse.com/` as a link), then 20 `<article>` platforms in your order, alternating left/right at different depths. Each hull is CSS + inline SVG: chamfered deck, glowing rim in the project's hue, fins, thrusters with flickering plasma, a blinking beacon, an ID plate. Platforms fly in from deep space, bob with their own phase, lean slightly with scroll speed and shift a little against the pointer, always as one piece (deck and hull together). Each carries: number, title linking to GitHub, your verbatim text, the README top-up, and buttons (GitHub, live site when one exists, hologram when figures exist).
+2. **Platforms (real HTML).** A hero ("Hypercurious Lab", `Studying the science of AI`, `Led by AI researcher Libor "Burny" Burian https://burnyverse.com/` as a link; the owner reworded that line on 2026-12-18 to `Founded by AI researcher Libor Burian, also known as Burny`, with the same link), then 20 `<article>` platforms in your order, alternating left/right at different depths. Each hull is CSS + inline SVG: chamfered deck, glowing rim in the project's hue, fins, thrusters with flickering plasma, a blinking beacon, an ID plate. Platforms fly in from deep space, bob with their own phase, lean slightly with scroll speed and shift a little against the pointer, always as one piece (deck and hull together). Each carries: number, title linking to GitHub, your verbatim text, the README top-up, and buttons (GitHub, live site when one exists, hologram when figures exist).
 3. **Backdrops (one 2D canvas per platform).** The per-project animation, behind the text under a legibility scrim. Schematic only: no plotted data, no numbers.
 
 **Robot fleet (in the WebGL scene).** Flying AI robots of exotic, deliberately different morphologies, each built procedurally from three.js primitives (no downloaded models), each with a glowing "brain" core and an eye, tinted from the site palette. Twelve body plans:
@@ -63,7 +63,7 @@ Fallbacks: `prefers-reduced-motion` renders one static frame and stops bobbing; 
 
   | Where | From | To |
   |---|---|---|
-  | Hero | `Lead by AI researcher` | `Led by AI researcher` |
+  | Hero | `Lead by AI researcher` | `Led by AI researcher` (in place until 2026-12-18, when the owner reworded the line; the hero has no fix since) |
   | 2, 3 | `GoodFire’s` | `Goodfire’s` |
   | 4 | `Training a fact into LLM and see when` | `Training a fact into an LLM and seeing when` |
   | 4 | `TLR` | `TRL` (only if the repo confirms the library is TRL) |
