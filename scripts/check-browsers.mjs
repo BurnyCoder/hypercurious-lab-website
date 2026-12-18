@@ -273,6 +273,9 @@ async function setPaused(page, paused) {
   await page.waitForTimeout(400);
 }
 
+/** Two photos count as the same picture when at most this share of their pixels differs (see measureContrast()). */
+const SAME_PICTURE = 0.005;
+
 /**
  * Contrast of the text of the first visible element matching each selector,
  * against what is really drawn immediately next to its letters (the W3C test
@@ -310,7 +313,12 @@ async function measureContrast(page, selectors) {
     // The transparent photo is taken first and last: the two are the same
     // picture unless something moved meanwhile, and then the photos cannot be
     // compared pixel by pixel, so they are taken again. (The hologram viewer,
-    // for one, settles a pixel lower a moment after it opens.)
+    // for one, settles a pixel lower a moment after it opens.) "The same" allows
+    // SAME_PICTURE of the pixels to differ: Chromium redraws the rounded ends of
+    // the footer note's dark pill a shade lighter or darker each time the text
+    // colour changes (8 of its 10,240 pixels, at the left and right edge, far
+    // from the letters), while a shift by one pixel or a running scene changes
+    // every edge in the photo.
     let photos = null;
     for (let attempt = 0; attempt < 4 && !photos; attempt++) {
       if (attempt) await page.waitForTimeout(700);
@@ -319,7 +327,7 @@ async function measureContrast(page, selectors) {
         await target.evaluate((element, value) => element.style.setProperty('color', value, 'important'), color);
         taken[name] = await photograph(target);
       }
-      if (differingShare(taken.before.data, taken.bare.data) === 0 && taken.black.data.length === taken.bare.data.length && taken.white.data.length === taken.bare.data.length) photos = taken;
+      if (differingShare(taken.before.data, taken.bare.data) <= SAME_PICTURE && taken.black.data.length === taken.bare.data.length && taken.white.data.length === taken.bare.data.length) photos = taken;
     }
     await target.evaluate((element) => {
       element.style.removeProperty('color');

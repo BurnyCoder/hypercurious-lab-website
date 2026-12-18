@@ -145,6 +145,13 @@ if (accessibility) {
   if (scene) {
     const shown = scene.filter((c) => !c.missing);
     const failing = shown.filter((c) => !c.passes);
+    // The same measurement of the site as it was before the hero text got its
+    // halo and shade, kept for comparison: { date, rows } with rows like `scene`.
+    const before = load('scene-contrast-before.json');
+    const earlier = (c) => before?.rows.find((b) => b.selector === c.selector && b.screen === c.screen);
+    /** "1.16:1 (fails)", or the reason there is no number. */
+    const verdict = (m) => (!m ? '' : m.missing ? m.missing : `${m.nearWorst}:1 (${m.passes ? 'passes' : 'fails'})`);
+    const beforeShown = before?.rows.filter((b) => !b.missing) ?? [];
     out.push(
       '### Text over the open scene',
       '',
@@ -152,9 +159,22 @@ if (accessibility) {
       '',
       `${shown.length - failing.length} of ${shown.length} measured texts pass.${failing.length ? ` Failing: ${failing.map((c) => `\`${c.selector}\` at ${c.screen}`).join(', ')}.` : ''}`,
       '',
+      ...(before
+        ? [
+            `The "before" columns are the same measurement on ${before.date}, before the text over the hero got a dark halo and a shade behind it (\`scene-contrast-before.json\`): ${beforeShown.filter((b) => b.passes).length} of ${beforeShown.length} measured texts passed then.`,
+            '',
+          ]
+        : []),
       table(
-        ['Text (CSS selector)', 'Screen', 'Quality tier', 'Size', 'Required', 'Typical', 'Near-worst', 'Passes', 'Backdrop: median, brightest', 'Over white'],
-        scene.map((c) => [`\`${c.selector}\``, c.screen, c.quality, ...(c.missing ? unmeasured(c) : measured(c)), c.overWhite ? `${c.overWhite.nearWorst}:1 (${c.overWhite.passes ? 'passes' : 'fails'})` : '']),
+        ['Text (CSS selector)', 'Screen', 'Quality tier', 'Size', 'Required', 'Typical', 'Near-worst', 'Passes', 'Backdrop: median, brightest', 'Over white', ...(before ? ['Near-worst before', 'Over white before'] : [])],
+        scene.map((c) => [
+          `\`${c.selector}\``,
+          c.screen,
+          c.quality,
+          ...(c.missing ? unmeasured(c) : measured(c)),
+          verdict(c.overWhite),
+          ...(before ? [verdict(earlier(c)), verdict(earlier(c)?.overWhite)] : []),
+        ]),
       ),
       '',
       '### Text on the platforms and in the viewer',
