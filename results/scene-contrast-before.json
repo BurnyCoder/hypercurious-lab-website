@@ -1,0 +1,793 @@
+{
+  "site": "http://localhost:5173/hypercurious-lab-website/",
+  "date": "2026-12-18",
+  "note": "accessibility.sceneContrast of browser-check.json as measured on the site before the hero text got its halo and shade (git commit 9de095c)",
+  "rows": [
+    {
+      "selector": ".hero__eyebrow",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.45,
+      "nearWorst": 8.33,
+      "backdropMedian": 0.033,
+      "backdropMax": 0.321,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.32,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 6.85,
+      "nearWorst": 1.15,
+      "backdropMedian": 0.081,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.15,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 4.95,
+      "nearWorst": 1.57,
+      "backdropMedian": 0.068,
+      "backdropMax": 0.932,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 6.85,
+      "nearWorst": 3.65,
+      "backdropMedian": 0.064,
+      "backdropMax": 0.564,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 3.8,
+      "nearWorst": 1.71,
+      "backdropMedian": 0.036,
+      "backdropMax": 0.403,
+      "passes": false,
+      "overWhite": {
+        "typical": 3.22,
+        "nearWorst": 3.22,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hud__pause span",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 10.88,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.3,
+      "nearWorst": 10.22,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.007,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.07,
+        "nearWorst": 3.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__name",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 11.92,
+      "nearWorst": 8.56,
+      "backdropMedian": 0.025,
+      "backdropMax": 0.296,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__links a",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.07,
+      "nearWorst": 3.97,
+      "backdropMedian": 0.028,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__note",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 13.6,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.74,
+      "nearWorst": 7.5,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.044,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.22,
+        "nearWorst": 6.22,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.53,
+      "nearWorst": 10.35,
+      "backdropMedian": 0.024,
+      "backdropMax": 0.445,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 8.39,
+      "nearWorst": 2.93,
+      "backdropMedian": 0.057,
+      "backdropMax": 0.794,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.16,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 6.78,
+      "nearWorst": 3.27,
+      "backdropMedian": 0.036,
+      "backdropMax": 0.552,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 8.94,
+      "nearWorst": 4.09,
+      "backdropMedian": 0.037,
+      "backdropMax": 0.53,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 4.19,
+      "nearWorst": 3.16,
+      "backdropMedian": 0.028,
+      "backdropMax": 0.37,
+      "passes": false,
+      "overWhite": {
+        "typical": 3.22,
+        "nearWorst": 3.22,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hud__pause span",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 10.88,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.22,
+      "nearWorst": 10.01,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.009,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.07,
+        "nearWorst": 3.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__name",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 11.8,
+      "nearWorst": 7.74,
+      "backdropMedian": 0.026,
+      "backdropMax": 0.296,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__links a",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.73,
+      "nearWorst": 4.36,
+      "backdropMedian": 0.03,
+      "backdropMax": 0.873,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__note",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 13.6,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.74,
+      "nearWorst": 7.6,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.044,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.22,
+        "nearWorst": 6.22,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.02,
+      "nearWorst": 9.64,
+      "backdropMedian": 0.028,
+      "backdropMax": 0.593,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 9.17,
+      "nearWorst": 3.74,
+      "backdropMedian": 0.048,
+      "backdropMax": 0.667,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.14,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 6.59,
+      "nearWorst": 3.09,
+      "backdropMedian": 0.039,
+      "backdropMax": 0.477,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 8.99,
+      "nearWorst": 6.68,
+      "backdropMedian": 0.037,
+      "backdropMax": 0.444,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 3.98,
+      "nearWorst": 2.04,
+      "backdropMedian": 0.032,
+      "backdropMax": 0.326,
+      "passes": false,
+      "overWhite": {
+        "typical": 3.22,
+        "nearWorst": 3.22,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hud__pause span",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 10.88,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.15,
+      "nearWorst": 9.8,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.011,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.07,
+        "nearWorst": 3.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__name",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 10.91,
+      "nearWorst": 6.46,
+      "backdropMedian": 0.032,
+      "backdropMax": 0.717,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__links a",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.52,
+      "nearWorst": 5.27,
+      "backdropMedian": 0.032,
+      "backdropMax": 0.799,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__note",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 13.6,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.68,
+      "nearWorst": 7.92,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.044,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.22,
+        "nearWorst": 6.22,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.96,
+      "nearWorst": 9.13,
+      "backdropMedian": 0.028,
+      "backdropMax": 0.038,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.33,
+        "nearWorst": 1.32,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 6.87,
+      "nearWorst": 1.14,
+      "backdropMedian": 0.081,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.15,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 5.74,
+      "nearWorst": 2.08,
+      "backdropMedian": 0.052,
+      "backdropMax": 0.563,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 7.34,
+      "nearWorst": 3.91,
+      "backdropMedian": 0.056,
+      "backdropMax": 0.425,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 3.95,
+      "nearWorst": 2.34,
+      "backdropMedian": 0.033,
+      "backdropMax": 0.465,
+      "passes": false,
+      "overWhite": {
+        "typical": 3.22,
+        "nearWorst": 3.22,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hud__pause span",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "missing": "no letters found"
+    },
+    {
+      "selector": ".footer__name",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 24.6,
+      "required": 3,
+      "moments": 5,
+      "typical": 12.73,
+      "nearWorst": 12.34,
+      "backdropMedian": 0.021,
+      "backdropMax": 0.107,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__links a",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.19,
+      "nearWorst": 11.1,
+      "backdropMedian": 0.02,
+      "backdropMax": 0.527,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__note",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 13.6,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.96,
+      "nearWorst": 10.91,
+      "backdropMedian": 0.003,
+      "backdropMax": 0.024,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.22,
+        "nearWorst": 6.22,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.99,
+      "nearWorst": 1.5,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.946,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.32,
+        "nearWorst": 1.29,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.12,
+      "nearWorst": 1.68,
+      "backdropMedian": 0.002,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.13,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.4,
+      "nearWorst": 5.64,
+      "backdropMedian": 0.001,
+      "backdropMax": 1,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.22,
+      "nearWorst": 11.98,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.197,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 6.36,
+      "nearWorst": 2.21,
+      "backdropMedian": 0.001,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 3.22,
+        "nearWorst": 3.22,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hud__pause span",
+      "screen": "390 × 844",
+      "quality": "low",
+      "missing": "no letters found"
+    },
+    {
+      "selector": ".footer__name",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 19.2,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.5,
+      "nearWorst": 17.5,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.001,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__links a",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.22,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.001,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".footer__note",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 13.6,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.45,
+      "nearWorst": 11.45,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.001,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.22,
+        "nearWorst": 6.22,
+        "passes": true
+      }
+    }
+  ]
+}
