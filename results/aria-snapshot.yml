@@ -71,7 +71,7 @@
     - heading "Hypercurious Lab" [level=1]
     - paragraph: Studying the science of AI
     - paragraph:
-      - text: Led by AI researcher Libor "Burny" Burian
+      - text: Founded by AI researcher Libor Burian, also known as Burny
       - link "https://burnyverse.com/":
         - /url: https://burnyverse.com/
     - link "Scroll to fly":

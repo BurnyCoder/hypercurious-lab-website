@@ -1,6 +1,6 @@
 {
   "site": "http://localhost:5173/hypercurious-lab-website/",
-  "date": "2026-12-08",
+  "date": "2026-12-18",
   "headed": false,
   "engines": {
     "chromium": {
@@ -38,21 +38,21 @@
         "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "frameTimes": {
           "hero": {
-            "frames": 85,
-            "medianMs": 33.4,
-            "p95Ms": 66.6,
-            "maxMs": 583.4
+            "frames": 53,
+            "medianMs": 50,
+            "p95Ms": 233.3,
+            "maxMs": 916.6
           },
           "platform": {
-            "frames": 94,
-            "medianMs": 50,
+            "frames": 92,
+            "medianMs": 49.9,
             "p95Ms": 50.1,
-            "maxMs": 66.7
+            "maxMs": 100
           },
           "scrolling": {
-            "frames": 71,
+            "frames": 77,
             "medianMs": 50,
-            "p95Ms": 99.9,
+            "p95Ms": 83.4,
             "maxMs": 100.1
           }
         },
@@ -62,7 +62,7 @@
         },
         "tierAfterwards": "low",
         "motion": {
-          "samples": 156,
+          "samples": 161,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
@@ -84,7 +84,7 @@
         "pageWidth": 412,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 349,
+          "samples": 359,
           "onePiece": true,
           "maxLeanDeg": 0.56,
           "levelAfterwards": true,
@@ -131,22 +131,22 @@
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
         "frameTimes": {
           "hero": {
-            "frames": 130,
-            "medianMs": 31.9,
-            "p95Ms": 50.1,
-            "maxMs": 53.8
+            "frames": 145,
+            "medianMs": 31.5,
+            "p95Ms": 36.4,
+            "maxMs": 50.1
           },
           "platform": {
-            "frames": 29,
-            "medianMs": 133.8,
-            "p95Ms": 218.4,
-            "maxMs": 232.1
+            "frames": 33,
+            "medianMs": 133.4,
+            "p95Ms": 184.8,
+            "maxMs": 187.2
           },
           "scrolling": {
-            "frames": 17,
-            "medianMs": 149.8,
-            "p95Ms": 599.8,
-            "maxMs": 599.8
+            "frames": 14,
+            "medianMs": 266.8,
+            "p95Ms": 466.6,
+            "maxMs": 466.6
           }
         },
         "visit": {
@@ -155,7 +155,7 @@
         },
         "tierAfterwards": "low",
         "motion": {
-          "samples": 29,
+          "samples": 38,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
@@ -177,7 +177,7 @@
         "pageWidth": 390,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 135,
+          "samples": 131,
           "onePiece": true,
           "maxLeanDeg": 0.56,
           "levelAfterwards": true,
@@ -193,7 +193,7 @@
       "version": "27.2",
       "desktop": {
         "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
-        "tier": "medium",
+        "tier": "low",
         "webgl": true,
         "robots": true,
         "backdrops": true,
@@ -224,22 +224,22 @@
         "renderer": "Apple GPU",
         "frameTimes": {
           "hero": {
-            "frames": 21,
-            "medianMs": 207,
-            "p95Ms": 278,
-            "maxMs": 302
+            "frames": 63,
+            "medianMs": 63,
+            "p95Ms": 72,
+            "maxMs": 75
           },
           "platform": {
-            "frames": 26,
-            "medianMs": 152,
-            "p95Ms": 216,
-            "maxMs": 219
+            "frames": 36,
+            "medianMs": 112,
+            "p95Ms": 120,
+            "maxMs": 120
           },
           "scrolling": {
-            "frames": 17,
-            "medianMs": 238,
-            "p95Ms": 425,
-            "maxMs": 425
+            "frames": 23,
+            "medianMs": 190,
+            "p95Ms": 225,
+            "maxMs": 226
           }
         },
         "visit": {
@@ -248,12 +248,12 @@
         },
         "tierAfterwards": "low",
         "motion": {
-          "samples": 57,
+          "samples": 35,
           "onePiece": true,
           "maxLeanDeg": 1.6,
           "levelAfterwards": true,
           "wholePixelsWhenLevel": true,
-          "deckRoomPx": 45.9
+          "deckRoomPx": 44.4
         },
         "problems": [],
         "graphicsDriverNotes": 0,
@@ -270,12 +270,12 @@
         "pageWidth": 393,
         "noSidewaysScroll": true,
         "motion": {
-          "samples": 21,
+          "samples": 11,
           "onePiece": true,
-          "maxLeanDeg": 0.16,
+          "maxLeanDeg": 0.49,
           "levelAfterwards": true,
           "wholePixelsWhenLevel": true,
-          "deckRoomPx": 14.1
+          "deckRoomPx": 10.5
         },
         "problems": [],
         "graphicsDriverNotes": 0,
@@ -344,7 +344,7 @@
         "fontSizePx": 32,
         "required": 3,
         "typical": 17.5,
-        "nearWorst": 16.73,
+        "nearWorst": 16.87,
         "passes": true
       },
       {
@@ -408,7 +408,7 @@
         "fontSizePx": 18,
         "required": 4.5,
         "typical": 16.57,
-        "nearWorst": 16.27,
+        "nearWorst": 16.07,
         "passes": true
       },
       {
@@ -423,8 +423,8 @@
         "selector": ".platform.is-focus [data-readme-text] p",
         "fontSizePx": 18,
         "required": 4.5,
-        "typical": 10.92,
-        "nearWorst": 10.29,
+        "typical": 10.93,
+        "nearWorst": 10.27,
         "passes": true
       },
       {
@@ -448,7 +448,7 @@
         "fontSizePx": 8,
         "required": 4.5,
         "typical": 11.42,
-        "nearWorst": 7.28,
+        "nearWorst": 7.27,
         "passes": true
       },
       {
@@ -472,7 +472,7 @@
         "fontSizePx": 14.4,
         "required": 4.5,
         "typical": 15.22,
-        "nearWorst": 10.99,
+        "nearWorst": 10.96,
         "passes": true
       },
       {
@@ -488,7 +488,7 @@
         "fontSizePx": 16.8,
         "required": 4.5,
         "typical": 12.31,
-        "nearWorst": 12.1,
+        "nearWorst": 12.2,
         "passes": true
       },
       {
