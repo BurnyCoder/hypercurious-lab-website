@@ -58,6 +58,24 @@ export function contrastRatio(a, b) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+/**
+ * The share of pixels in which two photos of the same size differ, 0..1.
+ * The check takes the same photo before and after the others of a text: if
+ * the two differ, something moved in between (the scene, or the page's
+ * layout by a pixel) and the photos cannot be compared pixel by pixel.
+ * @param {ArrayLike<number>} a - raw RGB bytes, 3 per pixel
+ * @param {ArrayLike<number>} b
+ */
+export function differingShare(a, b) {
+  if (a.length !== b.length) return 1;
+  let differing = 0;
+  for (let i = 0; i < a.length; i += 3) {
+    // More than a rounding step in the three channels together.
+    if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) differing += 1;
+  }
+  return differing / (a.length / 3);
+}
+
 /** The value a share `q` of the way through an ascending list (0.5: the median). */
 const quantile = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))];
 

@@ -11,7 +11,7 @@
 // exactly the letters that looked like their backdrop. It reported the hero as
 // easy to read while a third of the tagline sat on the galaxy's bright core.
 import { describe, it, expect } from 'vitest';
-import { luminance, contrastRatio, letterContrast, worstOfMoments } from '../scripts/contrast.mjs';
+import { luminance, contrastRatio, letterContrast, differingShare, worstOfMoments } from '../scripts/contrast.mjs';
 
 const WIDTH = 24;
 const HEIGHT = 16;
@@ -129,6 +129,25 @@ describe('contrast: letters against what is around them', () => {
 
   it('returns null when the photos show no letters', () => {
     expect(letterContrast({ ...photos(() => [9, 9, 9], () => 0), textColor: [255, 255, 255] })).toBeNull();
+  });
+});
+
+describe('contrast: did the picture hold still', () => {
+  it('finds no difference between a photo and itself', () => {
+    const { bare } = photos(() => [40, 50, 60], bar);
+    expect(differingShare(bare, bare.slice())).toBe(0);
+  });
+
+  it('gives the share of pixels that changed, and ignores a rounding step', () => {
+    const { bare } = photos(() => [40, 50, 60], bar);
+    const moved = bare.slice();
+    moved[0] += 2; // a rounding step in one channel of the first pixel: not a change
+    moved[3] += 40; // the second pixel: a change
+    expect(differingShare(bare, moved)).toBeCloseTo(1 / (WIDTH * HEIGHT), 9);
+  });
+
+  it('takes photos of different sizes for entirely different', () => {
+    expect(differingShare(new Uint8Array(12), new Uint8Array(24))).toBe(1);
   });
 });
 

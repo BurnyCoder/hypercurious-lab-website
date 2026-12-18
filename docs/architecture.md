@@ -80,11 +80,12 @@ Content and provenance (`content`, `readme`, `render-html`), pure logic (`core`,
 
 ## Checks in real browsers (`scripts/`, `results/`)
 
-The tests above run without a browser. Five scripts check the running site and write their raw results into `results/`:
+The tests above run without a browser (one of them, `contrast`, pins down the arithmetic of the contrast check below). Five scripts check the running site and write their raw results into `results/`:
 
 | Script | What it does |
 |---|---|
-| `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, each platform flying as one piece during a fling (hull and deck without a transform of their own, level afterwards, deck on the screen), the hologram viewer from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, text contrast measured from pixels, and the accessibility tree |
+| `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, each platform flying as one piece during a fling (hull and deck without a transform of their own, level afterwards, deck on the screen), the hologram viewer from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, the accessibility tree, and text contrast measured from photos: the text on the platforms and in the viewer once, the text over the open scene (hero, pause button, footer) on the highest quality tier at five screen sizes and five moments each, and once more over pure white |
+| `contrast.mjs` | The arithmetic of that contrast measurement, as pure functions with tests (`tests/contrast.test.js`): where the letters are, from a photo with the text black and one with it white, and the contrast against the pixels immediately next to them, which is the test procedure of [W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18) |
 | `measure-slow-devices.mjs` | Frame times with the integrated graphics, with software rendering, and at phone size with the processor slowed down |
 | `measure-in-turn.mjs` | Frames drawn by two variants of the site measured alternately, so that other load on the machine falls on both alike, in the phone-sized and software-rendering situations: the platforms' layer off and on (`measure:platform-layer`), or two built copies of the site (`measure:builds`) |
 | `check-screen-reader.mjs` | Runs NVDA silently and writes down what it says while the script tabs through the page |

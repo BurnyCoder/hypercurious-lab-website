@@ -132,11 +132,41 @@ if (accessibility) {
     '',
     '## Text contrast, measured from pixels',
     '',
-    'axe cannot judge text over gradients and a moving scene, so each text is photographed with and without its letters. "Typical" is the contrast of the median letter pixel, "near-worst" that of the 5 % with the least contrast. WCAG AA asks for 4.5:1, or 3:1 for large text.',
+    'axe cannot judge text over gradients and a moving scene, so each text is photographed three times: with its letters black, white and transparent. The first two show where the letters are, whatever is behind them; the third shows what is drawn immediately next to them, which is what a letter is read against ([W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18), test procedure). "Typical" is the contrast against the median of those pixels, "near-worst" against the 5 % of them that give the least. WCAG AA asks for 4.5:1, or 3:1 for large text. "Backdrop" is the relative luminance of those pixels (0 is black, 1 is white): the median, then the brightest.',
     '',
+  );
+  /** The cells every contrast row has: size, required, typical, near-worst, passes, backdrop. */
+  const measured = (c) => [`${c.fontSizePx} px`, `${c.required}:1`, `${c.typical}:1`, `${c.nearWorst}:1`, c.passes ? 'yes' : 'NO', c.backdropMedian === undefined ? '' : `${c.backdropMedian}, ${c.backdropMax}`];
+  /** The same cells for a text that could not be measured: empty but for the reason ("not shown" on a small screen, say). */
+  const unmeasured = (c) => ['', '', '', '', c.missing, ''];
+
+  // Reports written before the open scene was measured apart have no `sceneContrast`.
+  const scene = accessibility.sceneContrast;
+  if (scene) {
+    const shown = scene.filter((c) => !c.missing);
+    const failing = shown.filter((c) => !c.passes);
+    out.push(
+      '### Text over the open scene',
+      '',
+      'The hero, the pause button and the footer have the 3D scene itself behind them. Each is measured on a page of its own per screen size, on the highest quality tier (it adds the glow, so the backdrop is at its brightest; the phone size on the lowest tier, which a phone gets), at five moments of the moving scene. "Near-worst" is that of the worst moment, and a text passes only if it passes at every moment. "Over white" is the near-worst contrast with the scene replaced by pure white, the brightest it could ever be.',
+      '',
+      `${shown.length - failing.length} of ${shown.length} measured texts pass.${failing.length ? ` Failing: ${failing.map((c) => `\`${c.selector}\` at ${c.screen}`).join(', ')}.` : ''}`,
+      '',
+      table(
+        ['Text (CSS selector)', 'Screen', 'Quality tier', 'Size', 'Required', 'Typical', 'Near-worst', 'Passes', 'Backdrop: median, brightest', 'Over white'],
+        scene.map((c) => [`\`${c.selector}\``, c.screen, c.quality, ...(c.missing ? unmeasured(c) : measured(c)), c.overWhite ? `${c.overWhite.nearWorst}:1 (${c.overWhite.passes ? 'passes' : 'fails'})` : '']),
+      ),
+      '',
+      '### Text on the platforms and in the viewer',
+      '',
+      'This text has a surface of its own behind it (a deck, the viewer). Measured once, at 1440 × 900.',
+      '',
+    );
+  }
+  out.push(
     table(
-      ['Text (CSS selector)', 'Size', 'Required', 'Typical', 'Near-worst', 'Passes'],
-      accessibility.contrast.map((c) => (c.missing ? [`\`${c.selector}\``, '', '', '', '', 'not found'] : [`\`${c.selector}\``, `${c.fontSizePx} px`, `${c.required}:1`, `${c.typical}:1`, `${c.nearWorst}:1`, c.passes ? 'yes' : 'NO'])),
+      ['Text (CSS selector)', 'Size', 'Required', 'Typical', 'Near-worst', 'Passes', 'Backdrop: median, brightest'],
+      accessibility.contrast.map((c) => [`\`${c.selector}\``, ...(c.missing ? unmeasured(c) : measured(c))]),
     ),
     '',
   );
