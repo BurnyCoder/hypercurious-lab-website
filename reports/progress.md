@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-08. The plan is [plan.md](plan.md).
+Last updated: 2026-12-18. The plan is [plan.md](plan.md).
 
 **Status: every step of the plan is done and the site is published** at <https://burnycoder.github.io/hypercurious-lab-website/>. An [audit of the site against the plan](reviews/2026-12-07-plan-audit.md) found one planned feature missing (the robots' flocking); it has been built. The same audit lists where the result departs from the plan on purpose.
 
@@ -28,6 +28,7 @@ Last updated: 2026-12-08. The plan is [plan.md](plan.md).
 | Audit against the plan; the flock | [#13](https://github.com/BurnyCoder/hypercurious-lab-website/pull/13), and the pull request that adds this file |
 | Each platform flies as one piece: the flight motion moved from the hull to the whole craft, so the thrusters stay under the deck; a check of that in three browser engines; frame counts of two variants measured in turn | [#15](https://github.com/BurnyCoder/hypercurious-lab-website/pull/15) |
 | Scroll easing on real time: where frames take longer than a tenth of a second, the camera no longer trails the page and a platform is level again soon after a fling (found by the check of the published site) | [#16](https://github.com/BurnyCoder/hypercurious-lab-website/pull/16) |
+| The hero line reworded by the owner: `Led by AI researcher Libor "Burny" Burian` became `Founded by AI researcher Libor Burian, also known as Burny`, with the same link. The new sentence is in `content/source.md`; the `Lead by` fix is removed from `content/corrections.js` because the words it fixed are gone; the hero pictures, the link-preview card and the three-engine check are re-taken | [#18](https://github.com/BurnyCoder/hypercurious-lab-website/pull/18) |
 
 ## Not done, and why
 
