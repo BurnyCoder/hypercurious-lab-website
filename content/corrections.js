@@ -10,7 +10,7 @@
 // No rewording, no changed facts.
 //
 // Fields:
-//   where   - 'hero'  : the "Lead by ..." line above the project list
+//   where   - 'hero'  : the lead line above the project list (no fix at present)
 //             'title' : a project's link text
 //             'text'  : a project's body text
 //   project - 1-based position of the project in content/source.md (not for 'hero')
@@ -21,9 +21,6 @@
 // tests/content.test.js enforces "exactly once", so a stale or mistyped entry
 // fails the build instead of silently doing nothing.
 export const corrections = [
-  // --- Hero ---------------------------------------------------------------
-  { where: 'hero', from: 'Lead by AI researcher', to: 'Led by AI researcher', why: 'past participle of "lead"' },
-
   // --- Titles (acronyms, names, hyphens, apostrophes) -----------------------
   { where: 'title', project: 2, from: 'in llms', to: 'in LLMs', why: 'acronym' },
   { where: 'title', project: 3, from: 'in llm mechanistic', to: 'in LLM mechanistic', why: 'acronym' },
