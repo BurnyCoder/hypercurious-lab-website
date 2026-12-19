@@ -1,0 +1,5285 @@
+{
+  "site": "http://localhost:5173/hypercurious-lab-website/",
+  "date": "2026-12-19",
+  "screens": [
+    "1894 × 900",
+    "1440 × 900",
+    "1280 × 720",
+    "820 × 1180",
+    "390 × 844"
+  ],
+  "moments": 5,
+  "candidates": [
+    {
+      "name": "No halo, no shade (control)",
+      "css": ":root { --halo: none !important; } .hero { --shade: rgb(5 3 15 / 0) !important; }"
+    },
+    {
+      "name": "Soft halo, no shade",
+      "css": ":root { --halo: 0 0 2px var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0) !important; }"
+    },
+    {
+      "name": "Soft halo, shade 35 %",
+      "css": ":root { --halo: 0 0 2px var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0.35) !important; }"
+    },
+    {
+      "name": "Soft halo, shade 45 %",
+      "css": ":root { --halo: 0 0 2px var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0.45) !important; }"
+    },
+    {
+      "name": "Soft halo, shade 55 %",
+      "css": ":root { --halo: 0 0 2px var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0.55) !important; }"
+    },
+    {
+      "name": "Soft halo, shade 65 %",
+      "css": ":root { --halo: 0 0 2px var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0.65) !important; }"
+    },
+    {
+      "name": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "css": ":root { --halo: 0 0 2px var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0.65) !important; } .hero__cue { color: var(--ink) !important; } .hero__eyebrow { border-radius: 999px; background: var(--shade); box-shadow: 0 0 1rem 1rem var(--shade); }"
+    },
+    {
+      "name": "Rim of 1 px and fade, shade 35 %",
+      "css": ":root { --halo: 1px 0px 0 var(--void), -1px 0px 0 var(--void), 0px 1px 0 var(--void), 0px -1px 0 var(--void), 1px 1px 0 var(--void), -1px 1px 0 var(--void), 1px -1px 0 var(--void), -1px -1px 0 var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0.35) !important; }"
+    },
+    {
+      "name": "Rim of 2 px drawn once and fade, shade 35 %",
+      "css": ":root { --halo: var(--rim), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7) !important; } .hero { --shade: rgb(5 3 15 / 0.35) !important; }"
+    },
+    {
+      "name": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "css": ".hero { --shade: transparent !important; }"
+    },
+    {
+      "name": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "css": ""
+    }
+  ],
+  "rows": [
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.46,
+      "nearWorst": 8.33,
+      "backdropMedian": 0.033,
+      "backdropMax": 0.321,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.32,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 6.76,
+      "nearWorst": 1.15,
+      "backdropMedian": 0.083,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.16,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 7.64,
+      "nearWorst": 2.36,
+      "backdropMedian": 0.068,
+      "backdropMax": 0.868,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 6.94,
+      "nearWorst": 3.44,
+      "backdropMedian": 0.063,
+      "backdropMax": 0.564,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 6.78,
+      "nearWorst": 3.07,
+      "backdropMedian": 0.036,
+      "backdropMax": 0.489,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, no shade",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.06,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.188,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, no shade",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 13.44,
+      "nearWorst": 3.11,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.521,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.53,
+        "nearWorst": 2.16,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, no shade",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.07,
+      "nearWorst": 4.9,
+      "backdropMedian": 0.024,
+      "backdropMax": 0.572,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.34,
+        "nearWorst": 1.43,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, no shade",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.91,
+      "nearWorst": 6.62,
+      "backdropMedian": 0.022,
+      "backdropMax": 0.264,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.37,
+        "nearWorst": 1.46,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, no shade",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 7.87,
+      "nearWorst": 4.45,
+      "backdropMedian": 0.024,
+      "backdropMax": 0.252,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.18,
+        "nearWorst": 1.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.06,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.188,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 15.29,
+      "nearWorst": 6.06,
+      "backdropMedian": 0.009,
+      "backdropMax": 0.205,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.98,
+        "nearWorst": 4.54,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.51,
+      "nearWorst": 8.47,
+      "backdropMedian": 0.012,
+      "backdropMax": 0.224,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.83,
+        "nearWorst": 3.2,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.87,
+      "nearWorst": 9.8,
+      "backdropMedian": 0.011,
+      "backdropMax": 0.109,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.75,
+        "nearWorst": 3.19,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.46,
+      "nearWorst": 6.88,
+      "backdropMedian": 0.012,
+      "backdropMax": 0.101,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.2,
+        "nearWorst": 1.73,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.06,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.188,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 15.77,
+      "nearWorst": 7.5,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.142,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.36,
+        "nearWorst": 5.78,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.21,
+      "nearWorst": 9.96,
+      "backdropMedian": 0.009,
+      "backdropMax": 0.154,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.18,
+        "nearWorst": 4.3,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.4,
+      "nearWorst": 10.91,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.075,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.98,
+        "nearWorst": 4.21,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.91,
+      "nearWorst": 7.75,
+      "backdropMedian": 0.009,
+      "backdropMax": 0.071,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.93,
+        "nearWorst": 2.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.06,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.188,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.21,
+      "nearWorst": 9.18,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.098,
+      "passes": true,
+      "overWhite": {
+        "typical": 10.99,
+        "nearWorst": 7.41,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.75,
+      "nearWorst": 11.41,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.106,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.69,
+        "nearWorst": 5.63,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.84,
+      "nearWorst": 11.76,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.057,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.33,
+        "nearWorst": 5.46,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.29,
+      "nearWorst": 8.48,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.051,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.78,
+        "nearWorst": 3.1,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.06,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.188,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.61,
+      "nearWorst": 11.17,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.06,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.67,
+        "nearWorst": 9.5,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.31,
+      "nearWorst": 13.12,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.066,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.88,
+        "nearWorst": 7.79,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.28,
+      "nearWorst": 12.82,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.033,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.23,
+        "nearWorst": 7.36,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.64,
+      "nearWorst": 9.41,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.03,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.17,
+        "nearWorst": 4.35,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.47,
+      "nearWorst": 13.95,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.024,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.44,
+        "nearWorst": 6.26,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.61,
+      "nearWorst": 11.17,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.06,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.67,
+        "nearWorst": 9.5,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.31,
+      "nearWorst": 13.12,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.066,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.88,
+        "nearWorst": 7.79,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.28,
+      "nearWorst": 12.82,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.033,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.23,
+        "nearWorst": 7.36,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.34,
+      "nearWorst": 14.44,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.03,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.94,
+        "nearWorst": 6.68,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.1,
+      "nearWorst": 10.06,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.198,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.76,
+        "nearWorst": 1.06,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.13,
+      "nearWorst": 6.14,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.205,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.95,
+        "nearWorst": 4.48,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.81,
+      "nearWorst": 9.03,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.227,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.21,
+        "nearWorst": 3.2,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.67,
+      "nearWorst": 10.27,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.105,
+      "passes": true,
+      "overWhite": {
+        "typical": 7,
+        "nearWorst": 3.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.67,
+      "nearWorst": 7.11,
+      "backdropMedian": 0.011,
+      "backdropMax": 0.097,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.45,
+        "nearWorst": 1.67,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.22,
+      "nearWorst": 13.14,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.022,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.19,
+        "nearWorst": 3.4,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.6,
+      "nearWorst": 15.48,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.09,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.58,
+        "nearWorst": 10.83,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.106,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 10.96,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.79,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.035,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.22,
+        "nearWorst": 12.68,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.46,
+      "nearWorst": 9.97,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.04,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.32,
+        "nearWorst": 3.58,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.26,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.015,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.3,
+        "nearWorst": 7.31,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.29,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.129,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 11.96,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.84,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.147,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 13.92,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.042,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.36,
+        "nearWorst": 14.62,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 9.99,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.041,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 3.74,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.26,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.015,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.3,
+        "nearWorst": 7.31,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.83,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.056,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 14.3,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.62,
+      "nearWorst": 17.19,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.062,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 15.47,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.019,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.4,
+        "nearWorst": 14.87,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1894 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.64,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.019,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 6.08,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.53,
+      "nearWorst": 10.26,
+      "backdropMedian": 0.024,
+      "backdropMax": 0.445,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 8.42,
+      "nearWorst": 3.03,
+      "backdropMedian": 0.057,
+      "backdropMax": 0.731,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.15,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.41,
+      "nearWorst": 5.39,
+      "backdropMedian": 0.036,
+      "backdropMax": 0.455,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 8.94,
+      "nearWorst": 4.08,
+      "backdropMedian": 0.037,
+      "backdropMax": 0.513,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 7.51,
+      "nearWorst": 7.41,
+      "backdropMedian": 0.028,
+      "backdropMax": 0.15,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, no shade",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.33,
+      "nearWorst": 11.45,
+      "backdropMedian": 0.013,
+      "backdropMax": 0.274,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, no shade",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 14.52,
+      "nearWorst": 8.58,
+      "backdropMedian": 0.012,
+      "backdropMax": 0.298,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.53,
+        "nearWorst": 2.16,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, no shade",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.8,
+      "nearWorst": 9.41,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.21,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.34,
+        "nearWorst": 1.43,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, no shade",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.15,
+      "nearWorst": 8.08,
+      "backdropMedian": 0.014,
+      "backdropMax": 0.131,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.5,
+        "nearWorst": 1.46,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, no shade",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 8.64,
+      "nearWorst": 7.91,
+      "backdropMedian": 0.018,
+      "backdropMax": 0.099,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.18,
+        "nearWorst": 1.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.33,
+      "nearWorst": 11.45,
+      "backdropMedian": 0.013,
+      "backdropMax": 0.274,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 15.92,
+      "nearWorst": 11.98,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.121,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.9,
+        "nearWorst": 4.54,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.55,
+      "nearWorst": 12.66,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.087,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.83,
+        "nearWorst": 3.2,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.6,
+      "nearWorst": 10.97,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.053,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.96,
+        "nearWorst": 3.19,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.94,
+      "nearWorst": 9.57,
+      "backdropMedian": 0.009,
+      "backdropMax": 0.041,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.2,
+        "nearWorst": 1.73,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.33,
+      "nearWorst": 11.45,
+      "backdropMedian": 0.013,
+      "backdropMax": 0.274,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.24,
+      "nearWorst": 13.04,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.09,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.36,
+        "nearWorst": 5.78,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.02,
+      "nearWorst": 13.73,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.06,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.18,
+        "nearWorst": 4.3,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.98,
+      "nearWorst": 11.86,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.039,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.19,
+        "nearWorst": 4.21,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.31,
+      "nearWorst": 9.94,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.03,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.93,
+        "nearWorst": 2.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.33,
+      "nearWorst": 11.45,
+      "backdropMedian": 0.013,
+      "backdropMax": 0.274,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.58,
+      "nearWorst": 14.08,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.06,
+      "passes": true,
+      "overWhite": {
+        "typical": 10.97,
+        "nearWorst": 7.41,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.4,
+      "nearWorst": 14.64,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.044,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.69,
+        "nearWorst": 5.63,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.27,
+      "nearWorst": 12.6,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.029,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.52,
+        "nearWorst": 5.43,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.58,
+      "nearWorst": 10.32,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.022,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.78,
+        "nearWorst": 3.1,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.33,
+      "nearWorst": 11.45,
+      "backdropMedian": 0.013,
+      "backdropMax": 0.274,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.86,
+      "nearWorst": 15.09,
+      "backdropMedian": 0.003,
+      "backdropMax": 0.037,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.67,
+        "nearWorst": 9.5,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.77,
+      "nearWorst": 15.51,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.028,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.88,
+        "nearWorst": 7.79,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.58,
+      "nearWorst": 13.44,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.019,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.38,
+        "nearWorst": 7.24,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.84,
+      "nearWorst": 10.67,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.014,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.17,
+        "nearWorst": 4.35,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.64,
+      "nearWorst": 14.44,
+      "backdropMedian": 0.003,
+      "backdropMax": 0.034,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.45,
+        "nearWorst": 6.27,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.86,
+      "nearWorst": 15.09,
+      "backdropMedian": 0.003,
+      "backdropMax": 0.037,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.67,
+        "nearWorst": 9.5,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.77,
+      "nearWorst": 15.51,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.028,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.88,
+        "nearWorst": 7.79,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.58,
+      "nearWorst": 13.44,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.019,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.38,
+        "nearWorst": 7.24,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.65,
+      "nearWorst": 16.38,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.014,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.94,
+        "nearWorst": 6.68,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.68,
+      "nearWorst": 11.43,
+      "backdropMedian": 0.012,
+      "backdropMax": 0.287,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.75,
+        "nearWorst": 1.06,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.46,
+      "nearWorst": 12.21,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.126,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.92,
+        "nearWorst": 4.48,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.26,
+      "nearWorst": 13.25,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.09,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.21,
+        "nearWorst": 3.2,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.5,
+      "nearWorst": 11.41,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.053,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.19,
+        "nearWorst": 3.15,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.11,
+      "nearWorst": 9.57,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.034,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.45,
+        "nearWorst": 1.67,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 13.65,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.014,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.22,
+        "nearWorst": 3.4,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.39,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.042,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.57,
+        "nearWorst": 10.85,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.7,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.037,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 10.96,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 14.85,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.026,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.31,
+        "nearWorst": 11.99,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.48,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.009,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.32,
+        "nearWorst": 3.58,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.52,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.01,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.31,
+        "nearWorst": 7.29,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.73,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.049,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 12.07,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.62,
+      "nearWorst": 17.12,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.044,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 13.92,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.031,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.4,
+        "nearWorst": 14.09,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.47,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.012,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 3.74,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.52,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.01,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.31,
+        "nearWorst": 7.29,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 17.08,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.024,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 14.43,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.62,
+      "nearWorst": 17.36,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.02,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 15.47,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 20,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.015,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.4,
+        "nearWorst": 14.63,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1440 × 900",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.91,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.006,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 6.08,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.02,
+      "nearWorst": 9.65,
+      "backdropMedian": 0.028,
+      "backdropMax": 0.593,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 9.17,
+      "nearWorst": 3.91,
+      "backdropMedian": 0.048,
+      "backdropMax": 0.963,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.15,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.12,
+      "nearWorst": 4.76,
+      "backdropMedian": 0.039,
+      "backdropMax": 0.477,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 8.99,
+      "nearWorst": 7.04,
+      "backdropMedian": 0.037,
+      "backdropMax": 0.431,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "No halo, no shade (control)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 7.15,
+      "nearWorst": 3.87,
+      "backdropMedian": 0.032,
+      "backdropMax": 0.435,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, no shade",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12,
+      "nearWorst": 10.99,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.332,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, no shade",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 14.71,
+      "nearWorst": 9.79,
+      "backdropMedian": 0.011,
+      "backdropMax": 0.376,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.53,
+        "nearWorst": 2.16,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, no shade",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.61,
+      "nearWorst": 8.61,
+      "backdropMedian": 0.016,
+      "backdropMax": 0.174,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.29,
+        "nearWorst": 1.4,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, no shade",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.26,
+      "nearWorst": 10.29,
+      "backdropMedian": 0.014,
+      "backdropMax": 0.153,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.33,
+        "nearWorst": 1.4,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, no shade",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 8.25,
+      "nearWorst": 5.14,
+      "backdropMedian": 0.021,
+      "backdropMax": 0.243,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.18,
+        "nearWorst": 1.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12,
+      "nearWorst": 10.99,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.332,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16,
+      "nearWorst": 12.9,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.154,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.9,
+        "nearWorst": 4.54,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.43,
+      "nearWorst": 12.1,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.072,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.76,
+        "nearWorst": 3.2,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.65,
+      "nearWorst": 12.52,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.064,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.71,
+        "nearWorst": 3.1,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.73,
+      "nearWorst": 7.54,
+      "backdropMedian": 0.01,
+      "backdropMax": 0.098,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.2,
+        "nearWorst": 1.73,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12,
+      "nearWorst": 10.99,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.332,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.34,
+      "nearWorst": 13.84,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.111,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.35,
+        "nearWorst": 5.78,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.93,
+      "nearWorst": 13.23,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.051,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.09,
+        "nearWorst": 4.24,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.01,
+      "nearWorst": 13.14,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.046,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.95,
+        "nearWorst": 4.14,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.13,
+      "nearWorst": 8.32,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.07,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.93,
+        "nearWorst": 2.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12,
+      "nearWorst": 10.99,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.332,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.62,
+      "nearWorst": 14.71,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.076,
+      "passes": true,
+      "overWhite": {
+        "typical": 10.89,
+        "nearWorst": 7.41,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.31,
+      "nearWorst": 14.19,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.038,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.58,
+        "nearWorst": 5.61,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.28,
+      "nearWorst": 13.61,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.033,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.23,
+        "nearWorst": 5.29,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.44,
+      "nearWorst": 9.04,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.048,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.78,
+        "nearWorst": 3.1,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12,
+      "nearWorst": 10.99,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.332,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.51,
+        "nearWorst": 1.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.91,
+      "nearWorst": 15.53,
+      "backdropMedian": 0.003,
+      "backdropMax": 0.048,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.67,
+        "nearWorst": 9.5,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.69,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.024,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.83,
+        "nearWorst": 7.7,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.59,
+      "nearWorst": 14.14,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.02,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.12,
+        "nearWorst": 7.13,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.73,
+      "nearWorst": 9.72,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.029,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.17,
+        "nearWorst": 4.35,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.56,
+      "nearWorst": 14.31,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.04,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.44,
+        "nearWorst": 6.27,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.91,
+      "nearWorst": 15.53,
+      "backdropMedian": 0.003,
+      "backdropMax": 0.048,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.67,
+        "nearWorst": 9.5,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.69,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.024,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.83,
+        "nearWorst": 7.7,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.59,
+      "nearWorst": 14.14,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.02,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.12,
+        "nearWorst": 7.13,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.48,
+      "nearWorst": 14.92,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.029,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.94,
+        "nearWorst": 6.68,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.43,
+      "nearWorst": 10.97,
+      "backdropMedian": 0.013,
+      "backdropMax": 0.356,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.75,
+        "nearWorst": 1.06,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.5,
+      "nearWorst": 13.07,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.164,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.92,
+        "nearWorst": 4.47,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.26,
+      "nearWorst": 12.65,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.074,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.43,
+        "nearWorst": 3.15,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.16,
+      "nearWorst": 12.65,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.064,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.59,
+        "nearWorst": 3,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.92,
+      "nearWorst": 8.04,
+      "backdropMedian": 0.009,
+      "backdropMax": 0.084,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.45,
+        "nearWorst": 1.67,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.3,
+      "nearWorst": 13.44,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.073,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.21,
+        "nearWorst": 3.43,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.58,
+      "nearWorst": 16.43,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.026,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.5,
+        "nearWorst": 10.85,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.51,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.027,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 10.77,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.94,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.022,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.22,
+        "nearWorst": 12.25,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.46,
+      "nearWorst": 10.19,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.046,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.32,
+        "nearWorst": 3.58,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.43,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.024,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.31,
+        "nearWorst": 7.53,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.71,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.032,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.59,
+        "nearWorst": 11.99,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.62,
+      "nearWorst": 17.02,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.034,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 13.88,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.025,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.32,
+        "nearWorst": 14.45,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.2,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.063,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 3.74,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 14.4,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.31,
+      "nearWorst": 14.43,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.024,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.31,
+        "nearWorst": 7.53,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 32,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 17.07,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.016,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.6,
+        "nearWorst": 14.43,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.63,
+      "nearWorst": 17.29,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.016,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 15.48,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 19.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.012,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.34,
+        "nearWorst": 14.76,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "1280 × 720",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.75,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.028,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 6.08,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "No halo, no shade (control)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.96,
+      "nearWorst": 9.09,
+      "backdropMedian": 0.028,
+      "backdropMax": 0.04,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.33,
+        "nearWorst": 1.32,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "No halo, no shade (control)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 6.91,
+      "nearWorst": 1.14,
+      "backdropMedian": 0.08,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.14,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "No halo, no shade (control)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.16,
+      "nearWorst": 3.14,
+      "backdropMedian": 0.048,
+      "backdropMax": 0.686,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "No halo, no shade (control)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 7.31,
+      "nearWorst": 3.82,
+      "backdropMedian": 0.057,
+      "backdropMax": 0.429,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "No halo, no shade (control)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 7.09,
+      "nearWorst": 4.74,
+      "backdropMedian": 0.033,
+      "backdropMax": 0.217,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, no shade",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.61,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.032,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.42,
+        "nearWorst": 1.05,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, no shade",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 12.86,
+      "nearWorst": 2.91,
+      "backdropMedian": 0.02,
+      "backdropMax": 0.494,
+      "passes": false,
+      "overWhite": {
+        "typical": 3.87,
+        "nearWorst": 2.01,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, no shade",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.41,
+      "nearWorst": 6.15,
+      "backdropMedian": 0.022,
+      "backdropMax": 0.318,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.15,
+        "nearWorst": 1.36,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, no shade",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.1,
+      "nearWorst": 7.59,
+      "backdropMedian": 0.02,
+      "backdropMax": 0.17,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.37,
+        "nearWorst": 1.37,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, no shade",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 8.27,
+      "nearWorst": 6.07,
+      "backdropMedian": 0.021,
+      "backdropMax": 0.111,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.18,
+        "nearWorst": 1.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.61,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.032,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.42,
+        "nearWorst": 1.05,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 14.97,
+      "nearWorst": 5.67,
+      "backdropMedian": 0.01,
+      "backdropMax": 0.211,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.07,
+        "nearWorst": 4.27,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.74,
+      "nearWorst": 9.89,
+      "backdropMedian": 0.011,
+      "backdropMax": 0.127,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.49,
+        "nearWorst": 3.11,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13,
+      "nearWorst": 10.61,
+      "backdropMedian": 0.01,
+      "backdropMax": 0.072,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.74,
+        "nearWorst": 3.06,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.71,
+      "nearWorst": 8.23,
+      "backdropMedian": 0.01,
+      "backdropMax": 0.047,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.2,
+        "nearWorst": 1.73,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.61,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.032,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.42,
+        "nearWorst": 1.05,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 15.52,
+      "nearWorst": 7.02,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.146,
+      "passes": true,
+      "overWhite": {
+        "typical": 8.52,
+        "nearWorst": 5.48,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.37,
+      "nearWorst": 11.26,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.089,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.8,
+        "nearWorst": 4.11,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.51,
+      "nearWorst": 11.57,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.05,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.98,
+        "nearWorst": 4.08,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.13,
+      "nearWorst": 8.9,
+      "backdropMedian": 0.008,
+      "backdropMax": 0.034,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.93,
+        "nearWorst": 2.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.61,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.032,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.42,
+        "nearWorst": 1.05,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.01,
+      "nearWorst": 8.63,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.099,
+      "passes": true,
+      "overWhite": {
+        "typical": 10.1,
+        "nearWorst": 7.07,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.89,
+      "nearWorst": 12.49,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.063,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.33,
+        "nearWorst": 5.46,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 13.92,
+      "nearWorst": 12.34,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.036,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.33,
+        "nearWorst": 5.21,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.43,
+      "nearWorst": 9.49,
+      "backdropMedian": 0.006,
+      "backdropMax": 0.025,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.78,
+        "nearWorst": 3.1,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.63,
+      "nearWorst": 10.61,
+      "backdropMedian": 0.017,
+      "backdropMax": 0.032,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.42,
+        "nearWorst": 1.05,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.47,
+      "nearWorst": 10.65,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.061,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.01,
+        "nearWorst": 9.18,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.42,
+      "nearWorst": 14.01,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.038,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.55,
+        "nearWorst": 7.57,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.34,
+      "nearWorst": 13.25,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.023,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.12,
+        "nearWorst": 7.02,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 10.75,
+      "nearWorst": 10.11,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.016,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.17,
+        "nearWorst": 4.35,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.48,
+      "nearWorst": 14.17,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.007,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.11,
+        "nearWorst": 6.09,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 16.47,
+      "nearWorst": 10.65,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.061,
+      "passes": true,
+      "overWhite": {
+        "typical": 12.01,
+        "nearWorst": 9.18,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.42,
+      "nearWorst": 14.01,
+      "backdropMedian": 0.005,
+      "backdropMax": 0.038,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.55,
+        "nearWorst": 7.57,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.34,
+      "nearWorst": 13.25,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.023,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.12,
+        "nearWorst": 7.02,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 16.51,
+      "nearWorst": 15.52,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.016,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.94,
+        "nearWorst": 6.68,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 12.05,
+      "nearWorst": 10.58,
+      "backdropMedian": 0.015,
+      "backdropMax": 0.032,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.61,
+        "nearWorst": 1.03,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 15.82,
+      "nearWorst": 5.85,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.211,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.35,
+        "nearWorst": 4.22,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.76,
+      "nearWorst": 10.42,
+      "backdropMedian": 0.007,
+      "backdropMax": 0.114,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.08,
+        "nearWorst": 3.03,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.56,
+      "nearWorst": 10.71,
+      "backdropMedian": 0.004,
+      "backdropMax": 0.07,
+      "passes": true,
+      "overWhite": {
+        "typical": 10.38,
+        "nearWorst": 3.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 9.91,
+      "nearWorst": 8.35,
+      "backdropMedian": 0.009,
+      "backdropMax": 0.048,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.45,
+        "nearWorst": 1.67,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.23,
+      "nearWorst": 13.11,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.018,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.12,
+        "nearWorst": 2.81,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.58,
+      "nearWorst": 15.08,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.111,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.55,
+        "nearWorst": 9.78,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.21,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.046,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.61,
+        "nearWorst": 11.01,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 14.8,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.026,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.31,
+        "nearWorst": 12.95,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.46,
+      "nearWorst": 10.25,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.019,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.32,
+        "nearWorst": 3.58,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.3,
+      "nearWorst": 14.2,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.012,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.28,
+        "nearWorst": 6.03,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 15.89,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.154,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.6,
+        "nearWorst": 11.25,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.66,
+      "nearWorst": 16.87,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.062,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.63,
+        "nearWorst": 14.09,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.035,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.4,
+        "nearWorst": 14.71,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.25,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.022,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 3.74,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 12.79,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.3,
+      "nearWorst": 14.2,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.012,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.28,
+        "nearWorst": 6.03,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 25.1,
+      "required": 3,
+      "moments": 5,
+      "typical": 17.61,
+      "nearWorst": 16.64,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.066,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.6,
+        "nearWorst": 13.9,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.68,
+      "nearWorst": 17.18,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.028,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.63,
+        "nearWorst": 15.65,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 17.68,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.016,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.4,
+        "nearWorst": 14.97,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "820 × 1180",
+      "quality": "high",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.47,
+      "nearWorst": 10.79,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.011,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 6.08,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "No halo, no shade (control)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 14.99,
+      "nearWorst": 1.5,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.94,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.31,
+        "nearWorst": 1.29,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "No halo, no shade (control)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.12,
+      "nearWorst": 1.68,
+      "backdropMedian": 0.002,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.13,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "No halo, no shade (control)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.5,
+      "nearWorst": 8.01,
+      "backdropMedian": 0.001,
+      "backdropMax": 1,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.17,
+        "nearWorst": 1.17,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "No halo, no shade (control)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.22,
+      "nearWorst": 11.95,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.204,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.34,
+        "nearWorst": 1.34,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "No halo, no shade (control)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.4,
+      "nearWorst": 1.23,
+      "backdropMedian": 0.001,
+      "backdropMax": 1,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.8,
+        "nearWorst": 1.8,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, no shade",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.13,
+      "nearWorst": 2.61,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.567,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.35,
+        "nearWorst": 1.04,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, no shade",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.51,
+      "nearWorst": 5.33,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.445,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.13,
+        "nearWorst": 1.81,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, no shade",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.66,
+      "nearWorst": 11.04,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.665,
+      "passes": true,
+      "overWhite": {
+        "typical": 1.99,
+        "nearWorst": 1.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, no shade",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.35,
+      "nearWorst": 13.78,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.07,
+      "passes": true,
+      "overWhite": {
+        "typical": 2.15,
+        "nearWorst": 1.35,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, no shade",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.48,
+      "nearWorst": 1.36,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.753,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.19,
+        "nearWorst": 1.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.13,
+      "nearWorst": 2.61,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.567,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.35,
+        "nearWorst": 1.04,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.63,
+      "nearWorst": 8.99,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.178,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.05,
+        "nearWorst": 3.89,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.78,
+      "nearWorst": 13.79,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.292,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.24,
+        "nearWorst": 3.07,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.45,
+      "nearWorst": 14.49,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.031,
+      "passes": true,
+      "overWhite": {
+        "typical": 4.43,
+        "nearWorst": 3.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.58,
+      "nearWorst": 2.91,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.287,
+      "passes": false,
+      "overWhite": {
+        "typical": 2.2,
+        "nearWorst": 1.73,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.13,
+      "nearWorst": 2.61,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.567,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.35,
+        "nearWorst": 1.04,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.65,
+      "nearWorst": 10.44,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.125,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.43,
+        "nearWorst": 5.06,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.79,
+      "nearWorst": 14.58,
+      "backdropMedian": 0,
+      "backdropMax": 0.198,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.46,
+        "nearWorst": 4.11,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.47,
+      "nearWorst": 14.67,
+      "backdropMedian": 0,
+      "backdropMax": 0.023,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.68,
+        "nearWorst": 4.02,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 45 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.58,
+      "nearWorst": 3.74,
+      "backdropMedian": 0,
+      "backdropMax": 0.202,
+      "passes": false,
+      "overWhite": {
+        "typical": 2.92,
+        "nearWorst": 2.33,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.13,
+      "nearWorst": 2.61,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.567,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.35,
+        "nearWorst": 1.04,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.66,
+      "nearWorst": 11.87,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.085,
+      "passes": true,
+      "overWhite": {
+        "typical": 8.98,
+        "nearWorst": 6.47,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.82,
+      "nearWorst": 15.26,
+      "backdropMedian": 0,
+      "backdropMax": 0.138,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.9,
+        "nearWorst": 5.3,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.5,
+      "nearWorst": 14.81,
+      "backdropMedian": 0,
+      "backdropMax": 0.017,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.9,
+        "nearWorst": 5.05,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 55 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.6,
+      "nearWorst": 4.78,
+      "backdropMedian": 0,
+      "backdropMax": 0.138,
+      "passes": true,
+      "overWhite": {
+        "typical": 3.78,
+        "nearWorst": 3.1,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.13,
+      "nearWorst": 2.61,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.567,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.35,
+        "nearWorst": 1.04,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.67,
+      "nearWorst": 13.42,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.052,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.04,
+        "nearWorst": 8.66,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.89,
+      "nearWorst": 15.97,
+      "backdropMedian": 0,
+      "backdropMax": 0.08,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.14,
+        "nearWorst": 7.35,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.53,
+      "nearWorst": 14.99,
+      "backdropMedian": 0,
+      "backdropMax": 0.011,
+      "passes": true,
+      "overWhite": {
+        "typical": 8.79,
+        "nearWorst": 6.91,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.64,
+      "nearWorst": 6.1,
+      "backdropMedian": 0,
+      "backdropMax": 0.083,
+      "passes": true,
+      "overWhite": {
+        "typical": 5.17,
+        "nearWorst": 4.35,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.27,
+      "nearWorst": 9.37,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.067,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.86,
+        "nearWorst": 5.87,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.67,
+      "nearWorst": 13.42,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.052,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.04,
+        "nearWorst": 8.66,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.89,
+      "nearWorst": 15.97,
+      "backdropMedian": 0,
+      "backdropMax": 0.08,
+      "passes": true,
+      "overWhite": {
+        "typical": 9.14,
+        "nearWorst": 7.35,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.53,
+      "nearWorst": 14.99,
+      "backdropMedian": 0,
+      "backdropMax": 0.011,
+      "passes": true,
+      "overWhite": {
+        "typical": 8.79,
+        "nearWorst": 6.91,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Soft halo, shade 65 %, the scroll cue in the lightest ink, a shade behind the eyebrow too",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.88,
+      "nearWorst": 9.37,
+      "backdropMedian": 0,
+      "backdropMax": 0.083,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.94,
+        "nearWorst": 6.68,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.15,
+      "nearWorst": 3.71,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.564,
+      "passes": false,
+      "overWhite": {
+        "typical": 1.54,
+        "nearWorst": 1.03,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.63,
+      "nearWorst": 11.89,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.178,
+      "passes": true,
+      "overWhite": {
+        "typical": 8.22,
+        "nearWorst": 3.77,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.78,
+      "nearWorst": 15.06,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.292,
+      "passes": true,
+      "overWhite": {
+        "typical": 6.26,
+        "nearWorst": 2.99,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.46,
+      "nearWorst": 14.79,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.027,
+      "passes": true,
+      "overWhite": {
+        "typical": 7.17,
+        "nearWorst": 2.98,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 1 px and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.57,
+      "nearWorst": 3.53,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.292,
+      "passes": false,
+      "overWhite": {
+        "typical": 2.39,
+        "nearWorst": 1.67,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.14,
+      "nearWorst": 14.86,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.191,
+      "passes": true,
+      "overWhite": {
+        "typical": 14.89,
+        "nearWorst": 2.91,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.6,
+      "nearWorst": 17.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.063,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.5,
+        "nearWorst": 9.53,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.79,
+      "nearWorst": 17.5,
+      "backdropMedian": 0,
+      "backdropMax": 0.134,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.63,
+        "nearWorst": 10.53,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.007,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.32,
+        "nearWorst": 13.43,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "Rim of 2 px drawn once and fade, shade 35 %",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.49,
+      "nearWorst": 10.55,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.111,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.2,
+        "nearWorst": 3.75,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.14,
+      "nearWorst": 14.89,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.101,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.04,
+        "nearWorst": 6.47,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.6,
+      "nearWorst": 17.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.074,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.5,
+        "nearWorst": 11.4,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.79,
+      "nearWorst": 17.52,
+      "backdropMedian": 0,
+      "backdropMax": 0.152,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.71,
+        "nearWorst": 13.23,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.006,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.4,
+        "nearWorst": 14.95,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site without its shade (rim of 2 px drawn twice and fade)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.49,
+      "nearWorst": 11.13,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.124,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 3.86,
+        "passes": false
+      }
+    },
+    {
+      "selector": ".hero__eyebrow",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.285,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.14,
+      "nearWorst": 14.89,
+      "backdropMedian": 0.002,
+      "backdropMax": 0.101,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.04,
+        "nearWorst": 6.47,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__tagline",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 18.65,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.6,
+      "nearWorst": 17.24,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.033,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.51,
+        "nearWorst": 13.93,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 17.81,
+      "nearWorst": 17.61,
+      "backdropMedian": 0,
+      "backdropMax": 0.064,
+      "passes": true,
+      "overWhite": {
+        "typical": 17.71,
+        "nearWorst": 14.97,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__lead a",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 16,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 15.4,
+      "nearWorst": 15.22,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.004,
+      "passes": true,
+      "overWhite": {
+        "typical": 15.4,
+        "nearWorst": 15.13,
+        "passes": true
+      }
+    },
+    {
+      "selector": ".hero__cue span",
+      "candidate": "The site as it is (rim of 2 px drawn twice and fade, shade 35 %)",
+      "screen": "390 × 844",
+      "quality": "low",
+      "fontSizePx": 11.52,
+      "required": 4.5,
+      "moments": 5,
+      "typical": 11.49,
+      "nearWorst": 11.29,
+      "backdropMedian": 0.001,
+      "backdropMax": 0.054,
+      "passes": true,
+      "overWhite": {
+        "typical": 11.47,
+        "nearWorst": 6.2,
+        "passes": true
+      }
+    }
+  ]
+}
