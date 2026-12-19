@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-19",
+  "mode": "builds",
+  "rounds": 4,
+  "variants": [
+    "before-9de095c",
+    "after-2e2437f"
+  ],
+  "situations": [
+    {
+      "name": "Firefox, headless, quality low",
+      "runs": [
+        {
+          "round": 0,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 119,
+            "medianMs": 33.3,
+            "p95Ms": 52.8,
+            "maxMs": 80.4
+          },
+          "platform": {
+            "frames": 34,
+            "medianMs": 116.7,
+            "p95Ms": 169.3,
+            "maxMs": 183.6
+          },
+          "scrolling": {
+            "frames": 19,
+            "medianMs": 200,
+            "p95Ms": 366.7,
+            "maxMs": 366.7
+          }
+        },
+        {
+          "round": 0,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 79,
+            "medianMs": 50,
+            "p95Ms": 84.8,
+            "maxMs": 99.8
+          },
+          "platform": {
+            "frames": 31,
+            "medianMs": 130,
+            "p95Ms": 164.2,
+            "maxMs": 186.8
+          },
+          "scrolling": {
+            "frames": 20,
+            "medianMs": 201.9,
+            "p95Ms": 350,
+            "maxMs": 350
+          }
+        },
+        {
+          "round": 1,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 71,
+            "medianMs": 65,
+            "p95Ms": 86.1,
+            "maxMs": 116.6
+          },
+          "platform": {
+            "frames": 32,
+            "medianMs": 133.2,
+            "p95Ms": 151.9,
+            "maxMs": 166.7
+          },
+          "scrolling": {
+            "frames": 17,
+            "medianMs": 218.5,
+            "p95Ms": 383.7,
+            "maxMs": 383.7
+          }
+        },
+        {
+          "round": 1,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 106,
+            "medianMs": 34.5,
+            "p95Ms": 54.2,
+            "maxMs": 67.2
+          },
+          "platform": {
+            "frames": 28,
+            "medianMs": 149.9,
+            "p95Ms": 185.9,
+            "maxMs": 187
+          },
+          "scrolling": {
+            "frames": 18,
+            "medianMs": 216.6,
+            "p95Ms": 419.1,
+            "maxMs": 419.1
+          }
+        },
+        {
+          "round": 2,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 119,
+            "medianMs": 33.3,
+            "p95Ms": 48.9,
+            "maxMs": 85.1
+          },
+          "platform": {
+            "frames": 31,
+            "medianMs": 118,
+            "p95Ms": 168.8,
+            "maxMs": 188.4
+          },
+          "scrolling": {
+            "frames": 21,
+            "medianMs": 135.2,
+            "p95Ms": 516,
+            "maxMs": 533.3
+          }
+        },
+        {
+          "round": 2,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 69,
+            "medianMs": 64.7,
+            "p95Ms": 83.7,
+            "maxMs": 114.3
+          },
+          "platform": {
+            "frames": 36,
+            "medianMs": 115.4,
+            "p95Ms": 135.4,
+            "maxMs": 135.6
+          },
+          "scrolling": {
+            "frames": 21,
+            "medianMs": 196.2,
+            "p95Ms": 366.7,
+            "maxMs": 420.3
+          }
+        },
+        {
+          "round": 3,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 72,
+            "medianMs": 53.3,
+            "p95Ms": 84.9,
+            "maxMs": 100.2
+          },
+          "platform": {
+            "frames": 39,
+            "medianMs": 101.2,
+            "p95Ms": 119.8,
+            "maxMs": 133.3
+          },
+          "scrolling": {
+            "frames": 21,
+            "medianMs": 183.4,
+            "p95Ms": 268,
+            "maxMs": 315.1
+          }
+        },
+        {
+          "round": 3,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 132,
+            "medianMs": 33.2,
+            "p95Ms": 50.1,
+            "maxMs": 53.8
+          },
+          "platform": {
+            "frames": 40,
+            "medianMs": 100,
+            "p95Ms": 150.8,
+            "maxMs": 153.2
+          },
+          "scrolling": {
+            "frames": 19,
+            "medianMs": 214.4,
+            "p95Ms": 430.2,
+            "maxMs": 430.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "WebKit, headless, quality low",
+      "runs": [
+        {
+          "round": 0,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 56,
+            "medianMs": 70,
+            "p95Ms": 82,
+            "maxMs": 84
+          },
+          "platform": {
+            "frames": 30,
+            "medianMs": 131,
+            "p95Ms": 186,
+            "maxMs": 189
+          },
+          "scrolling": {
+            "frames": 25,
+            "medianMs": 138,
+            "p95Ms": 234,
+            "maxMs": 255
+          }
+        },
+        {
+          "round": 0,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 39,
+            "medianMs": 98,
+            "p95Ms": 188,
+            "maxMs": 203
+          },
+          "platform": {
+            "frames": 33,
+            "medianMs": 121,
+            "p95Ms": 137,
+            "maxMs": 141
+          },
+          "scrolling": {
+            "frames": 22,
+            "medianMs": 197,
+            "p95Ms": 235,
+            "maxMs": 258
+          }
+        },
+        {
+          "round": 1,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 41,
+            "medianMs": 97,
+            "p95Ms": 105,
+            "maxMs": 113
+          },
+          "platform": {
+            "frames": 33,
+            "medianMs": 122,
+            "p95Ms": 132,
+            "maxMs": 139
+          },
+          "scrolling": {
+            "frames": 25,
+            "medianMs": 184,
+            "p95Ms": 215,
+            "maxMs": 221
+          }
+        },
+        {
+          "round": 1,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 70,
+            "medianMs": 60,
+            "p95Ms": 71,
+            "maxMs": 77
+          },
+          "platform": {
+            "frames": 37,
+            "medianMs": 107,
+            "p95Ms": 133,
+            "maxMs": 144
+          },
+          "scrolling": {
+            "frames": 26,
+            "medianMs": 171,
+            "p95Ms": 209,
+            "maxMs": 216
+          }
+        },
+        {
+          "round": 2,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 63,
+            "medianMs": 62,
+            "p95Ms": 73,
+            "maxMs": 79
+          },
+          "platform": {
+            "frames": 35,
+            "medianMs": 110,
+            "p95Ms": 140,
+            "maxMs": 142
+          },
+          "scrolling": {
+            "frames": 23,
+            "medianMs": 184,
+            "p95Ms": 242,
+            "maxMs": 253
+          }
+        },
+        {
+          "round": 2,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 40,
+            "medianMs": 99,
+            "p95Ms": 110,
+            "maxMs": 123
+          },
+          "platform": {
+            "frames": 32,
+            "medianMs": 121,
+            "p95Ms": 143,
+            "maxMs": 146
+          },
+          "scrolling": {
+            "frames": 22,
+            "medianMs": 182,
+            "p95Ms": 242,
+            "maxMs": 247
+          }
+        },
+        {
+          "round": 3,
+          "variant": "after-2e2437f",
+          "willChange": "transform",
+          "hero": {
+            "frames": 37,
+            "medianMs": 107,
+            "p95Ms": 131,
+            "maxMs": 132
+          },
+          "platform": {
+            "frames": 28,
+            "medianMs": 144,
+            "p95Ms": 167,
+            "maxMs": 168
+          },
+          "scrolling": {
+            "frames": 20,
+            "medianMs": 183,
+            "p95Ms": 352,
+            "maxMs": 352
+          }
+        },
+        {
+          "round": 3,
+          "variant": "before-9de095c",
+          "willChange": "transform",
+          "hero": {
+            "frames": 23,
+            "medianMs": 164,
+            "p95Ms": 230,
+            "maxMs": 413
+          },
+          "platform": {
+            "frames": 29,
+            "medianMs": 139,
+            "p95Ms": 151,
+            "maxMs": 157
+          },
+          "scrolling": {
+            "frames": 21,
+            "medianMs": 203,
+            "p95Ms": 246,
+            "maxMs": 258
+          }
+        }
+      ]
+    }
+  ]
+}

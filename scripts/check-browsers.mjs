@@ -7,8 +7,11 @@
 // with its backdrop drawn, each platform flying as one piece (its thrusters
 // staying under its deck), the hologram viewer working from the keyboard, no
 // sideways scrolling on a phone-sized screen, and how long frames take.
-// In Chromium it also runs the axe-core accessibility rules and saves the
-// accessibility tree (what a screen reader is given) for reading.
+// In Chromium it also runs the axe-core accessibility rules, saves the
+// accessibility tree (what a screen reader is given) for reading, and measures
+// from photos how well each kind of text stands out from what is drawn around
+// it (scripts/contrast.mjs): the text on the platforms and in the viewer once,
+// the text over the open scene at five screen sizes and five moments each.
 // Sources: https://playwright.dev/docs/api/class-playwright
 //          https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright
 //
@@ -35,6 +38,7 @@ import { chromium, firefox, webkit, devices } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import sharp from 'sharp';
 import { DEV_SITE, flyPlatforms, frameTimes, graphicsHardware, openSite } from './browser-helpers.mjs';
+import { FOOTER_TEXT, HERO_TEXT, SCREENS, contrastRow, measureAtMoments, measureContrast, setPaused } from './contrast-photos.mjs';
 
 const args = process.argv.slice(2);
 /** --headed opens real browser windows, which use the machine's graphics hardware. */
@@ -245,77 +249,43 @@ async function checkPhone(name, browser) {
   return result;
 }
 
-/** WCAG relative luminance of an sRGB colour [r, g, b] (0..255). Source: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html */
-function luminance([r, g, b]) {
-  const linear = (channel) => {
-    const c = channel / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
-}
-
 /**
- * Contrast of the text of the first visible element matching each selector,
- * against what is really drawn behind its letters. The element is photographed
- * twice, with its text and with the text made transparent. The pixels that
- * differ are the letters; the second photo shows what lies behind each of
- * them. Reported: the contrast for the typical letter pixel (median) and a
- * near-worst one (the 5 % with the least contrast), because the background is
- * a gradient over a scene, not one colour.
- * @param {import('playwright').Page} page
- * @param {string[]} selectors
+ * Contrast of the text that floats over the open scene (hero, pause button,
+ * footer), on a page of its own per screen size.
+ *
+ * Why apart from the rest: what is behind this text is the scene itself, so
+ * the numbers mean something only if the scene is the one a visitor sees.
+ *   - The highest quality tier is pinned (`?quality=high`): it adds the glow,
+ *     which makes the backdrop brighter. The phone size gets the tier a phone
+ *     gets. Without the pin a headless browser, drawing in software, is moved
+ *     down to the lowest tier within seconds.
+ *   - The hero is measured on a page that has not been scrolled, and the
+ *     footer after a jump made with `behavior: 'instant'`. The page sets
+ *     `scroll-behavior: smooth`, so a plain scrollTo() only starts a glide and
+ *     a fixed wait may end anywhere along it.
+ *   - Each row records how bright the backdrop was, so an empty one shows.
+ * @param {import('playwright').Browser} browser
  */
-async function measureContrast(page, selectors) {
+async function measureOverScene(browser) {
   const rows = [];
-  /** Raw RGB pixels of the element as it is on screen. */
-  const photograph = async (target) => (await sharp(await target.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true })).data;
-  for (const selector of selectors) {
-    const target = page.locator(selector).first();
-    if (!(await target.count()) || !(await target.isVisible())) {
-      rows.push({ selector, missing: true });
-      continue;
-    }
-    await target.scrollIntoViewIfNeeded();
-    const withText = await photograph(target);
-    const style = await target.evaluate((element) => {
-      const computed = getComputedStyle(element);
-      // The colour the text is painted in, as numbers (a canvas converts any CSS colour).
-      const context = document.createElement('canvas').getContext('2d');
-      context.fillStyle = computed.color;
-      context.fillRect(0, 0, 1, 1);
-      const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
-      // Children with a colour of their own (a badge, a link) keep it and are left out.
-      // No transition, or the second photo would catch the text half faded.
-      element.style.setProperty('transition', 'none', 'important');
-      element.style.setProperty('color', 'transparent', 'important');
-      return { color: [r, g, b], fontSizePx: parseFloat(computed.fontSize), fontWeight: Number(computed.fontWeight) };
-    });
-    const withoutText = await photograph(target);
-    await target.evaluate((element) => {
-      element.style.removeProperty('color');
-      element.style.removeProperty('transition');
-    });
-
-    const text = luminance(style.color);
-    const ratios = [];
-    for (let i = 0; i < withoutText.length; i += 3) {
-      // A letter pixel: clearly different between the two photos.
-      const difference = Math.abs(withText[i] - withoutText[i]) + Math.abs(withText[i + 1] - withoutText[i + 1]) + Math.abs(withText[i + 2] - withoutText[i + 2]);
-      if (difference < 48) continue;
-      const background = luminance([withoutText[i], withoutText[i + 1], withoutText[i + 2]]);
-      ratios.push((Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05));
-    }
-    if (ratios.length < 20) {
-      rows.push({ selector, missing: true }); // no letters found (nothing changed between the photos)
-      continue;
-    }
-    ratios.sort((a, b) => a - b);
-    // WCAG AA: 4.5:1, or 3:1 for large text (24 px, or 18.66 px bold).
-    const large = style.fontSizePx >= 24 || (style.fontSizePx >= 18.66 && style.fontWeight >= 700);
-    const required = large ? 3 : 4.5;
-    const typical = +ratios[Math.floor(ratios.length / 2)].toFixed(2);
-    const nearWorst = +ratios[Math.floor(ratios.length * 0.05)].toFixed(2);
-    rows.push({ selector, fontSizePx: style.fontSizePx, required, typical, nearWorst, passes: nearWorst >= required });
+  for (const [width, height] of SCREENS) {
+    const quality = width < 600 ? 'low' : 'high';
+    const where = { screen: `${width} × ${height}`, quality };
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    await openSite(page, `${SITE}?quality=${quality}`);
+    await page.waitForFunction(() => window.scrollY === 0 && window.__lab.scroll.progress === 0);
+    rows.push(...(await measureAtMoments(page, HERO_TEXT, where)));
+    await saveShot(page, `hero-${width}x${height}`);
+    // Source: https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    // The camera has arrived when the eased flight progress equals the one of the scroll position.
+    await page.waitForFunction(() => window.__lab.scroll.target > 1 && window.__lab.scroll.progress === window.__lab.scroll.target);
+    await page.waitForTimeout(1500);
+    rows.push(...(await measureAtMoments(page, FOOTER_TEXT, where)));
+    await saveShot(page, `footer-${width}x${height}`);
+    await context.close();
+    console.log(`contrast over the scene measured at ${where.screen}`);
   }
   return rows;
 }
@@ -337,31 +307,32 @@ async function checkAccessibility(browser) {
   await visitPlatforms(page); // so every platform has arrived and is audited as shown
   result.allPlatformsShown = await audit();
   // axe cannot judge contrast over gradients and canvases, so it is measured from pixels.
-  // Motion is paused for this, so the scene behind the text holds still.
-  await page.locator('.hud__pause').click();
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // Motion is paused for this, so what is behind the text holds still. The
+  // jump to the platform is instant: the page's smooth scrolling would still
+  // be gliding when the photos are taken.
+  const screen = '1440 × 900';
+  /** Rows for texts measured once, where the page is now. */
+  const rowsFor = async (selectors) => (await measureContrast(page, selectors)).map((measured, i) => contrastRow(selectors[i], [measured], { screen }));
+  await page.evaluate(() => document.querySelectorAll('.platform')[2].scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(1500);
-  const heroText = await measureContrast(page, ['.hero__eyebrow', '.hero__tagline', '.hero__lead', '.hero__lead a', '.hero__cue', '.hud__pause span']);
-  await page.evaluate(() => document.querySelectorAll('.platform')[2].scrollIntoView({ block: 'center' }));
-  await page.waitForTimeout(1500);
-  const platformText = await measureContrast(page, [
+  await setPaused(page, true);
+  const platformText = await rowsFor([
     '.platform.is-focus .platform__label', '.platform.is-focus .platform__label > :first-child', '.platform.is-focus .platform__title a', '.platform.is-focus .platform__text p',
     '.platform.is-focus .platform__more-label a', '.platform.is-focus [data-readme-text] p',
     '.platform.is-focus .btn', '.platform.is-focus .btn--holo', '.ringmap__count', '.ringmap__count b',
   ]);
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await page.waitForTimeout(1500);
-  const footerText = await measureContrast(page, ['.footer__name', '.footer__links a', '.footer__note']);
   await page.evaluate(() => window.__lab.lightbox.open(1));
   await page.waitForTimeout(1500);
   result.viewerOpen = await audit();
-  const viewerText = await measureContrast(page, ['#holo-title', '.holo__text', '.holo__source', '.holo__count', '.holo__close', '.holo__step']);
-  result.contrast = [...heroText, ...platformText, ...footerText, ...viewerText];
+  const viewerText = await rowsFor(['#holo-title', '.holo__text', '.holo__source', '.holo__count', '.holo__close', '.holo__step']);
+  result.contrast = [...platformText, ...viewerText];
   await page.evaluate(() => window.__lab.lightbox.close());
-  await page.locator('.hud__pause').click();
+  await setPaused(page, false);
   // The accessibility tree as text: roles and names in reading order.
   writeFileSync(`${RESULTS}aria-snapshot.yml`, `${await page.locator('body').ariaSnapshot()}\n`);
   await context.close();
+  // The text over the open scene (hero, pause button, footer), on pages of its own.
+  result.sceneContrast = await measureOverScene(browser);
   return result;
 }
 

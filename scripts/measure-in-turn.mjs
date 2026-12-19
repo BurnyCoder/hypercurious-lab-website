@@ -20,9 +20,13 @@
 //           Source: https://playwright.dev/docs/api/class-route#route-fulfill
 // A round measures both variants, and each round swaps which goes first. The
 // situations are the slow ones of measure-slow-devices.mjs: a phone-sized page
-// with the processor slowed down, and software rendering.
+// with the processor slowed down, and software rendering. Those are Chromium.
+// Two more are Firefox and WebKit without a window: there a change to the
+// page's styles can cost frames that Chromium does not show (the dark rim
+// around the hero's text did, see reports/reviews/2026-12-19-hero-legibility.md).
+// Source for the three engines: https://playwright.dev/docs/api/class-browsertype
 //
-// What it does not measure: a real phone, and memory.
+// What it does not measure: a real phone, Safari on Apple hardware, and memory.
 //
 // Usage:
 //   npm run measure:platform-layer            (needs `npm run dev` in another terminal)
@@ -32,12 +36,16 @@
 //       npm run build
 //       npm run measure:builds -- before=../before/dist after=dist
 //   A number as a further argument sets the rounds (default 3).
-// Opens visible browser windows for about ten minutes. Writes
+//   `as=<name>` keeps a comparison of builds under a name of its own
+//   (results/build-comparison-<name>.json), so the last one stays.
+//   `only=<text>` measures only the situations whose name contains the text.
+// Takes about a quarter of an hour, the first ten minutes with visible browser
+// windows. Writes
 // results/platform-layer.json or results/build-comparison.json.
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, devices } from 'playwright';
+import { chromium, devices, firefox, webkit } from 'playwright';
 import { BASE } from '../vite.config.js';
 import { DEV_SITE, openSite, standardFrameTimes } from './browser-helpers.mjs';
 
@@ -51,17 +59,26 @@ const desktop = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
 /** The two variants. `css`: a style added after loading; `folder`: a built copy to serve instead of the dev server. */
 const VARIANTS =
   mode === 'builds'
-    ? rest.filter((arg) => arg.includes('=')).map((arg) => ({ label: arg.slice(0, arg.indexOf('=')), folder: resolve(arg.slice(arg.indexOf('=') + 1)) }))
+    ? rest.filter((arg) => arg.includes('=') && !/^(as|only)=/.test(arg)).map((arg) => ({ label: arg.slice(0, arg.indexOf('=')), folder: resolve(arg.slice(arg.indexOf('=') + 1)) }))
     : // `auto` is the initial value of will-change, so this takes the layer away again.
       [{ label: 'no layer', css: '.js .platform.is-near { will-change: auto; }' }, { label: 'layer' }];
 
-/** The situations measured. `window`: a visible window on integrated graphics; otherwise headless, drawn in software. */
+const ENGINES = { chromium, firefox, webkit };
+/** Only the situations whose name contains this text (`only=<text>`); all of them without it. */
+const ONLY = rest.find((arg) => arg.startsWith('only='))?.slice(5).toLowerCase() ?? '';
+/**
+ * The situations measured. `window`: a visible window on integrated graphics; otherwise headless.
+ * Headless Chromium draws the 3D scene in software. The quality tier is pinned
+ * in the headless situations, so both variants draw the same scene.
+ */
 const SITUATIONS = [
-  { name: 'Phone-sized page, processor 4× slower', window: true, context: { ...devices['Pixel 7'] }, quality: null, cpuSlowdown: 4 },
-  { name: 'Phone-sized page, processor 6× slower', window: true, context: { ...devices['Pixel 7'] }, quality: null, cpuSlowdown: 6 },
-  { name: 'Software rendering, quality medium', window: false, context: desktop, quality: 'medium', cpuSlowdown: 1 },
-  { name: 'Software rendering, quality low', window: false, context: desktop, quality: 'low', cpuSlowdown: 1 },
-];
+  { name: 'Phone-sized page, processor 4× slower', engine: 'chromium', window: true, context: { ...devices['Pixel 7'] }, quality: null, cpuSlowdown: 4 },
+  { name: 'Phone-sized page, processor 6× slower', engine: 'chromium', window: true, context: { ...devices['Pixel 7'] }, quality: null, cpuSlowdown: 6 },
+  { name: 'Software rendering, quality medium', engine: 'chromium', window: false, context: desktop, quality: 'medium', cpuSlowdown: 1 },
+  { name: 'Software rendering, quality low', engine: 'chromium', window: false, context: desktop, quality: 'low', cpuSlowdown: 1 },
+  { name: 'Firefox, headless, quality low', engine: 'firefox', window: false, context: desktop, quality: 'low', cpuSlowdown: 1 },
+  { name: 'WebKit, headless, quality low', engine: 'webkit', window: false, context: desktop, quality: 'low', cpuSlowdown: 1 },
+].filter((situation) => situation.name.toLowerCase().includes(ONLY));
 
 /** Answer every request for the site from a folder holding a built copy of it. */
 function serveFolder(context, folder) {
@@ -96,16 +113,18 @@ async function measure(browser, situation, variant) {
 }
 
 async function main() {
-  if (!['layer', 'builds'].includes(mode) || VARIANTS.length !== 2 || VARIANTS.some((v) => v.folder && !existsSync(join(v.folder, 'index.html')))) {
-    console.error('Usage: measure-in-turn.mjs layer [rounds]\n       measure-in-turn.mjs builds <label>=<folder with index.html> <label>=<folder with index.html> [rounds]');
+  if (!['layer', 'builds'].includes(mode) || VARIANTS.length !== 2 || !SITUATIONS.length || VARIANTS.some((v) => v.folder && !existsSync(join(v.folder, 'index.html')))) {
+    console.error('Usage: measure-in-turn.mjs layer [rounds] [only=<part of a situation\'s name>]\n       measure-in-turn.mjs builds <label>=<folder with index.html> <label>=<folder with index.html> [rounds] [as=<name>] [only=<part of a situation\'s name>]');
     process.exit(1);
   }
   mkdirSync(RESULTS, { recursive: true });
   const report = { date: new Date().toISOString().slice(0, 10), mode, rounds: ROUNDS, variants: VARIANTS.map((v) => v.label), situations: [] };
-  for (const window of [true, false]) {
-    // --force_low_power_gpu: the integrated graphics, as in measure-slow-devices.mjs.
-    const browser = await chromium.launch(window ? { headless: false, args: ['--force_low_power_gpu'] } : {});
-    for (const situation of SITUATIONS.filter((s) => s.window === window)) {
+  // One browser per engine and kind of window, in the order of the situations.
+  const launches = [...new Set(SITUATIONS.map((s) => JSON.stringify([s.engine, s.window])))].map((pair) => JSON.parse(pair));
+  for (const [engine, window] of launches) {
+    // --force_low_power_gpu: the integrated graphics, as in measure-slow-devices.mjs (the windows are Chromium's).
+    const browser = await ENGINES[engine].launch(window ? { headless: false, args: ['--force_low_power_gpu'] } : {});
+    for (const situation of SITUATIONS.filter((s) => s.engine === engine && s.window === window)) {
       const runs = [];
       for (let round = 0; round < ROUNDS; round += 1) {
         for (const variant of round % 2 ? [...VARIANTS].reverse() : VARIANTS) runs.push({ round, ...(await measure(browser, situation, variant)) });
@@ -115,7 +134,8 @@ async function main() {
     }
     await browser.close();
   }
-  const file = mode === 'builds' ? 'build-comparison.json' : 'platform-layer.json';
+  const name = rest.find((arg) => arg.startsWith('as='))?.slice(3);
+  const file = mode === 'builds' ? `build-comparison${name ? `-${name}` : ''}.json` : 'platform-layer.json';
   writeFileSync(`${RESULTS}${file}`, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`wrote results/${file}`);
 }

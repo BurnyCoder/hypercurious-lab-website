@@ -18,6 +18,35 @@
   --ink-soft: #c2bcec; /* secondary text */
   --ink-dim: #8f89c2; /* labels */
 
+  /* Protection for text that floats on the open scene (hero, footer links): a
+     dark rim around the letters that fades out into a halo, so a letter is read
+     against the rim and not against whatever the scene draws there. W3C
+     technique G18 names both for text over a picture: "a thin black outline (at
+     least one pixel wide) around the letter", and "a halo around the text".
+     Source: https://www.w3.org/WAI/WCAG22/Techniques/general/G18
+
+     --rim is the text's own shadow, unblurred, moved two pixels in each of
+     sixteen directions: the copies add up to an outline two pixels wide. With
+     only four or eight directions an outline wider than one pixel shows gaps.
+     Source: https://css-tricks.com/adding-stroke-to-web-text/
+     (text-shadow, not -webkit-text-stroke: a stroke is drawn half inside the
+     letter and needs paint-order to stay behind it, which browsers from before
+     March 2024 do not apply to HTML text.
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/paint-order)
+
+     --halo draws the rim twice, then three blurred shadows that let it fade.
+     Twice, because the edge of a letter is drawn with half-covered pixels, so
+     one copy leaves the outer pixels of the rim half see-through; drawn once,
+     the smallest text stays under the contrast minimum over a white backdrop
+     (the comparison is in results/README.md, from `npm run compare:text-protection`).
+     Syntax: https://developer.mozilla.org/en-US/docs/Web/CSS/text-shadow */
+  --rim:
+    2px 0 0 var(--void), -2px 0 0 var(--void), 0 2px 0 var(--void), 0 -2px 0 var(--void),
+    2px 2px 0 var(--void), -2px 2px 0 var(--void), 2px -2px 0 var(--void), -2px -2px 0 var(--void),
+    2px 1px 0 var(--void), 2px -1px 0 var(--void), -2px 1px 0 var(--void), -2px -1px 0 var(--void),
+    1px 2px 0 var(--void), -1px 2px 0 var(--void), 1px -2px 0 var(--void), -1px -2px 0 var(--void);
+  --halo: var(--rim), var(--rim), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7);
+
   /* Fixed accents used outside platforms (hero, HUD) */
   --cyan: #5ef2ff;
   --magenta: #ff5fd2;

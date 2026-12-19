@@ -206,6 +206,10 @@ a {
 .footer__links a {
   color: var(--cyan);
   text-underline-offset: 0.25em;
+  /* The links float over the open scene like the hero's lines, and measured
+     under the contrast minimum where the collider's ring passes behind them
+     (results/README.md). The halo is the one the hero uses, see tokens.css. */
+  text-shadow: var(--halo);
 }
 .footer__note {
   /* The footer floats over the open scene, where the galaxy can be bright
