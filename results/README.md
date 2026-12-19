@@ -61,53 +61,53 @@ axe cannot judge text over gradients and a moving scene, so each text is photogr
 
 The hero, the pause button and the footer have the 3D scene itself behind them. Each is measured on a page of its own per screen size, on the highest quality tier (it adds the glow, so the backdrop is at its brightest; the phone size on the lowest tier, which a phone gets), at five moments of the moving scene. "Near-worst" is that of the worst moment, and a text passes only if it passes at every moment. "Over white" is the near-worst contrast with the scene replaced by pure white, the brightest it could ever be.
 
-24 of 43 measured texts pass. Failing: `.hero__tagline` at 1894 × 900, `.hero__lead` at 1894 × 900, `.hero__lead a` at 1894 × 900, `.hero__cue` at 1894 × 900, `.footer__links a` at 1894 × 900, `.hero__tagline` at 1440 × 900, `.hero__lead` at 1440 × 900, `.hero__lead a` at 1440 × 900, `.hero__cue` at 1440 × 900, `.footer__links a` at 1440 × 900, `.hero__lead` at 1280 × 720, `.hero__cue` at 1280 × 720, `.hero__tagline` at 820 × 1180, `.hero__lead` at 820 × 1180, `.hero__lead a` at 820 × 1180, `.hero__cue` at 820 × 1180, `.hero__eyebrow` at 390 × 844, `.hero__tagline` at 390 × 844, `.hero__cue` at 390 × 844.
+25 of 43 measured texts pass. Failing: `.hero__tagline` at 1894 × 900, `.hero__lead` at 1894 × 900, `.hero__lead a` at 1894 × 900, `.hero__cue span` at 1894 × 900, `.footer__links a` at 1894 × 900, `.hero__lead` at 1440 × 900, `.hero__lead a` at 1440 × 900, `.hero__cue span` at 1440 × 900, `.footer__links a` at 1440 × 900, `.hero__lead` at 1280 × 720, `.hero__cue span` at 1280 × 720, `.hero__tagline` at 820 × 1180, `.hero__lead` at 820 × 1180, `.hero__lead a` at 820 × 1180, `.hero__cue span` at 820 × 1180, `.hero__eyebrow` at 390 × 844, `.hero__tagline` at 390 × 844, `.hero__cue span` at 390 × 844.
 
-The "before" columns are the same measurement on 2026-12-18, before the text over the hero got a dark halo and a shade behind it (`scene-contrast-before.json`): 24 of 43 measured texts passed then.
+The "before" columns are the same measurement on 2026-12-18, before the text over the hero got a dark halo and a shade behind it (`scene-contrast-before.json`): 25 of 43 measured texts passed then.
 
 | Text (CSS selector) | Screen | Quality tier | Size | Required | Typical | Near-worst | Passes | Backdrop: median, brightest | Over white | Near-worst before | Over white before |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `.hero__eyebrow` | 1894 × 900 | high | 14.4 px | 4.5:1 | 9.45:1 | 8.33:1 | yes | 0.033, 0.321 | 1.32:1 (fails) | 8.33:1 (passes) | 1.32:1 (fails) |
-| `.hero__tagline` | 1894 × 900 | high | 32 px | 3:1 | 6.85:1 | 1.15:1 | NO | 0.081, 1 | 1.15:1 (fails) | 1.15:1 (fails) | 1.15:1 (fails) |
-| `.hero__lead` | 1894 × 900 | high | 20 px | 4.5:1 | 4.95:1 | 1.57:1 | NO | 0.068, 0.932 | 1.8:1 (fails) | 1.57:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 1894 × 900 | high | 20 px | 4.5:1 | 6.85:1 | 3.65:1 | NO | 0.064, 0.564 | 1.34:1 (fails) | 3.65:1 (fails) | 1.34:1 (fails) |
-| `.hero__cue` | 1894 × 900 | high | 11.52 px | 4.5:1 | 3.8:1 | 1.71:1 | NO | 0.036, 0.403 | 3.22:1 (fails) | 1.71:1 (fails) | 3.22:1 (fails) |
-| `.hud__pause span` | 1894 × 900 | high | 10.88 px | 4.5:1 | 10.3:1 | 10.22:1 | yes | 0.007, 0.007 | 3.07:1 (fails) | 10.22:1 (passes) | 3.07:1 (fails) |
-| `.footer__name` | 1894 × 900 | high | 32 px | 3:1 | 11.92:1 | 8.56:1 | yes | 0.025, 0.296 | 1.17:1 (fails) | 8.56:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 1894 × 900 | high | 14.4 px | 4.5:1 | 10.07:1 | 3.97:1 | NO | 0.028, 1 | 1.34:1 (fails) | 3.97:1 (fails) | 1.34:1 (fails) |
-| `.footer__note` | 1894 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.5:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.5:1 (passes) | 6.22:1 (passes) |
+| `.hero__eyebrow` | 1894 × 900 | high | 14.4 px | 4.5:1 | 9.48:1 | 8.34:1 | yes | 0.032, 0.321 | 1.32:1 (fails) | 8.34:1 (passes) | 1.32:1 (fails) |
+| `.hero__tagline` | 1894 × 900 | high | 32 px | 3:1 | 6.83:1 | 1.16:1 | NO | 0.082, 1 | 1.16:1 (fails) | 1.16:1 (fails) | 1.16:1 (fails) |
+| `.hero__lead` | 1894 × 900 | high | 20 px | 4.5:1 | 4.94:1 | 1.52:1 | NO | 0.068, 0.885 | 1.8:1 (fails) | 1.52:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 1894 × 900 | high | 20 px | 4.5:1 | 6.88:1 | 3.46:1 | NO | 0.063, 0.705 | 1.34:1 (fails) | 3.46:1 (fails) | 1.34:1 (fails) |
+| `.hero__cue span` | 1894 × 900 | high | 11.52 px | 4.5:1 | 3.78:1 | 1.62:1 | NO | 0.036, 0.459 | 3.22:1 (fails) | 1.62:1 (fails) | 3.22:1 (fails) |
+| `.hud__pause span` | 1894 × 900 | high | 10.88 px | 4.5:1 | 10.37:1 | 10.22:1 | yes | 0.006, 0.007 | 3.07:1 (fails) | 10.22:1 (passes) | 3.07:1 (fails) |
+| `.footer__name` | 1894 × 900 | high | 32 px | 3:1 | 11.83:1 | 8.71:1 | yes | 0.026, 0.296 | 1.17:1 (fails) | 8.71:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 1894 × 900 | high | 14.4 px | 4.5:1 | 10.08:1 | 3.83:1 | NO | 0.027, 0.862 | 1.34:1 (fails) | 3.83:1 (fails) | 1.34:1 (fails) |
+| `.footer__note` | 1894 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.6:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.6:1 (passes) | 6.22:1 (passes) |
 | `.hero__eyebrow` | 1440 × 900 | high | 14.4 px | 4.5:1 | 10.53:1 | 10.35:1 | yes | 0.024, 0.445 | 1.34:1 (fails) | 10.35:1 (passes) | 1.34:1 (fails) |
-| `.hero__tagline` | 1440 × 900 | high | 32 px | 3:1 | 8.39:1 | 2.93:1 | NO | 0.057, 0.794 | 1.16:1 (fails) | 2.93:1 (fails) | 1.16:1 (fails) |
-| `.hero__lead` | 1440 × 900 | high | 20 px | 4.5:1 | 6.78:1 | 3.27:1 | NO | 0.036, 0.552 | 1.8:1 (fails) | 3.27:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 1440 × 900 | high | 20 px | 4.5:1 | 8.94:1 | 4.09:1 | NO | 0.037, 0.53 | 1.34:1 (fails) | 4.09:1 (fails) | 1.34:1 (fails) |
-| `.hero__cue` | 1440 × 900 | high | 11.52 px | 4.5:1 | 4.19:1 | 3.16:1 | NO | 0.028, 0.37 | 3.22:1 (fails) | 3.16:1 (fails) | 3.22:1 (fails) |
-| `.hud__pause span` | 1440 × 900 | high | 10.88 px | 4.5:1 | 10.22:1 | 10.01:1 | yes | 0.007, 0.009 | 3.07:1 (fails) | 10.01:1 (passes) | 3.07:1 (fails) |
-| `.footer__name` | 1440 × 900 | high | 32 px | 3:1 | 11.8:1 | 7.74:1 | yes | 0.026, 0.296 | 1.17:1 (fails) | 7.74:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 1440 × 900 | high | 14.4 px | 4.5:1 | 9.73:1 | 4.36:1 | NO | 0.03, 0.873 | 1.34:1 (fails) | 4.36:1 (fails) | 1.34:1 (fails) |
-| `.footer__note` | 1440 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.6:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.6:1 (passes) | 6.22:1 (passes) |
-| `.hero__eyebrow` | 1280 × 720 | high | 14.4 px | 4.5:1 | 10.02:1 | 9.64:1 | yes | 0.028, 0.593 | 1.33:1 (fails) | 9.64:1 (passes) | 1.33:1 (fails) |
-| `.hero__tagline` | 1280 × 720 | high | 32 px | 3:1 | 9.17:1 | 3.74:1 | yes | 0.048, 0.667 | 1.14:1 (fails) | 3.74:1 (passes) | 1.14:1 (fails) |
-| `.hero__lead` | 1280 × 720 | high | 19.52 px | 4.5:1 | 6.59:1 | 3.09:1 | NO | 0.039, 0.477 | 1.8:1 (fails) | 3.09:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 1280 × 720 | high | 19.52 px | 4.5:1 | 8.99:1 | 6.68:1 | yes | 0.037, 0.444 | 1.34:1 (fails) | 6.68:1 (passes) | 1.34:1 (fails) |
-| `.hero__cue` | 1280 × 720 | high | 11.52 px | 4.5:1 | 3.98:1 | 2.04:1 | NO | 0.032, 0.326 | 3.22:1 (fails) | 2.04:1 (fails) | 3.22:1 (fails) |
-| `.hud__pause span` | 1280 × 720 | high | 10.88 px | 4.5:1 | 10.15:1 | 9.8:1 | yes | 0.008, 0.011 | 3.07:1 (fails) | 9.8:1 (passes) | 3.07:1 (fails) |
-| `.footer__name` | 1280 × 720 | high | 32 px | 3:1 | 10.91:1 | 6.46:1 | yes | 0.032, 0.717 | 1.17:1 (fails) | 6.46:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 1280 × 720 | high | 14.4 px | 4.5:1 | 9.52:1 | 5.27:1 | yes | 0.032, 0.799 | 1.34:1 (fails) | 5.27:1 (passes) | 1.34:1 (fails) |
-| `.footer__note` | 1280 × 720 | high | 13.6 px | 4.5:1 | 10.68:1 | 7.92:1 | yes | 0.005, 0.044 | 6.22:1 (passes) | 7.92:1 (passes) | 6.22:1 (passes) |
-| `.hero__eyebrow` | 820 × 1180 | high | 12.79 px | 4.5:1 | 9.96:1 | 9.13:1 | yes | 0.028, 0.038 | 1.32:1 (fails) | 9.13:1 (passes) | 1.32:1 (fails) |
-| `.hero__tagline` | 820 × 1180 | high | 25.1 px | 3:1 | 6.87:1 | 1.14:1 | NO | 0.081, 1 | 1.15:1 (fails) | 1.14:1 (fails) | 1.15:1 (fails) |
-| `.hero__lead` | 820 × 1180 | high | 17.68 px | 4.5:1 | 5.74:1 | 2.08:1 | NO | 0.052, 0.563 | 1.8:1 (fails) | 2.08:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 820 × 1180 | high | 17.68 px | 4.5:1 | 7.34:1 | 3.91:1 | NO | 0.056, 0.425 | 1.34:1 (fails) | 3.91:1 (fails) | 1.34:1 (fails) |
-| `.hero__cue` | 820 × 1180 | high | 11.52 px | 4.5:1 | 3.95:1 | 2.34:1 | NO | 0.033, 0.465 | 3.22:1 (fails) | 2.34:1 (fails) | 3.22:1 (fails) |
+| `.hero__tagline` | 1440 × 900 | high | 32 px | 3:1 | 8.27:1 | 3.09:1 | yes | 0.059, 0.764 | 1.15:1 (fails) | 3.09:1 (passes) | 1.15:1 (fails) |
+| `.hero__lead` | 1440 × 900 | high | 20 px | 4.5:1 | 6.78:1 | 3.51:1 | NO | 0.036, 0.455 | 1.8:1 (fails) | 3.51:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 1440 × 900 | high | 20 px | 4.5:1 | 8.94:1 | 4.14:1 | NO | 0.037, 0.517 | 1.34:1 (fails) | 4.14:1 (fails) | 1.34:1 (fails) |
+| `.hero__cue span` | 1440 × 900 | high | 11.52 px | 4.5:1 | 4.19:1 | 4.13:1 | NO | 0.028, 0.135 | 3.22:1 (fails) | 4.13:1 (fails) | 3.22:1 (fails) |
+| `.hud__pause span` | 1440 × 900 | high | 10.88 px | 4.5:1 | 10.22:1 | 10.07:1 | yes | 0.007, 0.009 | 3.07:1 (fails) | 10.07:1 (passes) | 3.07:1 (fails) |
+| `.footer__name` | 1440 × 900 | high | 32 px | 3:1 | 11.88:1 | 7.73:1 | yes | 0.026, 0.296 | 1.17:1 (fails) | 7.73:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 1440 × 900 | high | 14.4 px | 4.5:1 | 9.73:1 | 4.12:1 | NO | 0.03, 0.929 | 1.34:1 (fails) | 4.12:1 (fails) | 1.34:1 (fails) |
+| `.footer__note` | 1440 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.75:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.75:1 (passes) | 6.22:1 (passes) |
+| `.hero__eyebrow` | 1280 × 720 | high | 14.4 px | 4.5:1 | 10.02:1 | 9.65:1 | yes | 0.028, 0.593 | 1.33:1 (fails) | 9.65:1 (passes) | 1.33:1 (fails) |
+| `.hero__tagline` | 1280 × 720 | high | 32 px | 3:1 | 9.18:1 | 3.87:1 | yes | 0.048, 0.679 | 1.15:1 (fails) | 3.87:1 (passes) | 1.15:1 (fails) |
+| `.hero__lead` | 1280 × 720 | high | 19.52 px | 4.5:1 | 6.59:1 | 3.09:1 | NO | 0.039, 0.476 | 1.8:1 (fails) | 3.09:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 1280 × 720 | high | 19.52 px | 4.5:1 | 8.96:1 | 6.92:1 | yes | 0.037, 0.421 | 1.34:1 (fails) | 6.92:1 (passes) | 1.34:1 (fails) |
+| `.hero__cue span` | 1280 × 720 | high | 11.52 px | 4.5:1 | 3.98:1 | 2.02:1 | NO | 0.032, 0.384 | 3.22:1 (fails) | 2.02:1 (fails) | 3.22:1 (fails) |
+| `.hud__pause span` | 1280 × 720 | high | 10.88 px | 4.5:1 | 10.13:1 | 9.8:1 | yes | 0.008, 0.01 | 3.07:1 (fails) | 9.8:1 (passes) | 3.07:1 (fails) |
+| `.footer__name` | 1280 × 720 | high | 32 px | 3:1 | 10.91:1 | 6.6:1 | yes | 0.032, 0.724 | 1.17:1 (fails) | 6.6:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 1280 × 720 | high | 14.4 px | 4.5:1 | 9.5:1 | 5.21:1 | yes | 0.032, 0.848 | 1.34:1 (fails) | 5.21:1 (passes) | 1.34:1 (fails) |
+| `.footer__note` | 1280 × 720 | high | 13.6 px | 4.5:1 | 10.68:1 | 7.95:1 | yes | 0.005, 0.044 | 6.22:1 (passes) | 7.95:1 (passes) | 6.22:1 (passes) |
+| `.hero__eyebrow` | 820 × 1180 | high | 12.79 px | 4.5:1 | 9.96:1 | 9.1:1 | yes | 0.028, 0.039 | 1.32:1 (fails) | 9.1:1 (passes) | 1.32:1 (fails) |
+| `.hero__tagline` | 820 × 1180 | high | 25.1 px | 3:1 | 6.86:1 | 1.14:1 | NO | 0.081, 1 | 1.15:1 (fails) | 1.14:1 (fails) | 1.15:1 (fails) |
+| `.hero__lead` | 820 × 1180 | high | 17.68 px | 4.5:1 | 5.85:1 | 2.11:1 | NO | 0.05, 0.638 | 1.8:1 (fails) | 2.11:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 820 × 1180 | high | 17.68 px | 4.5:1 | 7.34:1 | 3.98:1 | NO | 0.056, 0.401 | 1.34:1 (fails) | 3.98:1 (fails) | 1.34:1 (fails) |
+| `.hero__cue span` | 820 × 1180 | high | 11.52 px | 4.5:1 | 3.95:1 | 2.64:1 | NO | 0.033, 0.288 | 3.22:1 (fails) | 2.64:1 (fails) | 3.22:1 (fails) |
 | `.hud__pause span` | 820 × 1180 | high |  |  |  |  | no letters found |  |  | no letters found |  |
-| `.footer__name` | 820 × 1180 | high | 24.6 px | 3:1 | 12.73:1 | 12.34:1 | yes | 0.021, 0.107 | 1.17:1 (fails) | 12.34:1 (passes) | 1.17:1 (fails) |
+| `.footer__name` | 820 × 1180 | high | 24.6 px | 3:1 | 12.7:1 | 12.34:1 | yes | 0.021, 0.107 | 1.17:1 (fails) | 12.34:1 (passes) | 1.17:1 (fails) |
 | `.footer__links a` | 820 × 1180 | high | 14.4 px | 4.5:1 | 11.19:1 | 11.1:1 | yes | 0.02, 0.527 | 1.34:1 (fails) | 11.1:1 (passes) | 1.34:1 (fails) |
 | `.footer__note` | 820 × 1180 | high | 13.6 px | 4.5:1 | 10.96:1 | 10.91:1 | yes | 0.003, 0.024 | 6.22:1 (passes) | 10.91:1 (passes) | 6.22:1 (passes) |
-| `.hero__eyebrow` | 390 × 844 | low | 11.285 px | 4.5:1 | 14.99:1 | 1.5:1 | NO | 0.002, 0.946 | 1.29:1 (fails) | 1.5:1 (fails) | 1.29:1 (fails) |
-| `.hero__tagline` | 390 × 844 | low | 18.65 px | 4.5:1 | 17.12:1 | 1.68:1 | NO | 0.002, 1 | 1.13:1 (fails) | 1.68:1 (fails) | 1.13:1 (fails) |
-| `.hero__lead` | 390 × 844 | low | 16 px | 4.5:1 | 11.4:1 | 5.64:1 | yes | 0.001, 1 | 1.8:1 (fails) | 5.64:1 (passes) | 1.8:1 (fails) |
-| `.hero__lead a` | 390 × 844 | low | 16 px | 4.5:1 | 15.22:1 | 11.98:1 | yes | 0.001, 0.197 | 1.34:1 (fails) | 11.98:1 (passes) | 1.34:1 (fails) |
-| `.hero__cue` | 390 × 844 | low | 11.52 px | 4.5:1 | 6.36:1 | 2.21:1 | NO | 0.001, 1 | 3.22:1 (fails) | 2.21:1 (fails) | 3.22:1 (fails) |
+| `.hero__eyebrow` | 390 × 844 | low | 11.285 px | 4.5:1 | 14.99:1 | 1.6:1 | NO | 0.002, 0.94 | 1.29:1 (fails) | 1.6:1 (fails) | 1.29:1 (fails) |
+| `.hero__tagline` | 390 × 844 | low | 18.65 px | 4.5:1 | 17.13:1 | 1.68:1 | NO | 0.002, 1 | 1.13:1 (fails) | 1.68:1 (fails) | 1.13:1 (fails) |
+| `.hero__lead` | 390 × 844 | low | 16 px | 4.5:1 | 11.4:1 | 5.11:1 | yes | 0.001, 1 | 1.8:1 (fails) | 5.11:1 (passes) | 1.8:1 (fails) |
+| `.hero__lead a` | 390 × 844 | low | 16 px | 4.5:1 | 15.22:1 | 11.75:1 | yes | 0.001, 0.186 | 1.34:1 (fails) | 11.75:1 (passes) | 1.34:1 (fails) |
+| `.hero__cue span` | 390 × 844 | low | 11.52 px | 4.5:1 | 6.36:1 | 2.21:1 | NO | 0.001, 1 | 3.22:1 (fails) | 2.21:1 (fails) | 3.22:1 (fails) |
 | `.hud__pause span` | 390 × 844 | low |  |  |  |  | no letters found |  |  | no letters found |  |
 | `.footer__name` | 390 × 844 | low | 19.2 px | 4.5:1 | 17.5:1 | 17.5:1 | yes | 0.001, 0.001 | 1.17:1 (fails) | 17.5:1 (passes) | 1.17:1 (fails) |
 | `.footer__links a` | 390 × 844 | low | 14.4 px | 4.5:1 | 15.22:1 | 15.22:1 | yes | 0.001, 0.001 | 1.34:1 (fails) | 15.22:1 (passes) | 1.34:1 (fails) |
@@ -122,7 +122,7 @@ This text has a surface of its own behind it (a deck, the viewer). Measured once
 | `.platform.is-focus .platform__label` | 11.52 px | 4.5:1 | 5.4:1 | 5.26:1 | yes | 0.01, 0.019 |
 | `.platform.is-focus .platform__label > :first-child` | 11.52 px | 4.5:1 | 13.41:1 | 13.41:1 | yes | 0.642, 0.642 |
 | `.platform.is-focus .platform__title a` | 28 px | 3:1 | 12.65:1 | 12.55:1 | yes | 0.005, 0.01 |
-| `.platform.is-focus .platform__text p` | 18 px | 4.5:1 | 16.57:1 | 16.39:1 | yes | 0.004, 0.01 |
+| `.platform.is-focus .platform__text p` | 18 px | 4.5:1 | 16.57:1 | 16.41:1 | yes | 0.004, 0.01 |
 | `.platform.is-focus .platform__more-label a` | 11.2 px | 4.5:1 | 12.81:1 | 12.78:1 | yes | 0.004, 0.004 |
 | `.platform.is-focus [data-readme-text] p` | 18 px | 4.5:1 | 10.92:1 | 10.26:1 | yes | 0.004, 0.009 |
 | `.platform.is-focus .btn` | 12.48 px | 4.5:1 | 13.07:1 | 13.05:1 | yes | 0.003, 0.003 |
@@ -130,7 +130,7 @@ This text has a surface of its own behind it (a deck, the viewer). Measured once
 | `.ringmap__count` | 8 px | 4.5:1 | 11.25:1 | 11.17:1 | yes | 0.002, 0.003 |
 | `.ringmap__count b` | 20 px | 3:1 | 14.87:1 | 14.78:1 | yes | 0.003, 0.003 |
 | `#holo-title` | 16.8 px | 4.5:1 | 12.21:1 | 12.09:1 | yes | 0.009, 0.011 |
-| `.holo__text` | 14.4 px | 4.5:1 | 11:1 | 10.9:1 | yes | 0.003, 0.004 |
+| `.holo__text` | 14.4 px | 4.5:1 | 11.01:1 | 10.9:1 | yes | 0.003, 0.004 |
 | `.holo__source` | 12 px | 4.5:1 | 13.59:1 | 13.51:1 | yes | 0.003, 0.004 |
 | `.holo__count` | 12.8 px | 4.5:1 | 11.1:1 | 11.05:1 | yes | 0.003, 0.003 |
 | `.holo__close` | 20 px | 4.5:1 | 9.64:1 | 9.64:1 | yes | 0.025, 0.025 |
