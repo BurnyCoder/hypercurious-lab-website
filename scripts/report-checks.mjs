@@ -161,7 +161,7 @@ if (accessibility) {
       '',
       ...(before
         ? [
-            `The "before" columns are the same measurement on ${before.date}, before the text over the hero got a dark halo and a shade behind it (\`scene-contrast-before.json\`): ${beforeShown.filter((b) => b.passes).length} of ${beforeShown.length} measured texts passed then.`,
+            `The "before" columns are the same measurement on ${before.date}, before the text over the scene got a dark rim and halo, and the hero a shade behind its lower lines (\`scene-contrast-before.json\`): ${beforeShown.filter((b) => b.passes).length} of ${beforeShown.length} measured texts passed then.`,
             '',
           ]
         : []),
