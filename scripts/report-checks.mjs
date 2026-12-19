@@ -8,7 +8,7 @@
 // (`npm run report:checks`) refreshes all of them.
 //
 // Usage: npm run report:checks      (after the check scripts have run)
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RESULTS = fileURLToPath(new URL('../results/', import.meta.url));
@@ -192,6 +192,41 @@ if (accessibility) {
   );
 }
 
+// --- Ways of protecting the hero's text, compared -----------------------------------------------
+const protection = load('text-protection.json');
+if (protection) {
+  /** "1.5:1 (`.hero__cue span` at 390 × 844)": the lowest near-worst contrast among rows, and where. */
+  const lowest = (rows, pick) => {
+    const worst = rows.reduce((a, b) => (pick(b) < pick(a) ? b : a));
+    return `${pick(worst)}:1 (\`${worst.selector}\` at ${worst.screen})`;
+  };
+  out.push(
+    "### Ways of protecting the hero's text, compared",
+    '',
+    `From \`npm run compare:text-protection\` (${protection.date}, \`text-protection.json\`): the hero's five lines at ${protection.screens.length} screen sizes and ${protection.moments} moments each, measured as above, for the site as it is and for the alternatives. Each alternative is the same page with one style rule swapped in, on the same paused moments of the scene. "In the scene" counts line-and-screen pairs that meet their minimum at every moment. "Over white" counts the same for the tagline, the lead line, its link and the scroll cue with the scene replaced by pure white; the eyebrow, which has no shade behind it in any of these, is counted apart.`,
+    '',
+    table(
+      ['Way of protecting the text', 'Pass in the scene', 'Lowest near-worst in the scene', 'Pass over white', 'Lowest near-worst over white', 'Eyebrow passes over white'],
+      protection.candidates.map(({ name }) => {
+        const mine = protection.rows.filter((row) => row.candidate === name && !row.missing);
+        const gated = mine.filter((row) => row.selector !== '.hero__eyebrow' && row.overWhite);
+        const eyebrow = mine.filter((row) => row.selector === '.hero__eyebrow' && row.overWhite);
+        return [
+          name,
+          `${mine.filter((row) => row.passes).length} of ${mine.length}`,
+          lowest(mine, (row) => row.nearWorst),
+          `${gated.filter((row) => row.overWhite.passes).length} of ${gated.length}`,
+          lowest(gated, (row) => row.overWhite.nearWorst),
+          `${eyebrow.filter((row) => row.overWhite.passes).length} of ${eyebrow.length}`,
+        ];
+      }),
+    ),
+    '',
+  );
+  const unmeasuredRows = protection.rows.filter((row) => row.missing);
+  if (unmeasuredRows.length) out.push(`Not measured: ${unmeasuredRows.map((row) => `\`${row.selector}\` at ${row.screen} for "${row.candidate}" (${row.missing})`).join('; ')}.`, '');
+}
+
 // --- Slow devices ------------------------------------------------------------------------------
 const slow = load('slow-devices.json');
 const slowBefore = load('slow-devices-before.json');
@@ -259,12 +294,13 @@ if (layer) {
   out.push(wrong.length ? `The switch did not take effect in:\n\n${wrong.join('\n')}` : 'In every run the page reported the `will-change` value its variant was meant to have.', '');
 }
 
-const builds = load('build-comparison.json');
-if (builds) {
+// One file per comparison: build-comparison.json, and build-comparison-<name>.json for those kept under a name.
+const comparisons = readdirSync(RESULTS).filter((file) => /^build-comparison(-.+)?\.json$/.test(file)).sort();
+if (comparisons.length) out.push('## Two builds in turn', '');
+for (const file of comparisons) {
+  const builds = load(file);
   out.push(
-    '## Two builds in turn',
-    '',
-    `From \`npm run measure:builds\` (${builds.date}, \`build-comparison.json\`, ${count(builds.rounds, 'round')}): two built copies of the site, ${builds.variants.map((v) => `\`${v}\``).join(' and ')}. ${IN_TURN}`,
+    `From \`npm run measure:builds\` (${builds.date}, \`${file}\`, ${count(builds.rounds, 'round')}): two built copies of the site, ${builds.variants.map((v) => `\`${v}\``).join(' and ')}. ${IN_TURN}`,
     '',
     inTurnTable(builds),
     '',

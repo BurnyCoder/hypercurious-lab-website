@@ -32,6 +32,8 @@
 //       npm run build
 //       npm run measure:builds -- before=../before/dist after=dist
 //   A number as a further argument sets the rounds (default 3).
+//   `as=<name>` keeps a comparison of builds under a name of its own
+//   (results/build-comparison-<name>.json), so the last one stays.
 // Opens visible browser windows for about ten minutes. Writes
 // results/platform-layer.json or results/build-comparison.json.
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
@@ -51,7 +53,7 @@ const desktop = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
 /** The two variants. `css`: a style added after loading; `folder`: a built copy to serve instead of the dev server. */
 const VARIANTS =
   mode === 'builds'
-    ? rest.filter((arg) => arg.includes('=')).map((arg) => ({ label: arg.slice(0, arg.indexOf('=')), folder: resolve(arg.slice(arg.indexOf('=') + 1)) }))
+    ? rest.filter((arg) => arg.includes('=') && !arg.startsWith('as=')).map((arg) => ({ label: arg.slice(0, arg.indexOf('=')), folder: resolve(arg.slice(arg.indexOf('=') + 1)) }))
     : // `auto` is the initial value of will-change, so this takes the layer away again.
       [{ label: 'no layer', css: '.js .platform.is-near { will-change: auto; }' }, { label: 'layer' }];
 
@@ -115,7 +117,8 @@ async function main() {
     }
     await browser.close();
   }
-  const file = mode === 'builds' ? 'build-comparison.json' : 'platform-layer.json';
+  const name = rest.find((arg) => arg.startsWith('as='))?.slice(3);
+  const file = mode === 'builds' ? `build-comparison${name ? `-${name}` : ''}.json` : 'platform-layer.json';
   writeFileSync(`${RESULTS}${file}`, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`wrote results/${file}`);
 }
