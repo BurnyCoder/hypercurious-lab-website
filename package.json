@@ -16,6 +16,7 @@
     "fetch:figures": "node scripts/fetch-figures.mjs",
     "capture:screenshots": "node scripts/capture-screenshots.mjs",
     "check:browsers": "node scripts/check-browsers.mjs",
+    "compare:text-protection": "node scripts/compare-text-protection.mjs",
     "measure:slow-devices": "node scripts/measure-slow-devices.mjs",
     "measure:platform-layer": "node scripts/measure-in-turn.mjs layer",
     "measure:builds": "node scripts/measure-in-turn.mjs builds",
