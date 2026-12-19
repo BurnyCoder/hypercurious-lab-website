@@ -55,6 +55,16 @@ A sketch is one pure function, `draw(ctx, t, w, h, palette)`, that paints one fr
 
 A native `<dialog>` opened with `showModal()`, so focus handling, Escape and the inert page behind come from the browser. Without JavaScript the button is a plain link to the first figure. When the figure changes, a visually hidden live region says which one is shown (“Figure 2 of 2: …”); the visible caption is hidden from screen readers because it repeats the image's alt text.
 
+## Text over the open scene (`src/styles/tokens.css`, `hero.css`)
+
+The hero's lines and the footer have nothing behind them but the 3D scene, which puts the galaxy's bright core, the collider's ring and passing robots there. Three things keep that text readable whatever is drawn behind it:
+
+- A dark rim two pixels wide around the letters that fades out into a halo (`--halo`, on the hero's eyebrow, tagline, lead line and scroll cue and on the footer's links): the text's own shadow in the page colour, unblurred and moved in sixteen directions, drawn twice, then three blurred shadows. A letter is read against the rim. An outline and a halo are the two means [W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18) names for text over a picture.
+- A see-through dark shade with a soft edge behind the hero's tagline, lead line and scroll cue (`.hero::before`, `--shade`), which dims the scene around those lines ([Nielsen Norman Group, text over images](https://www.nngroup.com/articles/text-over-images/)).
+- The footer note sits on a dark pill of its own.
+
+The hero's title has none of these: it is large and bright enough without. The scene itself is not changed for the text. `npm run check:browsers` measures the result at five screen sizes, and `npm run compare:text-protection` measures it next to the alternatives (`results/README.md`).
+
 ## Quality tiers and fallbacks
 
 `src/core/quality.js` defines three tiers (`TIERS`) and picks one from what the device reports. A frame-time monitor lowers the tier when frames stay slow: it collects frames over windows of time (not a number of frames, which on a slow device would take many seconds), compares the median frame of each window with a budget, and steps down after two slow windows in a row. Frames longer than a background tab's pause are ignored. `?quality=high|medium|low` pins a tier and switches the monitor off; `?stats` loads a small readout (`src/hud/stats.js`) of the tier in use and the frame times.
@@ -80,13 +90,15 @@ Content and provenance (`content`, `readme`, `render-html`), pure logic (`core`,
 
 ## Checks in real browsers (`scripts/`, `results/`)
 
-The tests above run without a browser (one of them, `contrast`, pins down the arithmetic of the contrast check below). Five scripts check the running site and write their raw results into `results/`:
+The tests above run without a browser (one of them, `contrast`, pins down the arithmetic of the contrast check below). The scripts below check the running site and write their raw results into `results/`:
 
 | Script | What it does |
 |---|---|
 | `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, each platform flying as one piece during a fling (hull and deck without a transform of their own, level afterwards, deck on the screen), the hologram viewer from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, the accessibility tree, and text contrast measured from photos: the text on the platforms and in the viewer once, the text over the open scene (hero, pause button, footer) on the highest quality tier at five screen sizes and five moments each, and once more over pure white |
 | `contrast.mjs` | The arithmetic of that contrast measurement, as pure functions with tests (`tests/contrast.test.js`): where the letters are, from a photo with the text black and one with it white, and the contrast against the pixels immediately next to them, which is the test procedure of [W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18) |
+| `contrast-photos.mjs` | The photos that arithmetic needs: pauses the site's motion with its own button and photographs each text with its letters black, white and transparent, taking the photos again if anything moved in between |
+| `compare-text-protection.mjs` | The same measurement of the hero's lines for the site as it is and for other ways of protecting text over the scene (none, a soft halo, four strengths of shade, a thinner rim, the rim without the shade), each on the same paused moments, so the choice in `src/styles/tokens.css` and `hero.css` can be checked again |
 | `measure-slow-devices.mjs` | Frame times with the integrated graphics, with software rendering, and at phone size with the processor slowed down |
-| `measure-in-turn.mjs` | Frames drawn by two variants of the site measured alternately, so that other load on the machine falls on both alike, in the phone-sized and software-rendering situations: the platforms' layer off and on (`measure:platform-layer`), or two built copies of the site (`measure:builds`) |
+| `measure-in-turn.mjs` | Frames drawn by two variants of the site measured alternately, so that other load on the machine falls on both alike, in the phone-sized and software-rendering situations (Chromium) and in Firefox and WebKit without a window: the platforms' layer off and on (`measure:platform-layer`), or two built copies of the site (`measure:builds`) |
 | `check-screen-reader.mjs` | Runs NVDA silently and writes down what it says while the script tabs through the page |
 | `report-checks.mjs` | Writes `results/README.md`, the tables that the README and the reviews refer to |
