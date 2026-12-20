@@ -22,6 +22,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { cameraPose, stationAngle } from './cameraPath.js';
 import { createGalaxy, createBackgroundStars, createNebulae } from './galaxy.js';
 import { createCollider } from './collider.js';
+import { createConstruction } from './construction.js';
 import { createBeams } from './beams.js';
 import { createCollisions } from './collisions.js';
 import { createGlyphs } from './glyphs.js';
@@ -66,7 +67,9 @@ export function createScene({ canvas, settings, stations }) {
   const collider = createCollider({ stations });
   const beams = createBeams({ pixelRatio });
   const collisions = createCollisions({ tracks: settings.collisionTracks, pixelRatio });
-  scene.add(nebulae.object, backgroundStars.object, galaxy.object, collider.object, beams.object, collisions.object);
+  // The stretch of the ring that robots are still building.
+  const construction = createConstruction({ pixelRatio });
+  scene.add(nebulae.object, backgroundStars.object, galaxy.object, collider.object, construction.object, beams.object, collisions.object);
   // Maths-glyph asteroids (null where no canvas is available to draw them).
   const glyphs = createGlyphs({ count: settings.glyphs, pixelRatio });
   if (glyphs) scene.add(glyphs.object);
@@ -126,8 +129,12 @@ export function createScene({ canvas, settings, stations }) {
 
   // --- Extra per-frame updaters added by other modules (the robot fleet) ---------
   const updaters = [];
-  /** What updaters are told about the current frame, besides dt and time. */
-  const frame = { camera, progress: 0, pointer: pointerTarget };
+  /**
+   * What updaters are told about the current frame, besides dt and time.
+   * `crew` goes the other way: the robot fleet writes into it where its
+   * builders are, for the construction site to draw from.
+   */
+  const frame = { camera, progress: 0, pointer: pointerTarget, crew: construction.crew };
 
   let lastProgress = -1;
   let currentTime = 0; // animation time of the latest frame, for events fired between frames
@@ -148,6 +155,7 @@ export function createScene({ canvas, settings, stations }) {
     camera,
     renderer,
     collider,
+    construction,
     /**
      * Register something to draw and advance with the scene.
      * @param {{object?: THREE.Object3D, update:(dt:number, time:number, frame:object)=>void}} updater
@@ -189,6 +197,7 @@ export function createScene({ canvas, settings, stations }) {
       galaxy.setPixelRatio(pixelRatio);
       beams.setPixelRatio(pixelRatio);
       collisions.setPixelRatio(pixelRatio);
+      construction.setPixelRatio(pixelRatio);
       glyphs?.setPixelRatio(pixelRatio);
       glyphs?.object.geometry.setDrawRange(0, next.glyphs);
       // Draw only the first N stars; the buffers are in random order within the arms.
@@ -244,6 +253,8 @@ export function createScene({ canvas, settings, stations }) {
       // Extra updaters also get the camera, the flight progress and the raw pointer.
       frame.progress = progress;
       for (const updater of updaters) updater.update(dt, time, frame);
+      // After the fleet: a carried magnet hangs from where the carrier is in this frame.
+      construction.update(dt, time);
 
       if (composer) composer.render();
       else renderer.render(scene, camera);
