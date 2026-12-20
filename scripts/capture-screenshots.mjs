@@ -32,6 +32,13 @@ const PORT = 9333;
 const IMAGE_DIR = fileURLToPath(new URL('../docs/images/', import.meta.url));
 /** The link-preview card (see the og:image tag in index.html). */
 const CARD_FILE = fileURLToPath(new URL('../public/og.jpg', import.meta.url));
+/**
+ * The picture of the construction site: the animation time it shows, in
+ * seconds, and how many seconds before it the robots are flown through first.
+ * At 250 s four of the six magnets are in and the fourth is being welded
+ * (the timetable is siteState() in src/scene/sitePlan.js).
+ */
+const SITE_SHOT = { time: 250, lead: 7 };
 
 /** The first Chrome found: CHROME_PATH, then the usual install locations. */
 function findChrome() {
@@ -219,6 +226,29 @@ async function main() {
     await page.evaluate(`${visit(12)} window.__lab.lightbox.open(12); await new Promise((r) => setTimeout(r, 2500));`);
     await saveImage(page, 'hologram');
     await page.evaluate(`window.__lab.lightbox.close();`);
+
+    // The construction site, as the scene shows it from the last platform. For this one
+    // picture the page's text is hidden, because the platform covers most of the scene
+    // there, and the scene is brought to a chosen moment of the site's timetable
+    // (src/scene/sitePlan.js), so the picture does not depend on how long this script has
+    // been running: the robots are flown through the seconds before that moment, then
+    // the scene is held there. Holding it means standing in for the scene's update: the
+    // page's loop keeps its own clock, and any frame it drew (after a pointer move, say)
+    // would show the site at the loop's time again.
+    await page.evaluate(`${visit(20)}
+      const lab = window.__lab;
+      for (const layer of document.querySelectorAll('main, .footer')) layer.style.visibility = 'hidden';
+      const update = lab.scene.update;
+      const frames = ${SITE_SHOT.lead} * 60;
+      for (let i = 0; i < frames; i += 1) update.call(lab.scene, 1 / 60, ${SITE_SHOT.time} - (frames - i) / 60, lab.scroll.progress);
+      window.__sceneUpdate = update;
+      lab.scene.update = (dt, time, progress) => update.call(lab.scene, 0, ${SITE_SHOT.time}, progress);
+      lab.scene.invalidate();
+      await new Promise((r) => setTimeout(r, 500));`);
+    await saveImage(page, 'construction-site');
+    await page.evaluate(`
+      for (const layer of document.querySelectorAll('main, .footer')) layer.style.visibility = '';
+      window.__lab.scene.update = window.__sceneUpdate;`);
 
     // --- Link-preview card: 1200 x 630, the size Open Graph consumers expect ---------------
     await page.viewport(1200, 630);
