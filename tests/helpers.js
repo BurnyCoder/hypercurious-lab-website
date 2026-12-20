@@ -1,6 +1,61 @@
 // tests/helpers.js — checks shared by more than one test file.
 import * as THREE from 'three';
 
+/** True if every transform in the object tree, and every vertex that is rewritten while it runs, is a finite number. */
+export function allFinite(object) {
+  let finite = true;
+  object.updateMatrixWorld(true);
+  object.traverse((child) => {
+    if (!child.matrixWorld.elements.every(Number.isFinite)) finite = false;
+    // Geometry that is rewritten every frame must stay finite too.
+    const position = child.geometry?.getAttribute?.('position');
+    if (position && position.usage === THREE.DynamicDrawUsage && !position.array.every(Number.isFinite)) finite = false;
+    if (child.isInstancedMesh && !child.instanceMatrix.array.every(Number.isFinite)) finite = false;
+  });
+  return finite;
+}
+
+/**
+ * Where the copies of an instanced mesh are: the position of each by its
+ * index, and nothing for a copy that is hidden. A copy is hidden by a
+ * transform that squashes it to no size, so its first axis has no length.
+ * @param {THREE.InstancedMesh} mesh
+ * @returns {(THREE.Vector3|undefined)[]}
+ */
+export function copyPositions(mesh) {
+  const matrix = new THREE.Matrix4();
+  return Array.from({ length: mesh.count }, (_, index) => {
+    mesh.getMatrixAt(index, matrix);
+    const [x, y, z] = matrix.elements; // the first column: the copy's own X axis
+    // Source: https://threejs.org/docs/#api/en/math/Vector3.setFromMatrixPosition
+    return x || y || z ? new THREE.Vector3().setFromMatrixPosition(matrix) : undefined;
+  });
+}
+
+/**
+ * How many draw calls an object tree costs per frame: three.js issues one for
+ * every visible mesh, line set, point set and sprite, and an instanced mesh
+ * counts once however many copies it holds.
+ * Source: https://threejs.org/docs/#api/en/objects/InstancedMesh
+ *         https://threejs.org/docs/#api/en/core/Object3D.traverseVisible
+ */
+export function drawCalls(root) {
+  let count = 0;
+  root.traverseVisible((part) => {
+    if (part.isMesh || part.isLine || part.isPoints || part.isSprite) count += 1;
+  });
+  return count;
+}
+
+/** Where the magnets of a set (src/scene/magnets.js) are: the middle of each, nothing for a hidden one. */
+export const magnetPositions = (set) => copyPositions(set.tubes);
+
+/** The first animation time, in steps of 0.05 s, at which `test(time)` holds. */
+export function firstTime(test) {
+  for (let time = 0; time < 2000; time += 0.05) if (test(time)) return time;
+  throw new Error('firstTime: the condition never held');
+}
+
 /**
  * Objects whose material three.js would draw twice per frame although once
  * gives the same picture.

@@ -6,29 +6,26 @@
 // barrel detectors wrapped around the points where the two beams cross.
 // (Layout reference: https://home.cern/science/accelerators/large-hadron-collider )
 //
-// Local explanation: the ring has hundreds of identical magnets, so they are
-// drawn with THREE.InstancedMesh: one geometry, one draw call, one transform
-// per copy. Source: https://threejs.org/docs/#api/en/objects/InstancedMesh
+// Local explanation: the ring has hundreds of identical magnets, drawn as one
+// set of copies (src/scene/magnets.js). A few slots are left out here: they
+// are the construction site, where robots fit the last magnets in while the
+// visitor watches (src/scene/sitePlan.js, src/scene/construction.js).
 import * as THREE from 'three';
 import { RING_RADIUS, ringPoint, ringTangent, stationAngle } from './cameraPath.js';
+import { createMagnetSet } from './magnets.js';
+import { DETECTOR_STATIONS, MAGNETS, SITE_SLOTS } from './sitePlan.js';
 import { oklchToLinearRgb } from '../core/color.js';
 
-/** Number of magnets around the ring. */
-const MAGNETS = 168;
-/** Stations (1-based platform numbers) that have a detector: four, a quarter turn apart. */
-export const DETECTOR_STATIONS = [1, 6, 11, 16];
 /** Detector hues in degrees (cyan, magenta, amber, violet): one per interaction point. */
 const DETECTOR_HUES = [200, 345, 85, 295];
 
-/** World-up axis and reusable temporaries (avoid allocating in loops). */
-const Y_AXIS = new THREE.Vector3(0, 1, 0);
+/** Reusable temporaries (avoid allocating in loops). */
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const tmpMatrix = new THREE.Matrix4();
 const tmpPosition = new THREE.Vector3();
 const tmpQuaternion = new THREE.Quaternion();
 const tmpScale = new THREE.Vector3(1, 1, 1);
 const tmpTangent = new THREE.Vector3();
-const tmpColor = new THREE.Color();
 
 /**
  * The transform of something sitting on the ring at `angle`, with `axis` (its
@@ -70,43 +67,16 @@ function createBeamPipe() {
   return group;
 }
 
-/** The chain of magnets: dark tubes with a glowing collar at each end. */
+/** The chain of magnets that is already in place: every slot except those of the construction site. */
 function createMagnets() {
-  const group = new THREE.Group();
-
-  // Tube: an open-ended cylinder whose axis (local Y) follows the beam.
-  const tubes = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(1.5, 1.5, 3.3, 12, 1, true),
-    new THREE.MeshStandardMaterial({ metalness: 0.55, roughness: 0.38, side: THREE.DoubleSide }),
-    MAGNETS,
-  );
-  // Collar: a small torus (axis = local Z) at each end of every tube.
-  const collars = new THREE.InstancedMesh(
-    new THREE.TorusGeometry(1.62, 0.13, 5, 16),
-    new THREE.MeshBasicMaterial(), // unlit glow; colour comes per instance
-    MAGNETS * 2,
-  );
-
-  for (let i = 0; i < MAGNETS; i += 1) {
-    const angle = (i / MAGNETS) * Math.PI * 2;
-    tubes.setMatrixAt(i, ringMatrix(angle, Y_AXIS));
-    // Mostly blue bending magnets; every fourth is an orange focusing magnet.
-    const focusing = i % 4 === 0;
-    tubes.setColorAt(i, tmpColor.set(focusing ? '#b4541f' : '#27308f'));
-    for (const end of [-1, 1]) {
-      const index = i * 2 + (end + 1) / 2;
-      collars.setMatrixAt(index, ringMatrix(angle, Z_AXIS, end * 1.65));
-      collars.setColorAt(index, tmpColor.set(focusing ? '#ffb347' : '#59e8ff'));
-    }
-  }
-  // Tell three.js the per-instance buffers were filled.
-  tubes.instanceMatrix.needsUpdate = true;
-  tubes.instanceColor.needsUpdate = true;
-  collars.instanceMatrix.needsUpdate = true;
-  collars.instanceColor.needsUpdate = true;
-
-  group.add(tubes, collars);
-  return group;
+  const slots = Array.from({ length: MAGNETS }, (_, slot) => slot).filter((slot) => !SITE_SLOTS.includes(slot));
+  const magnets = createMagnetSet(slots.length);
+  slots.forEach((slot, index) => {
+    magnets.placeInSlot(index, slot);
+    magnets.colour(index, slot);
+  });
+  magnets.commit();
+  return magnets;
 }
 
 /**
@@ -190,11 +160,13 @@ function createDetector(hue) {
  * Build the whole collider.
  * @param {object} [options]
  * @param {number} [options.stations] - stations on the ring (for detector placement)
- * @returns {{object: THREE.Group, detectors: {angle:number, hue:number}[], update:(time:number)=>void}}
+ * @returns {{object: THREE.Group, magnets: object, detectors: {angle:number, hue:number}[], update:(time:number)=>void}}
+ *   `magnets`: the set of magnets in place (see src/scene/magnets.js)
  */
 export function createCollider({ stations } = {}) {
   const object = new THREE.Group();
-  object.add(createBeamPipe(), createMagnets());
+  const magnets = createMagnets();
+  object.add(createBeamPipe(), magnets.group);
 
   const cages = [];
   const detectors = DETECTOR_STATIONS.map((station, i) => {
@@ -210,6 +182,7 @@ export function createCollider({ stations } = {}) {
 
   return {
     object,
+    magnets,
     detectors,
     /** Spin each detector's cage slowly around the beam, alternating direction. */
     update(time) {

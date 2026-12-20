@@ -160,6 +160,16 @@ describe('the note about the artwork', () => {
     }
   });
 
+  it('says what the robots can be seen doing, as the scene shows it', () => {
+    // The scene has a carrier, welders and a robot hauling a magnet (src/robots/fleet.js),
+    // and one stretch of the ring that is still open (src/scene/sitePlan.js).
+    const robots = microcopy.art.legend.find((item) => item.term === 'The flying robots');
+    for (const words of ['building the collider', 'carrying magnet segments', 'welding', 'last open stretch']) expect(robots.text).toContain(words);
+    expect(note.textContent).toContain(robots.text);
+    // The whimsical pings mention the building too.
+    for (const topic of [/weld/, /magnet/]) expect(microcopy.pings.some((ping) => topic.test(ping))).toBe(true);
+  });
+
   it("is interface text: kept apart from the owner's text", () => {
     expect(note.hasAttribute('data-microcopy')).toBe(true);
     expect(note.closest('[data-owner-text]')).toBeNull();
