@@ -28,7 +28,11 @@ export const microcopy = {
     /** What each thing in the scene stands for. */
     legend: [
       { term: 'The ring', text: 'A particle collider the size of a galaxy, built around the galaxy in the background.' },
-      { term: 'The flying robots', text: 'AI robots of many different morphologies (body shapes). They are the ones building the collider.' },
+      {
+        term: 'The flying robots',
+        // The last sentence says what the scene shows: src/scene/construction.js and src/robots/fleet.js.
+        text: 'AI robots of many different morphologies (body shapes). They are the ones building the collider. Look for them carrying magnet segments and welding them into the ring’s last open stretch.',
+      },
       {
         term: 'The flying platforms',
         text: 'Each platform carries one of the lab’s projects: AI and machine learning research, science and engineering. Scrolling flies you from one to the next.',
@@ -80,6 +84,8 @@ export const microcopy = {
     'wonder flux nominal',
     'stray hypothesis in sector 7',
     'the galaxy noticed you scrolling',
+    'fresh weld, still glowing',
+    'magnet delivery on its way',
   ],
 
   // Footer
