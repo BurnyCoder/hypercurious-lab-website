@@ -8,7 +8,7 @@ Where every word and picture on the site comes from, and how to change it. After
 2. The site shows that text with typos fixed and nothing else changed. Each fix is one entry in `content/corrections.js`.
 3. Shorter descriptions are followed by “From the README” paragraphs. These are exact quotes of the project's README, never paraphrases, and they report results the way the README does, negative results included.
 4. Hologram figures are files from the project's repository, shown unmodified, with the README's own alt text as caption.
-5. Anything written for the site itself (labels, one-liners) lives in `content/microcopy.js` and makes no claims about results.
+5. Anything written for the site itself (labels, one-liners, the note about the artwork) lives in `content/microcopy.js` and makes no claims about results. The note says what the scene depicts, in words taken from the owner's explanation of it, and says which parts of the page are real.
 
 ## Files
 
@@ -20,7 +20,7 @@ Where every word and picture on the site comes from, and how to change it. After
 | `content/topups.js` | README quotes, per repository: a list of paragraphs, each a list of quotes |
 | `content/snapshots/` | Each README as saved, plus `manifest.json` with commit, path and fingerprint |
 | `content/figures.json` | Written by the figure script: file, size, caption and source of each figure |
-| `content/microcopy.js` | Labels and playful strings |
+| `content/microcopy.js` | Labels, playful strings, and the note about the artwork (`art`: the hero's line, the button's label, the note's title, introduction and legend) |
 
 ## Common changes
 
@@ -40,6 +40,8 @@ npm run fetch:figures       # downloads the figures at the same commits
 ```
 
 **Change a project's figures.** Edit the `figures` paths in `content/projects.js`, then run `npm run fetch:figures`.
+
+**Change what the page says about the artwork.** Edit the `art` block of `content/microcopy.js`. A legend entry is a `term` and a `text`; add or remove entries freely, the page and the tests follow the list.
 
 **Re-take the README screenshots.** With `npm run dev` running: `npm run capture:screenshots`.
 

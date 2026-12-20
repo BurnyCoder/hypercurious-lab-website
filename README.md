@@ -1,6 +1,6 @@
 # Hypercurious Lab website
 
-The website of **Hypercurious Lab** (“Studying the science of AI”): twenty research projects, each on its own flying platform, orbiting a particle collider the size of a galaxy.
+The website of **Hypercurious Lab** (“Studying the science of AI”): twenty research projects, each on its own flying platform, orbiting a particle collider the size of a galaxy. The scene is imaginative futuristic art: it imagines future embodied AI systems doing fundamental physics research, and the page says so.
 
 **Live site: <https://burnycoder.github.io/hypercurious-lab-website/>**
 
@@ -14,11 +14,17 @@ The website of **Hypercurious Lab** (“Studying the science of AI”): twenty r
 |---|---|
 | ![Platform 12 with a chain of three judges drawn beside the text](docs/images/platform-verifier.webp) | ![The hologram viewer showing an architecture diagram with its caption and a link to the source file](docs/images/hologram.webp) |
 
+| The note that says what the artwork shows |
+|---|
+| ![The hero with the note about the artwork open in the lower left corner: a short introduction and a legend for the ring, the flying robots, the flying platforms and what is real](docs/images/art-note.webp) |
+
 These pictures are screenshots of the real page, made by `npm run capture:screenshots`.
 
 ## What it is
 
 **In plain words.** One long page. Scrolling flies a camera along a ring-shaped particle accelerator that surrounds a galaxy. Along the way you pass twenty platforms; each one carries the description of one research project, a small looping animation that sketches the idea of the project, and buttons that lead to its code, its live demo and its real figures. Robots of twelve different shapes fly around; they look at the pointer and do a barrel roll when clicked.
+
+**What the scene means.** Everything that moves behind the text is imaginative futuristic art. It imagines a future in which embodied AI systems do fundamental physics research: the ring is a particle collider the size of a galaxy, built around the galaxy in the background; the flying robots are AI robots of many different morphologies (body shapes), and they are the ones building it; each flying platform carries one of the lab's projects. The projects, their texts, links and figures are real; the scene, its collision counter and the detector pings are part of the art. The page tells its visitors the same: one line in the hero, and an “About the art” button (in the hero, in the bar at the top and in the footer) that opens a note with this legend.
 
 **In technical terms.** A static single page built with [Vite](https://vite.dev/). All text is rendered into `index.html` at build time, so it is real, selectable, indexable HTML that works without JavaScript. On top of that, three optional layers are added in the browser:
 
@@ -32,6 +38,7 @@ These pictures are screenshots of the real page, made by `npm run capture:screen
 - **Twenty platforms**, alternating left and right, each in its own colour, each with a hand-coded animated backdrop.
 - **Project holograms**: figures taken from each project's repository at a pinned commit, shown unmodified with the caption the repository gives them and a link to the source file.
 - **A fleet of twelve robot body plans** (jellyfish, manta, serpent, armillary gyro, dragonfly, squid, maple-seed monocopter, tensegrity, origami crane, brittle star, blimp with a claw, reconfiguring cube swarm), built from primitives in code. No downloaded models. They patrol the ring, surf a beam, orbit the galaxy, escort the visitor and scan the platform in view; three origami cranes fly as a flock, in a V.
+- **The artwork explained on the page**: a line in the hero says that the scene is imaginative futuristic art, and a note says what the ring, the robots and the platforms stand for and what is real. The note is a [popover](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) in the served page, opened by plain buttons, so it needs no script; it does not dim the page, because the art is its subject.
 - **Text you can trust**: the owner's text is shown as supplied, with typos fixed and nothing else changed; every fix is listed in one file, and tests compare the page against the original.
 - **Fallbacks**: three quality tiers chosen per device (and lowered automatically if frames get slow), a pause-motion button, a still scene for visitors who prefer reduced motion, and a CSS starfield when WebGL is unavailable.
 - **Usable without sight or a mouse**: landmarks, headings and named links throughout; the hologram viewer and the pause button say what they did; checked with automated rules and with a screen reader (see [Checked, and not checked](#checked-and-not-checked)).
@@ -82,7 +89,7 @@ More detail: [docs/architecture.md](docs/architecture.md).
 | Typo fixes | [`content/corrections.js`](content/corrections.js): one `from → to` entry per fix | each `from` must occur exactly once in the source, so a stale entry fails the tests |
 | “From the README” paragraphs under the shorter descriptions | exact quotes of each project's README ([`content/topups.js`](content/topups.js)), saved at a pinned commit in [`content/snapshots/`](content/snapshots/) | `tests/readme.test.js` checks every quote against its snapshot and the snapshot's fingerprint |
 | Hologram figures and their captions | image files of each repository at the same pinned commit; captions are the README's own alt text | `tests/readme.test.js` checks sources, commits and captions |
-| Labels and playful one-liners | [`content/microcopy.js`](content/microcopy.js) | kept apart from the owner's text; never states anything about results |
+| Labels, playful one-liners and the note about the artwork | [`content/microcopy.js`](content/microcopy.js) | kept apart from the owner's text; never states anything about results. The note is worded from the owner's explanation of the artwork, and `tests/render-html.test.js` checks that it is on the page, outside the owner's text |
 | Animated backdrops | hand-coded in [`src/sketches/`](src/sketches/) | schematic only: they plot no data and show no numbers |
 
 Results quoted from a README are quoted as that README states them, including negative results and caveats.
@@ -109,7 +116,7 @@ npm run dev        # http://localhost:5173/hypercurious-lab-website/
 | `npm run fetch:snapshots` | Saves each project's README at its current commit (needs the [GitHub CLI](https://cli.github.com/), signed in) |
 | `npm run fetch:figures` | Downloads the listed figures at the pinned commits and converts them to WebP |
 | `npm run capture:screenshots` | Re-takes the README screenshots and the link-preview card and prints frame times (needs Chrome and a running `npm run dev`) |
-| `npm run check:browsers` | Loads the site in Chromium, Firefox and WebKit (the engine of Safari) with [Playwright](https://playwright.dev/), checks every platform, that each one flies as one piece (thrusters under the deck), the hologram viewer and a phone-sized screen, runs the [axe-core](https://github.com/dequelabs/axe-core) accessibility rules and measures text contrast. Once: `npx playwright install chromium firefox webkit`. Add `-- --headed` for visible windows, whose frame times use the real graphics hardware, and a site address (`-- https://burnycoder.github.io/hypercurious-lab-website/`) to check the published site instead of the dev server |
+| `npm run check:browsers` | Loads the site in Chromium, Firefox and WebKit (the engine of Safari) with [Playwright](https://playwright.dev/), checks every platform, that each one flies as one piece (thrusters under the deck), the hologram viewer and the note about the artwork from the keyboard, and a phone-sized screen, runs the [axe-core](https://github.com/dequelabs/axe-core) accessibility rules and measures text contrast. Once: `npx playwright install chromium firefox webkit`. Add `-- --headed` for visible windows, whose frame times use the real graphics hardware, and a site address (`-- https://burnycoder.github.io/hypercurious-lab-website/`) to check the published site instead of the dev server |
 | `npm run compare:text-protection` | Measures the contrast of the hero's lines for the site as it is and for other ways of protecting text over the scene (no protection, a soft halo, four strengths of shade, a thinner rim, the rim without the shade), each on the same paused moments of the scene. About twenty minutes, no window |
 | `npm run measure:slow-devices` | Frame times on integrated graphics, with software rendering, and at phone size with the processor slowed down |
 | `npm run measure:platform-layer` | Frames drawn with and without the layer each platform near the screen gets, measured in turn in the slow situations of the command above |
@@ -134,7 +141,7 @@ Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/dep
 | [Vite](https://vite.dev/) | Development server, build, and the build-time content plugin |
 | [three.js](https://threejs.org/) | The WebGL scene: galaxy, collider, beams, collisions, robots, bloom |
 | Canvas 2D | The twenty animated backdrops |
-| HTML and CSS | Platforms, heads-up display, hologram viewer (`<dialog>`), fallback starfield |
+| HTML and CSS | Platforms, heads-up display, hologram viewer (`<dialog>`), note about the artwork (`popover`), fallback starfield |
 | [Vitest](https://vitest.dev/) with [jsdom](https://github.com/jsdom/jsdom) | Tests |
 | [Fontsource](https://fontsource.org/) | Self-hosted fonts: Unbounded, Atkinson Hyperlegible Next, JetBrains Mono |
 | [sharp](https://sharp.pixelplumbing.com/) | Converting figures and screenshots (scripts only, not part of the site) |
@@ -153,7 +160,7 @@ src/scene/              galaxy, collider ring, beams, collisions, camera path
 src/robots/             twelve body plans, behaviours, the fleet
 src/platforms/          platform motion
 src/sketches/           the twenty backdrops, their shared drawing kit and runner
-src/hud/                ring map, collision counter, pause button, optional speed readout (?stats)
+src/hud/                ring map, collision counter, pause button, optional speed readout (?stats); the "About the art" button beside the pause button is plain HTML
 src/lightbox/           hologram viewer
 src/styles/             CSS
 scripts/                README snapshots, figures, screenshots, and the browser, accessibility and speed checks
@@ -179,8 +186,9 @@ Further sources are cited in comments next to the code that uses them.
 
 The reviews are in [reports/reviews/](reports/reviews/); every measurement behind this section is in [results/README.md](results/README.md), which a script writes from the raw results.
 
-- Checked: every outbound link resolves; the site in three browser engines on Windows (Chromium, Firefox, and WebKit, the engine of Safari), on a desktop-sized and a phone-sized screen; that each platform flies as one piece during a fast scroll in all three (the thrusters stay under the deck, and the platform is level again afterwards); keyboard use of the hologram viewer; pause and reduced-motion behaviour; the medium and low tiers; the page without WebGL; the axe-core accessibility rules in three states of the page; text contrast measured from pixels, against what is drawn right next to the letters: the text on the platforms and in the viewer, and the text that floats over the open scene (hero and footer) at five screen sizes and five moments each, and over a pure white backdrop; what the NVDA screen reader says while tabbing through the page and using the pause button and the hologram viewer; frame times on a dedicated graphics card, on integrated graphics, with software rendering, and at phone size with the processor slowed down; the frames drawn before and after the change that made the platforms fly as one piece, and before and after the one that put a dark rim around the hero's text, measured in turn (the rim costs frames at the hero where Firefox and WebKit draw the page without a graphics card; see the [to-do list](#to-do)).
+- Checked: every outbound link resolves; the site in three browser engines on Windows (Chromium, Firefox, and WebKit, the engine of Safari), on a desktop-sized and a phone-sized screen; that each platform flies as one piece during a fast scroll in all three (the thrusters stay under the deck, and the platform is level again afterwards); keyboard use of the hologram viewer and of the note about the artwork, in all three; pause and reduced-motion behaviour; the medium and low tiers; the page without WebGL; the axe-core accessibility rules in four states of the page; text contrast measured from pixels, against what is drawn right next to the letters: the text on the platforms, in the viewer and in the note about the artwork, and the text that floats over the open scene (hero, heads-up display and footer) at five screen sizes and five moments each, and over a pure white backdrop; what the NVDA screen reader says while tabbing through the page and using the pause button and the hologram viewer; frame times on a dedicated graphics card, on integrated graphics, with software rendering, and at phone size with the processor slowed down; the frames drawn before and after the change that made the platforms fly as one piece, and before and after the one that put a dark rim around the hero's text, measured in turn (the rim costs frames at the hero where Firefox and WebKit draw the page without a graphics card; see the [to-do list](#to-do)).
 - Not checked, because it cannot be done from the development machine: a real phone (the slowed-down processor still draws with a laptop's graphics; use `?stats` on the phone); Safari itself on Apple hardware (WebKit for Windows has no graphics acceleration, so its frame times say nothing about Safari); a person listening to a screen reader (the NVDA result is a text transcript, its reading keys were not used, and VoiceOver, TalkBack and JAWS were not tried).
+- Not checked again since: the NVDA transcript is from 7 December and predates the note about the artwork. The script now opens and closes the note, so the next run records it; what the browser hands a screen reader for the open note is in [results/aria-snapshot-art-note.yml](results/aria-snapshot-art-note.yml).
 
 ## To do
 
@@ -188,5 +196,6 @@ The reviews are in [reports/reviews/](reports/reviews/); every measurement behin
 - [ ] Try it in Safari on a Mac or an iPhone.
 - [ ] Draw the dark rim around the hero's text more cheaply. Where Firefox and WebKit draw the page without a graphics card, the rim's many shadows cost frames at the hero ([results](results/README.md#two-builds-in-turn), [review](reports/reviews/2026-12-19-hero-legibility.md#what-it-costs)); with a graphics card they cost none that was measured.
 - [ ] Ask someone who uses a screen reader every day to try it (and try VoiceOver and TalkBack).
+- [ ] Take the NVDA transcript again (`npm run check:screen-reader`), so that it includes the note about the artwork.
 - [ ] Choose a licence for the repository (of the twenty project repositories, some use MIT, some Apache-2.0 and some none).
 - [ ] Refresh the README snapshots and figures when the projects change (`npm run fetch:snapshots`, then review `content/topups.js`, then `npm run fetch:figures`).

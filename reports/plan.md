@@ -12,7 +12,7 @@ Decisions already made with you:
 |---|---|
 | Backdrops | Hybrid: a hand-coded looping animation per project behind the text, plus the real figure(s) from the repo opening as a "hologram" on click |
 | Navigation | Scroll-driven flight: normal page scroll flies the camera along the collider; text stays real HTML |
-| Extra copy | Whimsical microcopy allowed (never claims about results) |
+| Extra copy | Whimsical microcopy allowed (never claims about results). Since 2026-12-20 it also holds a line in the hero and a note that say the scene is imaginative futuristic art and what it shows, worded from the owner's explanation ([progress.md](progress.md)) |
 | Publishing | Public repo `hypercurious-lab-website` on your GitHub account, deployed to GitHub Pages by a GitHub Actions workflow |
 | Text length | Short entries are topped up with text taken from each repo's README so all 20 have similar length and content types |
 
