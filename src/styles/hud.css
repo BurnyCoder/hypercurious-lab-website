@@ -232,7 +232,7 @@
   top: clamp(0.6rem, 2vw, 1.2rem);
   right: clamp(0.6rem, 2vw, 1.6rem);
   display: flex;
-  align-items: center;
+  align-items: stretch; /* the two buttons are equally tall, whatever their icons measure */
   gap: 0.5rem;
 }
 
@@ -245,7 +245,12 @@
   padding: 0.5em 0.95em;
   border: 1px solid rgb(244 251 255 / 0.28);
   border-radius: 999px;
-  background: rgb(5 3 15 / 0.6);
+  /* 78 % opaque, like the other dark surfaces over the scene (.artbtn,
+     .hero__art). At 60 % a bright robot behind the pill (the cube swarm drifts
+     through this corner) left the label at about 3:1, under the 4.5:1 that
+     WCAG AA asks for; measured by `npm run check:browsers` (results/README.md).
+     Source: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html */
+  background: rgb(5 3 15 / 0.78);
   color: var(--ink-soft);
   font: 500 0.68rem var(--font-mono);
   letter-spacing: 0.12em;
@@ -314,6 +319,15 @@ html:has(.artnote:popover-open) .hud__art {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+  /* The two icon buttons the same size, and larger than the 24 px a pointer
+     target needs.
+     Source: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html */
+  .hud__pause,
+  .hud__art {
+    justify-content: center;
+    min-width: 2.3rem;
+    min-height: 1.7rem;
   }
 }
 @media (max-width: 26rem), (max-height: 30rem) {
