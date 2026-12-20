@@ -224,11 +224,21 @@
   translate: 0 0;
 }
 
-/* Pause / resume motion. */
-.hud__pause {
+/* The row of controls in the top right corner: the button for the note about
+   the artwork (part of the served page), then the pause button (added by
+   src/hud/hud.js). */
+.hud__controls {
   position: absolute;
   top: clamp(0.6rem, 2vw, 1.2rem);
   right: clamp(0.6rem, 2vw, 1.6rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Pause / resume motion, and "About the art": the same pill. */
+.hud__pause,
+.hud__art {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -247,7 +257,13 @@
     color 0.2s;
 }
 .hud__pause:hover,
-.hud__pause:focus-visible {
+.hud__pause:focus-visible,
+.hud__art:hover,
+.hud__art:focus-visible,
+/* While the note is open its button stays lit. A button has no state of its
+   own for "my popover is open", so the page is asked instead.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/:popover-open */
+html:has(.artnote:popover-open) .hud__art {
   border-color: var(--cyan);
   color: var(--cyan);
 }
@@ -265,6 +281,22 @@
   border-left: 0.6rem solid currentColor;
 }
 
+/* Icon of the art button: an "i" in a circle, the usual sign for information. */
+.hud__art-icon {
+  display: grid;
+  place-items: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: normal 700 0.6rem / 1 var(--font-mono); /* normal: an <i> is italic by default */
+  letter-spacing: 0;
+  text-transform: none; /* a small "i", although the button's label is in capitals */
+}
+.hud__art-icon::before {
+  content: 'i';
+}
+
 @media (max-width: 54rem) {
   .ringmap__count {
     padding: 0 1.3rem;
@@ -273,8 +305,9 @@
   .ringmap__count b {
     font-size: 1rem;
   }
-  /* Icon only on small screens; the label stays available to screen readers. */
-  .hud__pause span {
+  /* Icons only on small screens; the labels stay available to screen readers. */
+  .hud__pause span,
+  .hud__art span {
     position: absolute;
     width: 1px;
     height: 1px;

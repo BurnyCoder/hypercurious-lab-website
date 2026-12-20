@@ -5,11 +5,39 @@
 // site: labels, navigation and whimsical touches. Rules for this file:
 //   - never a claim about a project or its results;
 //   - never rendered inside an element that holds the owner's text.
+// One block is more than a label: `art` explains what the backdrop depicts. It
+// is the owner's own explanation (given on 20 December 2026), worded for the
+// site. It describes the artwork and names the fields the projects are in; it
+// says nothing about any project's results.
 export const microcopy = {
   // Hero
   labName: 'Hypercurious Lab',
   heroEyebrow: 'Orbiting the galactic collider',
   scrollCue: 'Scroll to fly',
+
+  // About the artwork: one line in the hero, and a note that buttons in the
+  // hero, the heads-up display and the footer open (build/render-html.js).
+  art: {
+    /** Always visible in the hero. */
+    line: 'The scene behind this page is imaginative futuristic art: future embodied AI systems doing fundamental physics research.',
+    /** Label of the buttons that open the note. */
+    open: 'About the art',
+    /** Heading of the note. */
+    title: 'About the artwork',
+    intro: 'Everything that moves behind the text is imaginative futuristic art. It imagines a future in which embodied AI systems do fundamental physics research.',
+    /** What each thing in the scene stands for. */
+    legend: [
+      { term: 'The ring', text: 'A particle collider the size of a galaxy, built around the galaxy in the background.' },
+      { term: 'The flying robots', text: 'AI robots of many different morphologies (body shapes). They are the ones building the collider.' },
+      {
+        term: 'The flying platforms',
+        text: 'Each platform carries one of the lab’s projects: AI and machine learning research, science and engineering. Scrolling flies you from one to the next.',
+      },
+      { term: 'What is real', text: 'The projects, their texts, links and figures are real. The scene, its collision counter and the detector pings are part of the art.' },
+    ],
+    /** Name of the note's close button, whose visible glyph is a cross. */
+    close: 'Close the note about the artwork',
+  },
 
   // Platform chrome
   platformLabel: (n) => `Platform ${String(n).padStart(2, '0')}`,

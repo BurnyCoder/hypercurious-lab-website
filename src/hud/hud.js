@@ -8,6 +8,8 @@
 //   - a counter of collisions fired in the scene, in the middle of the map;
 //   - occasional playful "pings";
 //   - a button to pause and resume all decorative motion.
+// The button for the note about the artwork is not made here: it works
+// without a script and is part of the served page.
 //
 // The counter and pings are decoration: they are hidden from assistive
 // technology (aria-hidden) so screen readers are not interrupted by them.
@@ -87,7 +89,14 @@ export function createHud({ hud, stations, onPauseToggle }) {
   // changed label by themselves. Text put into a live region is read out.
   // Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions
   const status = element('p', 'hud__status visually-hidden', { 'aria-live': 'polite' });
-  hud.prepend(pause, status);
+  // The served page has a row of controls with the button for the note about
+  // the artwork (build/render-html.js, renderHudControls). The pause button
+  // joins that row after it: it is drawn to its right, so Tab reaches the two
+  // in the order they are seen.
+  // Source: https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+  const controls = hud.querySelector('.hud__controls');
+  if (controls) controls.append(pause, status);
+  else hud.prepend(pause, status);
   let paused = false;
   /** True between a press of the button and the page's answer: only then is the change announced. */
   let pressed = false;
