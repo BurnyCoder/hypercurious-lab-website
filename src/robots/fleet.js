@@ -79,6 +79,13 @@ const WELDER = { reach: 5.5, tilt: 0.9, swing: 0.4, swingSpeed: 0.8, dwell: 9 };
  * star welds them in (`weld`), and the jellyfish hauls a magnet along beside
  * the visitor (`cargo`). Further down, the squid welds joints of the finished
  * ring ahead of the camera (`weld` with `roam`).
+ *
+ * The order also keeps to a budget. A robot costs one draw call per part, and
+ * the six of the low tier are all that the weakest devices draw. The sixth
+ * place therefore goes to the cube swarm, the cheapest body (one instanced
+ * mesh for all its cubes), so that builders and construction site together
+ * cost no more draw calls than the six robots did before they built anything
+ * (a test in tests/robots.test.js holds every tier to that).
  */
 export const ROSTER = [
   { body: 'gyro', behaviour: 'probe', scale: 0.9, follow: 2.4, params: { side: 1, x: 0.86, y: 0.1, depth: 17 } },
@@ -86,11 +93,11 @@ export const ROSTER = [
   { body: 'blimp', behaviour: 'carry', scale: 1.9, follow: 1.2, level: true, params: {} },
   { body: 'brittleStar', behaviour: 'weld', scale: 1.4, follow: 2.2, params: { ...WELDER } },
   { body: 'serpent', behaviour: 'patrol', scale: 1.5, follow: 2.2, params: { ahead: 0.3, sway: 0.16, swaySpeed: 0.19, wind: 0.8, spread: 5.5 } },
-  { body: 'dragonfly', behaviour: 'surf', scale: 1.4, follow: 5, params: { lap: 0.12, direction: 1, height: 3.2 } },
+  { body: 'cubeSwarm', behaviour: 'escort', scale: 1.5, follow: 1.3, params: { side: 1, x: 0.62, y: 0.62, depth: 44 } },
   { body: 'squid', behaviour: 'weld', scale: 1.5, follow: 2.2, params: { ...WELDER, roam: true, ahead: 0.14, span: 6 } },
+  { body: 'dragonfly', behaviour: 'surf', scale: 1.4, follow: 5, params: { lap: 0.12, direction: 1, height: 3.2 } },
   { body: 'manta', behaviour: 'orbit', scale: 3, follow: 1.5, params: { radius: 62, speed: 0.07, height: 16 } },
   { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 0 } },
-  { body: 'cubeSwarm', behaviour: 'escort', scale: 1.5, follow: 1.3, params: { side: 1, x: 0.62, y: 0.62, depth: 44 } },
   { body: 'monocopter', behaviour: 'escort', scale: 0.9, follow: 1.4, params: { side: 1, x: 0.84, y: -0.45, depth: 22 } },
   { body: 'tensegrity', behaviour: 'orbit', scale: 3, follow: 1.5, params: { radius: 44, speed: 0.09, height: 12 } },
   { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 1 } },
