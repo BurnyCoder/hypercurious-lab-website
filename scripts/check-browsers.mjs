@@ -5,13 +5,15 @@
 // Chromium, Firefox and WebKit (the engine of Safari) with Playwright and
 // checks, in each: no console errors, WebGL running, every platform arriving
 // with its backdrop drawn, each platform flying as one piece (its thrusters
-// staying under its deck), the hologram viewer working from the keyboard, no
-// sideways scrolling on a phone-sized screen, and how long frames take.
+// staying under its deck), the hologram viewer and the note about the artwork
+// working from the keyboard, no sideways scrolling on a phone-sized screen,
+// and how long frames take.
 // In Chromium it also runs the axe-core accessibility rules, saves the
 // accessibility tree (what a screen reader is given) for reading, and measures
 // from photos how well each kind of text stands out from what is drawn around
-// it (scripts/contrast.mjs): the text on the platforms and in the viewer once,
-// the text over the open scene at five screen sizes and five moments each.
+// it (scripts/contrast.mjs): the text on the platforms, in the viewer and in
+// the note about the artwork once, the text over the open scene at five
+// screen sizes and five moments each.
 // Sources: https://playwright.dev/docs/api/class-playwright
 //          https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright
 //
@@ -25,7 +27,7 @@
 //   npm run dev                                        (in another terminal)
 //   npm run check:browsers                             (optionally: -- <site url> --headed | --accessibility-only)
 // Writes results/browser-check.json (browser-check-headed.json with --headed),
-// results/aria-snapshot.yml and results/screenshots/.
+// results/aria-snapshot.yml, results/aria-snapshot-art-note.yml and results/screenshots/.
 // With a site url (the published site, say) it writes
 // results/browser-check-deployed.json (-deployed-headed.json with --headed)
 // instead and leaves the screenshots, the accessibility results and the
@@ -113,6 +115,9 @@ function describePage(page) {
         clipPath: supports('clip-path', 'polygon(0 0, 100% 0, 50% 100%)'),
         textWrapBalance: supports('text-wrap', 'balance'),
         dialog: typeof HTMLDialogElement !== 'undefined' && 'showModal' in HTMLDialogElement.prototype,
+        // The note about the artwork: the attribute, its method and the selector its styles use.
+        // Source: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using#detecting_popover_support
+        popover: 'popover' in HTMLElement.prototype && 'showPopover' in HTMLElement.prototype && CSS.supports('selector(:popover-open)'),
         canvasRoundRect: 'roundRect' in CanvasRenderingContext2D.prototype,
         intersectionObserver: 'IntersectionObserver' in window,
       },
@@ -190,6 +195,65 @@ async function useViewerByKeyboard(page) {
   };
 }
 
+/**
+ * Use the note about the artwork as a visitor without a mouse would, then
+ * dismiss it with a click beside it. The note is a popover opened by plain
+ * buttons, with no script of the site's involved, so this checks what each
+ * engine itself does with `popover` and `popovertarget`.
+ * Source: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
+ */
+async function useArtNoteByKeyboard(page) {
+  // An instant jump to the top: the page scrolls smoothly, and a glide would still be under way.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(600);
+  /** Is the note open, and where is the keyboard focus? */
+  const state = () =>
+    page.evaluate(() => {
+      const note = document.getElementById('about-the-art');
+      const active = document.activeElement;
+      let open = false;
+      try {
+        open = note.matches(':popover-open');
+      } catch {
+        // An engine that does not know the selector has no popovers to open.
+      }
+      return { open, focusInside: note.contains(active), focusOn: active?.closest('.hero, .hud, .footer')?.className.split(' ')[0] ?? '' };
+    });
+  const press = async (key) => {
+    await page.keyboard.press(key);
+    await page.waitForTimeout(350);
+    return state();
+  };
+  // From the hero: Enter opens, Tab goes into the note, Escape closes and gives the focus back.
+  await page.locator('.hero [popovertarget]').focus();
+  const opened = await press('Enter');
+  const afterTab = await press('Tab');
+  const afterEscape = await press('Escape');
+  // From the heads-up display: the same button opens and closes.
+  await page.locator('.hud [popovertarget]').focus();
+  const hudOnce = await press('Enter');
+  const hudTwice = await press('Enter');
+  // From the footer, with the other key that presses a button.
+  await page.locator('.footer [popovertarget]').focus();
+  const fromFooter = await press('Space');
+  // A click on the page beside the note ("light dismiss"). The note is in the
+  // lower left corner; the point is in the upper right quarter, below the
+  // heads-up display's buttons.
+  const { width, height } = page.viewportSize();
+  await page.mouse.click(width * 0.75, height * 0.3);
+  await page.waitForTimeout(350);
+  const afterClick = await state();
+  return {
+    opensWithEnter: opened.open,
+    tabGoesInside: afterTab.open && afterTab.focusInside,
+    escapeCloses: !afterEscape.open,
+    focusReturns: afterEscape.focusOn === 'hero',
+    sameButtonCloses: hudOnce.open && !hudTwice.open,
+    opensWithSpace: fromFooter.open,
+    clickBesideCloses: fromFooter.open && !afterClick.open,
+  };
+}
+
 /** The checks on a desktop-sized window. */
 async function checkDesktop(name, browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
@@ -214,6 +278,8 @@ async function checkDesktop(name, browser) {
   await page.waitForTimeout(2000);
   await saveShot(page, `${name}-hologram`);
   await page.evaluate(() => window.__lab.lightbox.close());
+  // Last, because it scrolls to both ends of the page and moves the mouse (the camera follows it).
+  result.artNote = await useArtNoteByKeyboard(page);
   result.problems = [...problems];
   result.graphicsDriverNotes = problems.driverNotes;
   result.cancelledRequests = problems.cancelledRequests;
@@ -290,7 +356,7 @@ async function measureOverScene(browser) {
   return rows;
 }
 
-/** axe-core in three states of the page, and the accessibility tree. Chromium only. */
+/** axe-core in four states of the page, and the accessibility tree. Chromium only. */
 async function checkAccessibility(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
@@ -304,15 +370,27 @@ async function checkAccessibility(browser) {
     return { rulesPassed: passes.length, violations: brief(violations), needsReview: brief(incomplete) };
   };
   const result = { top: await audit() };
-  await visitPlatforms(page); // so every platform has arrived and is audited as shown
-  result.allPlatformsShown = await audit();
   // axe cannot judge contrast over gradients and canvases, so it is measured from pixels.
-  // Motion is paused for this, so what is behind the text holds still. The
-  // jump to the platform is instant: the page's smooth scrolling would still
-  // be gliding when the photos are taken.
+  // Motion is paused for this, so what is behind the text holds still.
   const screen = '1440 × 900';
   /** Rows for texts measured once, where the page is now. */
   const rowsFor = async (selectors) => (await measureContrast(page, selectors)).map((measured, i) => contrastRow(selectors[i], [measured], { screen }));
+  // The note about the artwork, opened with the method its buttons call
+  // (a mouse on its way to a button would move the camera under the photos).
+  // Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/showPopover
+  await page.evaluate(() => document.getElementById('about-the-art').showPopover());
+  await page.waitForTimeout(600);
+  result.artNoteOpen = await audit();
+  await setPaused(page, true);
+  const noteText = await rowsFor(['#artnote-title', '.artnote__intro', '.artnote__legend dt', '.artnote__legend dd', '.artnote__close']);
+  await setPaused(page, false);
+  // What a screen reader is given of the open note. (Closed, it is not in the accessibility tree at all.)
+  writeFileSync(`${RESULTS}aria-snapshot-art-note.yml`, `${await page.locator('#about-the-art').ariaSnapshot()}\n`);
+  await page.evaluate(() => document.getElementById('about-the-art').hidePopover());
+  await visitPlatforms(page); // so every platform has arrived and is audited as shown
+  result.allPlatformsShown = await audit();
+  // The jump to the platform is instant: the page's smooth scrolling would
+  // still be gliding when the photos are taken.
   await page.evaluate(() => document.querySelectorAll('.platform')[2].scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(1500);
   await setPaused(page, true);
@@ -325,7 +403,7 @@ async function checkAccessibility(browser) {
   await page.waitForTimeout(1500);
   result.viewerOpen = await audit();
   const viewerText = await rowsFor(['#holo-title', '.holo__text', '.holo__source', '.holo__count', '.holo__close', '.holo__step']);
-  result.contrast = [...platformText, ...viewerText];
+  result.contrast = [...platformText, ...viewerText, ...noteText];
   await page.evaluate(() => window.__lab.lightbox.close());
   await setPaused(page, false);
   // The accessibility tree as text: roles and names in reading order.

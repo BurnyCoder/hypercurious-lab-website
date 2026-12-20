@@ -22,11 +22,9 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { DEV_SITE, openSite } from './browser-helpers.mjs';
-import { HERO_TEXT, MOMENTS, SCREENS, WHITE_BACKDROP, contrastRow, measureContrast, setPaused } from './contrast-photos.mjs';
+import { HERO_LINES as TEXT, MOMENTS, SCREENS, WHITE_BACKDROP, contrastRow, measureContrast, setPaused } from './contrast-photos.mjs';
 
 const RESULTS = fileURLToPath(new URL('../results/', import.meta.url));
-/** The hero's own lines; the pause button in HERO_TEXT has a surface of its own. */
-const TEXT = HERO_TEXT.filter((selector) => selector.startsWith('.hero'));
 
 /** The halo planned first: four blurred shadows of the page colour, no rim. */
 const SOFT_HALO = '0 0 2px var(--void), 0 0 5px var(--void), 0 0 12px rgb(5 3 15 / 0.9), 0 0 26px rgb(5 3 15 / 0.7)';

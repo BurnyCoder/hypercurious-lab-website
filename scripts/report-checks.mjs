@@ -42,6 +42,9 @@ function engineRows(report, mode) {
   return Object.entries(report.engines).map(([name, engine]) => {
     const { desktop, phone } = engine;
     const viewer = Object.values(desktop.viewer);
+    // Runs made before the note about the artwork existed have no `artNote`.
+    const note = Object.entries(desktop.artNote ?? {});
+    const noteFailed = note.filter(([, ok]) => !ok).map(([check]) => check);
     const missing = Object.entries(desktop.features).filter(([, supported]) => !supported).map(([feature]) => feature);
     return [
       `${name} ${engine.version}`,
@@ -53,6 +56,7 @@ function engineRows(report, mode) {
       frames(desktop.frameTimes.scrolling),
       `${desktop.visit.platforms - new Set(desktop.visit.failures.map((f) => f.match(/\d+/)[0])).size} of ${desktop.visit.platforms}`,
       `${viewer.filter(Boolean).length} of ${viewer.length}`,
+      note.length ? `${note.length - noteFailed.length} of ${note.length}${noteFailed.length ? ` (not: ${noteFailed.join(', ')})` : ''}` : 'not checked',
       missing.join(', ') || 'none',
       count(desktop.problems.length + phone.problems.length, 'problem'),
       `${phone.noSidewaysScroll ? 'no' : 'YES'}; ${phone.visit.platforms - new Set(phone.visit.failures.map((f) => f.match(/\d+/)[0])).size} of ${phone.visit.platforms}`,
@@ -83,7 +87,7 @@ if (runs.length) {
     'A headless browser has no window and may draw with software instead of the graphics card; a headed one is a normal window. Frame times are the typical frame in ms with a slow frame in brackets (95 of 100 frames are faster); 16.7 ms is 60 frames per second.',
     '',
     table(
-      ['Engine', 'Mode', 'Graphics hardware as reported', 'Quality tier', 'Frames: hero', 'Frames: platform', 'Frames: scrolling', 'Platforms arrived with a drawn backdrop', 'Viewer keyboard checks', 'Missing features', 'Console and network', 'Phone size: sideways scroll; platforms arrived'],
+      ['Engine', 'Mode', 'Graphics hardware as reported', 'Quality tier', 'Frames: hero', 'Frames: platform', 'Frames: scrolling', 'Platforms arrived with a drawn backdrop', 'Viewer keyboard checks', 'Art note keyboard checks', 'Missing features', 'Console and network', 'Phone size: sideways scroll; platforms arrived'],
       runs.flatMap((run) => engineRows(run.report, run.mode)),
     ),
     '',
@@ -117,13 +121,14 @@ if (runs.length) {
 // --- Accessibility rules and contrast ----------------------------------------------------------
 const accessibility = load('browser-check.json')?.accessibility;
 if (accessibility) {
-  const states = { top: 'Top of the page', allPlatformsShown: 'All platforms shown', viewerOpen: 'Hologram viewer open' };
+  const states = { top: 'Top of the page', artNoteOpen: 'Note about the artwork open', allPlatformsShown: 'All platforms shown', viewerOpen: 'Hologram viewer open' };
   out.push(
     '## Accessibility rules (axe-core, Chromium)',
     '',
     table(
       ['State of the page', 'Rules passed', 'Violations', 'Left for a person to judge'],
-      Object.entries(states).map(([key, label]) => {
+      // A report written before a state was audited does not have it.
+      Object.entries(states).filter(([key]) => accessibility[key]).map(([key, label]) => {
         const a = accessibility[key];
         const list = (items) => items.map((item) => `${item.id} (${item.nodes})`).join(', ') || 'none';
         return [label, a.rulesPassed, list(a.violations), list(a.needsReview)];
@@ -155,7 +160,7 @@ if (accessibility) {
     out.push(
       '### Text over the open scene',
       '',
-      'The hero, the pause button and the footer have the 3D scene itself behind them. Each is measured on a page of its own per screen size, on the highest quality tier (it adds the glow, so the backdrop is at its brightest; the phone size on the lowest tier, which a phone gets), at five moments of the moving scene. "Near-worst" is that of the worst moment, and a text passes only if it passes at every moment. "Over white" is the near-worst contrast with the scene replaced by pure white, the brightest it could ever be.',
+      'The hero, the buttons of the heads-up display and the footer have the 3D scene itself behind them (the line about the artwork, the buttons that open its note and the buttons of the heads-up display through a dark surface of their own that is not fully opaque). Each is measured on a page of its own per screen size, on the highest quality tier (it adds the glow, so the backdrop is at its brightest; the phone size on the lowest tier, which a phone gets), at five moments of the moving scene. "Near-worst" is that of the worst moment, and a text passes only if it passes at every moment. "Over white" is the near-worst contrast with the scene replaced by pure white, the brightest it could ever be.',
       '',
       `${shown.length - failing.length} of ${shown.length} measured texts pass.${failing.length ? ` Failing: ${failing.map((c) => `\`${c.selector}\` at ${c.screen}`).join(', ')}.` : ''}`,
       '',
@@ -177,9 +182,9 @@ if (accessibility) {
         ]),
       ),
       '',
-      '### Text on the platforms and in the viewer',
+      '### Text on the platforms, in the viewer and in the note about the artwork',
       '',
-      'This text has a surface of its own behind it (a deck, the viewer). Measured once, at 1440 × 900.',
+      'This text has a surface of its own behind it (a deck, the viewer, the note). Measured once, at 1440 × 900.',
       '',
     );
   }
@@ -313,7 +318,7 @@ if (existsSync(`${RESULTS}nvda-transcript.txt`)) {
   out.push(
     '## Screen reader',
     '',
-    `From \`npm run check:screen-reader\`: ${lines[1].replace(/^# /, '')}. ${lines.find((l) => /utterances\.$/.test(l)).replace(/^# /, '')} What NVDA said is in [nvda-transcript.txt](nvda-transcript.txt); the page's full reading order, as the browser gives it to a screen reader, is in [aria-snapshot.yml](aria-snapshot.yml).`,
+    `From \`npm run check:screen-reader\`: ${lines[1].replace(/^# /, '')}. ${lines.find((l) => /utterances\.$/.test(l)).replace(/^# /, '')} What NVDA said is in [nvda-transcript.txt](nvda-transcript.txt); the page's full reading order, as the browser gives it to a screen reader, is in [aria-snapshot.yml](aria-snapshot.yml)${existsSync(`${RESULTS}aria-snapshot-art-note.yml`) ? ', and that of the note about the artwork, which is part of it only while the note is open, in [aria-snapshot-art-note.yml](aria-snapshot-art-note.yml)' : ''}.`,
     '',
   );
 }

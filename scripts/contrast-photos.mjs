@@ -135,14 +135,22 @@ export const SCREENS = [[1894, 900], [1440, 900], [1280, 720], [820, 1180], [390
 /** How many moments of the moving scene each of those texts is measured at. */
 export const MOMENTS = 5;
 /**
- * The text that floats over the open scene: at the top of the page,
+ * The hero's lines that lie on the scene itself, protected by a rim, a halo
+ * and a shade (compare-text-protection.mjs compares ways of doing that).
  * (The scroll cue is measured by the span that holds its words. The cue itself
  * also draws a capsule outline in the text colour, which the photos would take
  * for letters; it is a drawing, and this check is about text.)
  */
-export const HERO_TEXT = ['.hero__eyebrow', '.hero__tagline', '.hero__lead', '.hero__lead a', '.hero__cue span', '.hud__pause span'];
+export const HERO_LINES = ['.hero__eyebrow', '.hero__tagline', '.hero__lead', '.hero__lead a', '.hero__cue span'];
+/**
+ * The text that floats over the open scene: at the top of the page (the
+ * hero's lines, then the texts with a dark surface of their own: the line
+ * about the artwork with its button, and the two buttons of the heads-up
+ * display, whose labels are hidden on narrow screens),
+ */
+export const HERO_TEXT = [...HERO_LINES, '.hero__art-text', '.hero__art .artbtn', '.hud__art span', '.hud__pause span'];
 /** and at its end. */
-export const FOOTER_TEXT = ['.footer__name', '.footer__links a', '.footer__note'];
+export const FOOTER_TEXT = ['.footer__name', '.footer__links a', '.footer__links .artbtn', '.footer__note'];
 /** Hides the scene and puts pure white in its place: the brightest thing that could ever be behind the text. */
 export const WHITE_BACKDROP = '#collider { visibility: hidden !important; } #space { background: #fff !important; }';
 
