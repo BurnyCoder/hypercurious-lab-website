@@ -32,6 +32,21 @@ export function copyPositions(mesh) {
   });
 }
 
+/**
+ * How many draw calls an object tree costs per frame: three.js issues one for
+ * every visible mesh, line set, point set and sprite, and an instanced mesh
+ * counts once however many copies it holds.
+ * Source: https://threejs.org/docs/#api/en/objects/InstancedMesh
+ *         https://threejs.org/docs/#api/en/core/Object3D.traverseVisible
+ */
+export function drawCalls(root) {
+  let count = 0;
+  root.traverseVisible((part) => {
+    if (part.isMesh || part.isLine || part.isPoints || part.isSprite) count += 1;
+  });
+  return count;
+}
+
 /** Where the magnets of a set (src/scene/magnets.js) are: the middle of each, nothing for a hidden one. */
 export const magnetPositions = (set) => copyPositions(set.tubes);
 

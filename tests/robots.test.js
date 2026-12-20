@@ -14,7 +14,7 @@ import { createConstruction } from '../src/scene/construction.js';
 import { GRIP, MAGNET, MAGNETS, SEAM, SITE_SLOTS, carriedPoint, depotPlace, siteState, slotCentre, slotOfAngle, weldable, weldTask } from '../src/scene/sitePlan.js';
 import { createFleet, MORPHOLOGIES, ROSTER } from '../src/robots/fleet.js';
 import { BEHAVIOURS, patrol, surf, orbit, flock, escort, probe, probeStation, screenToWorld, carry, weld, weldPoint } from '../src/robots/behaviours.js';
-import { allFinite, drawnTwiceForNothing, firstTime, magnetPositions } from './helpers.js';
+import { allFinite, drawCalls, drawnTwiceForNothing, firstTime, magnetPositions } from './helpers.js';
 
 /** A camera at the origin looking down -Z, described the way behaviours expect. */
 const VIEW = {
@@ -327,6 +327,24 @@ describe('fleet', () => {
     const fleet = createFleet({ count: TIERS.high.robots });
     const bodies = new Set(fleet.robots.filter((robot) => robot.holder.visible).map((robot) => robot.body));
     expect(bodies.size).toBe(12);
+  });
+
+  // What the fleet of each tier cost in draw calls before four robots got
+  // building jobs and the ring got its construction site (counted with
+  // drawCalls on the fleet of commit 5a9ffd1). The building is paid for out of
+  // this budget, so that it adds no draw calls to any tier; the first version
+  // drew 14 more on the low tier. Fewer draw calls are what three.js itself
+  // recommends for rendering speed
+  // (https://threejs.org/docs/#api/en/objects/InstancedMesh). The frame counts
+  // before and after the trim could not tell the two apart, so the budget is a
+  // guard that is cheap to keep, not a measured gain
+  // (reports/reviews/2026-12-20-robots-build-the-collider.md, "What it costs").
+  const DRAWS_BEFORE_THE_BUILDING = { high: 152, medium: 97, low: 53 };
+
+  it.each(Object.entries(TIERS))('robots and construction site of the %s tier cost no more draw calls than the robots alone did before', (name, tier) => {
+    const fleet = createFleet({ count: tier.robots });
+    const site = createConstruction({ pixelRatio: 1 });
+    expect(drawCalls(fleet.object) + drawCalls(site.object)).toBeLessThanOrEqual(DRAWS_BEFORE_THE_BUILDING[name]);
   });
 
   it('draws its glowing see-through parts in one pass', () => {
