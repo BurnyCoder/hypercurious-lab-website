@@ -104,7 +104,10 @@ export function build(palette) {
   });
   const cargo = createCargo(palette, materials);
   cargo.position.y = -2.05;
-  pendulum.add(cable, ...prongs, cargo);
+  // The hook: the point between the tips of the prongs, where a heavier load is slung from.
+  const hook = new THREE.Object3D();
+  hook.position.y = -1.85;
+  pendulum.add(cable, ...prongs, cargo, hook);
 
   group.add(envelope, ...ribs, ...fins, propeller, gondola, core.group, pendulum);
 
@@ -112,6 +115,11 @@ export function build(palette) {
     group,
     core,
     radius: 2.2,
+    /** The glyph in the claw; the fleet hides it on a blimp that carries magnets instead. */
+    cargo,
+    /** Where a load hangs from, and how far that is below the robot's middle when the cable hangs straight. */
+    hook,
+    hookDrop: -pendulum.position.y - hook.position.y,
     update(t) {
       propeller.rotation.z = t * 9;
       // Two swings at slightly different rates trace a slow figure, like a real hanging load.

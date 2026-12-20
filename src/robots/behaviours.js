@@ -17,6 +17,7 @@
 //            normalised device coordinates (-1..1, +y up) }
 import { RING_RADIUS } from '../scene/cameraPath.js';
 import { BEAM_SPEED } from '../scene/beams.js';
+import { carriedPoint, jointPoint, weldTask } from '../scene/sitePlan.js';
 
 const TAU = Math.PI * 2;
 
@@ -189,5 +190,46 @@ export function probe(out, t, p, view) {
   return screenToWorld(out, view, station.x, station.y, p.depth);
 }
 
+/**
+ * Carry: fetch the site's magnets from the depot and lower each into its slot,
+ * by the timetable of the construction site (src/scene/sitePlan.js).
+ * @param {object} p - { drop: how far the robot's middle is above the middle of its load }
+ */
+export function carry(out, t, p) {
+  carriedPoint(out, t);
+  out[1] += p.drop;
+  return out;
+}
+
+/** Scratch task for weldPoint(): which joint, and whether the torch is lit. */
+const task = { joint: 0, on: false };
+
+/**
+ * A point at the joint a welder works on, `reach` world units from the beam.
+ * With the welder's stand-off as `reach` it is where the welder hovers; with
+ * the magnets' radius it is the point on their surface that its torch welds.
+ * Both swing around the pipe together, as a weld runs around a joint.
+ * @param {object} p - { tilt, swing, swingSpeed, phase } and what weldTask() reads
+ * @returns {{joint:number, on:boolean}} the welder's task; the same object on every call
+ */
+export function weldPoint(out, t, p, view, reach) {
+  weldTask(task, t, p, view);
+  jointPoint(out, task.joint, p.tilt + p.swing * Math.sin(t * p.swingSpeed + p.phase), reach);
+  return task;
+}
+
+/**
+ * Weld: hover at a joint of the ring. The site's welder follows the timetable
+ * of the construction site; one with `roam` set hops between joints of the
+ * finished ring ahead of the camera.
+ * @param {object} p - { reach (stand-off from the beam), tilt (radians above
+ *   straight outward), swing, swingSpeed, dwell, phase, and for roaming:
+ *   roam, ahead, span }
+ */
+export function weld(out, t, p, view) {
+  weldPoint(out, t, p, view, p.reach);
+  return out;
+}
+
 /** Behaviours by name, as used in the fleet roster. */
-export const BEHAVIOURS = { patrol, surf, orbit, flock, escort, probe };
+export const BEHAVIOURS = { patrol, surf, orbit, flock, escort, probe, carry, weld };

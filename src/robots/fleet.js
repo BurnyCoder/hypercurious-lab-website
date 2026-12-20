@@ -18,7 +18,9 @@
 import * as THREE from 'three';
 import { paletteFor } from '../core/color.js';
 import { stationAngle } from '../scene/cameraPath.js';
+import { GRIP } from '../scene/sitePlan.js';
 import { BEHAVIOURS, probeStation, screenToWorld } from './behaviours.js';
+import { createCrew } from './crew.js';
 import { build as jellyfish } from './morphologies/jellyfish.js';
 import { build as manta } from './morphologies/manta.js';
 import { build as serpent } from './morphologies/serpent.js';
@@ -56,26 +58,41 @@ export const MORPHOLOGIES = {
 const FLOCK = { ahead: 0.42, sway: 0.2, swaySpeed: 0.11, weave: 0.23, reach: 12, height: 7, rise: 5, spacing: 5, phase: 2 };
 
 /**
+ * What the welders share (see weld() in behaviours.js): they hover `reach`
+ * from the beam, `tilt` radians above straight outward (the side the camera
+ * flies on), swing around the pipe by `swing`, and stay `dwell` seconds at a
+ * joint when they choose their joints themselves.
+ */
+const WELDER = { reach: 5.5, tilt: 0.9, swing: 0.4, swingSpeed: 0.8, dwell: 9 };
+
+/**
  * The roster, in priority order: a device that can afford N robots gets the
  * first N. The first twelve are the twelve different body plans; the last two
  * are two more origami cranes in other colours, the wingmen of the first
  * crane: together the three fly as a flock. `scale` makes far-away robots
  * bigger so they still read; `follow` is how quickly a robot closes on its
  * target (1/s).
+ *
+ * The robots are the collider's builders, and the first six show it on every
+ * device: the blimp carries the last magnets from the depot into the ring's
+ * open slots (`carry`; `level` keeps it upright under its load), the brittle
+ * star welds them in (`weld`), and the jellyfish hauls a magnet along beside
+ * the visitor (`cargo`). Further down, the squid welds joints of the finished
+ * ring ahead of the camera (`weld` with `roam`).
  */
 export const ROSTER = [
   { body: 'gyro', behaviour: 'probe', scale: 0.9, follow: 2.4, params: { side: 1, x: 0.86, y: 0.1, depth: 17 } },
-  { body: 'jellyfish', behaviour: 'escort', scale: 1, follow: 1.6, params: { side: -1, x: 0.86, y: 0.35, depth: 20 } },
+  { body: 'jellyfish', behaviour: 'escort', scale: 1, follow: 1.6, cargo: true, params: { side: -1, x: 0.86, y: 0.35, depth: 20 } },
+  { body: 'blimp', behaviour: 'carry', scale: 1.9, follow: 1.2, level: true, params: {} },
+  { body: 'brittleStar', behaviour: 'weld', scale: 1.4, follow: 2.2, params: { ...WELDER } },
   { body: 'serpent', behaviour: 'patrol', scale: 1.5, follow: 2.2, params: { ahead: 0.3, sway: 0.16, swaySpeed: 0.19, wind: 0.8, spread: 5.5 } },
   { body: 'dragonfly', behaviour: 'surf', scale: 1.4, follow: 5, params: { lap: 0.12, direction: 1, height: 3.2 } },
+  { body: 'squid', behaviour: 'weld', scale: 1.5, follow: 2.2, params: { ...WELDER, roam: true, ahead: 0.14, span: 6 } },
   { body: 'manta', behaviour: 'orbit', scale: 3, follow: 1.5, params: { radius: 62, speed: 0.07, height: 16 } },
-  { body: 'cubeSwarm', behaviour: 'escort', scale: 1.5, follow: 1.3, params: { side: 1, x: 0.62, y: 0.62, depth: 44 } },
-  { body: 'blimp', behaviour: 'escort', scale: 1.1, follow: 0.9, params: { side: -1, x: 0.8, y: -0.4, depth: 26 } },
-  { body: 'squid', behaviour: 'patrol', scale: 1.5, follow: 2.2, params: { ahead: 0.52, sway: 0.2, swaySpeed: 0.15, wind: -0.6, spread: 7 } },
   { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 0 } },
+  { body: 'cubeSwarm', behaviour: 'escort', scale: 1.5, follow: 1.3, params: { side: 1, x: 0.62, y: 0.62, depth: 44 } },
   { body: 'monocopter', behaviour: 'escort', scale: 0.9, follow: 1.4, params: { side: 1, x: 0.84, y: -0.45, depth: 22 } },
   { body: 'tensegrity', behaviour: 'orbit', scale: 3, follow: 1.5, params: { radius: 44, speed: 0.09, height: 12 } },
-  { body: 'brittleStar', behaviour: 'patrol', scale: 1.4, follow: 2.2, params: { ahead: 0.74, sway: 0.18, swaySpeed: 0.12, wind: 0.5, spread: 4.5 } },
   { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 1 } },
   { body: 'crane', behaviour: 'flock', scale: 1.5, follow: 2, params: { ...FLOCK, slot: 2 } },
 ];
@@ -128,6 +145,10 @@ export function createFleet({ count = ROSTER.length, stations = 20 } = {}) {
     holder.scale.setScalar(entry.scale);
     holder.visible = index < count;
     object.add(holder);
+    // A robot that carries magnets hovers so that its hook, plus the slings, ends on the magnet's middle;
+    // the glyph it would otherwise hold in its claw is put away.
+    const carrying = entry.behaviour === 'carry' ? { drop: model.hookDrop * entry.scale + GRIP } : null;
+    if (carrying) model.cargo.visible = false;
     return {
       ...entry,
       index,
@@ -137,7 +158,7 @@ export function createFleet({ count = ROSTER.length, stations = 20 } = {}) {
       behaviour: BEHAVIOURS[entry.behaviour],
       behaviourName: entry.behaviour,
       // A different phase per robot, so none of them move in step.
-      params: { phase: index * 2.4, ...entry.params },
+      params: { phase: index * 2.4, ...entry.params, ...carrying },
       clock: index * 7.3, // offset added to time for this robot's own animation
       velocity: new THREE.Vector3(),
       rolling: 0, // 0 = not rolling, otherwise progress 0..1
@@ -184,6 +205,8 @@ export function createFleet({ count = ROSTER.length, stations = 20 } = {}) {
   };
   let focus = null; // platform box in NDC, set by the page each frame
   let visibleCount = count;
+  /** Reports the builders' claw, loads and torches to the construction site (src/robots/crew.js). */
+  const crew = createCrew(robots);
 
   /** Refresh `view` from the camera and the flight progress. */
   function readView(camera, progress) {
@@ -317,7 +340,12 @@ export function createFleet({ count = ROSTER.length, stations = 20 } = {}) {
           // Parked (or first frame): sit exactly on the target.
           holder.position.copy(targetVector);
           robot.velocity.set(0, 0, 0);
-          if (!robot.placed) holder.lookAt(camera.position); // start facing the visitor
+          if (!robot.placed) {
+            // Start facing the visitor; a robot that stays level looks at the camera's place at its own height.
+            toCamera.copy(camera.position);
+            if (robot.level) toCamera.y = holder.position.y;
+            holder.lookAt(toCamera);
+          }
           robot.placed = true;
         } else {
           previous.copy(holder.position);
@@ -331,6 +359,7 @@ export function createFleet({ count = ROSTER.length, stations = 20 } = {}) {
           const travelling = Math.min(1, speed / (3 * robot.scale));
           toCamera.copy(camera.position).sub(holder.position).normalize();
           facing.copy(robot.velocity).normalize().multiplyScalar(travelling).addScaledVector(toCamera, 1 - travelling);
+          if (robot.level) facing.y = 0; // it turns, but never pitches: its load hangs straight down
           if (facing.lengthSq() > 1e-6) {
             // Matrix4.lookAt(eye, target, up) builds a rotation whose +Z points
             // from target to eye, so passing `facing` as the eye aims +Z along it.
@@ -353,6 +382,8 @@ export function createFleet({ count = ROSTER.length, stations = 20 } = {}) {
       }
 
       updateScan(time, moving);
+      // Tell the construction site where the builders are (the scene puts its `crew` on the frame).
+      if (frame.crew) crew.report(frame.crew, time, view);
     },
   };
 }
