@@ -48,6 +48,9 @@ There is exactly one `requestAnimationFrame` loop (`src/core/loop.js`). Every an
 |---|---|
 | `galaxy.js` | The spiral galaxy and distant stars as points with additive blending |
 | `collider.js` | The ring of magnet segments (instanced) and the detector stations |
+| `sitePlan.js` | No drawing: which magnet slots exist, which are still open, the timetable of the construction site and the path of a carried magnet (pure functions of time) |
+| `magnets.js` | How one magnet is drawn, as a set of instanced copies; used by the ring and by the construction site, so both draw the same part |
+| `construction.js` | The construction site: its magnets (in the rack, in flight, in place), scaffold hoops, slings, torch beams and sparks |
 | `beams.js` | Two counter-rotating beams of particle bunches |
 | `collisions.js` | The spray of curved tracks when a collision fires |
 | `glyphs.js` | Drifting mathematical symbols |
@@ -55,9 +58,23 @@ There is exactly one `requestAnimationFrame` loop (`src/core/loop.js`). Every an
 
 `WebGLRenderer` is used, not `WebGPURenderer`, because the scene relies on `ShaderMaterial` and the post-processing composer.
 
+### The construction site
+
+The artwork shows robots building the collider, so one stretch of the ring is unfinished. `sitePlan.js` leaves six of the 168 magnet slots open (`SITE_SLOTS`), on the stretch between the last and the first station: the lap never flies through it, and it faces the camera in the hero, from the last platform and in the closing shot from above. `collider.js` skips those slots; `construction.js` owns their magnets.
+
+`siteState(time)` is the timetable, a pure function of animation time: magnet `index` is in stage `deliver` (carried from the depot to above its slot), `lower` (let down into it) or `weld`, and after the last one the site is `done`. A magnet takes `CYCLE` (75 s). The clock starts with the first magnet already above its slot, so a visitor sees work at once. Because the state depends on nothing but the time, it never takes a magnet out again, it stands still when the animation is paused, and a reload starts it over. `carriedPoint(time)` is where the magnet in flight is; `weldTask()` says which joint a welder works on and whether its torch is lit.
+
+The site and the robots meet in one small object, `crew`. The site creates it; the fleet (below) writes into it every frame where the carrier's claw is, where robots that haul a magnet have their hooks, and for each welder where it is, which point it welds and whether it has arrived. `src/scene/index.js` updates the site after the fleet, so the magnet hangs from the claw as it is in that frame, cable swing included, and is handed over to its slot while it is lowered (it ends exactly on the slot). Without a fleet the magnets follow `carriedPoint` and nothing is welded: the gap still closes on schedule.
+
+Sparks are one pool of 96 points. Throwing a spark overwrites one entry (where, when, which way); its flight is computed in the vertex shader from the time uniform, as in `collisions.js`, so sparks cost no work per frame. Sparks are thrown only while animation time advances. The weld is drawn at the seam just outside the collars of the two magnets that meet (`SEAM`); at the collars' own radius its glow was hidden inside them.
+
 ## Robots (`src/robots/`)
 
-Each file in `morphologies/` builds one body plan from three.js primitives and returns `{ group, update }`. `behaviours.js` holds pure functions that answer “where does this robot want to be at time t” (patrol the ring, surf a beam, orbit the galaxy, flock, escort the camera, probe the platform in view). The flock is a fixed V formation on one shared path, not a simulation of flocking: a member's place depends only on the time and on its slot, so it can be tested and parked like every other behaviour (the comment on `flock()` says how that relates to [boids](https://www.red3d.com/cwr/boids/)). `fleet.js` assigns body plans and behaviours, flies each robot toward its target with a soft lag, turns robots toward the pointer and handles clicks (barrel roll).
+Each file in `morphologies/` builds one body plan from three.js primitives and returns `{ group, update }`. `behaviours.js` holds pure functions that answer “where does this robot want to be at time t” (patrol the ring, surf a beam, orbit the galaxy, flock, escort the camera, probe the platform in view, carry the site's magnets, weld a joint). The flock is a fixed V formation on one shared path, not a simulation of flocking: a member's place depends only on the time and on its slot, so it can be tested and parked like every other behaviour (the comment on `flock()` says how that relates to [boids](https://www.red3d.com/cwr/boids/)). `fleet.js` assigns body plans and behaviours, flies each robot toward its target with a soft lag, turns robots toward the pointer and handles clicks (barrel roll).
+
+Four robots have building jobs. `carry` follows `carriedPoint` of the site plan, raised by the length of the cable and slings, so the blimp's hook ends on the magnet; the blimp is kept level (`level` in the roster), since its load hangs straight down. `weld` hovers at the joint that `weldTask` names: the brittle star follows the site's timetable, the squid (`roam`) picks joints of the finished ring a little ahead of the camera and never one next to an open slot or under a detector. The jellyfish keeps its escort behaviour and has `cargo` set: a magnet is slung under it. `crew.js` writes the report the construction site draws from (previous section). The roster is in priority order and the carrier, the site's welder and the hauler are among its first six, so the lowest quality tier shows the building too.
+
+The building is paid for out of the draw calls the fleet cost before it. three.js issues one draw call per visible mesh, and [fewer draw calls render faster](https://threejs.org/docs/#api/en/objects/InstancedMesh). So the blimp's fixed parts are merged into one mesh per material ([`mergeGeometries`](https://threejs.org/docs/#examples/en/utils/BufferGeometryUtils.mergeGeometries): ten draw calls instead of eighteen), and the sixth place of the roster goes to the cube swarm, the cheapest body. A test holds every tier to it: robots and construction site together cost no more draw calls than the robots alone did before. This is a guard, not a measured gain: the frame counts could not tell the version with fourteen more draw calls from the one without. Both measurements are in the [review](../reports/reviews/2026-12-20-robots-build-the-collider.md#what-it-costs).
 
 ## Backdrops (`src/sketches/`)
 

@@ -41,7 +41,7 @@ npm run fetch:figures       # downloads the figures at the same commits
 
 **Change a project's figures.** Edit the `figures` paths in `content/projects.js`, then run `npm run fetch:figures`.
 
-**Change what the page says about the artwork.** Edit the `art` block of `content/microcopy.js`. A legend entry is a `term` and a `text`; add or remove entries freely, the page and the tests follow the list.
+**Change what the page says about the artwork.** Edit the `art` block of `content/microcopy.js`. A legend entry is a `term` and a `text`; add or remove entries freely, the page and the tests follow the list. One entry is tied to the scene: “The flying robots” says what the robots can be seen doing (carrying magnet segments and welding them into the ring's last open stretch), and a test in `tests/render-html.test.js` holds it to that. If the scene changes, change the sentence and that test together.
 
 **Re-take the README screenshots.** With `npm run dev` running: `npm run capture:screenshots`.
 
