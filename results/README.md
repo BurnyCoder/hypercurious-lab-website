@@ -6,23 +6,23 @@ Written by `npm run report:checks` from the other files in this folder. Do not e
 
 From `npm run check:browsers`; `-- --headed` opens windows, and a site address as an argument checks a deployed copy of the site instead of the code in this folder.
 
-- `browser-check.json`: headless, 2026-12-19, http://localhost:5173/hypercurious-lab-website/
+- `browser-check.json`: headless, 2026-12-20, http://localhost:5173/hypercurious-lab-website/
 - `browser-check-headed.json`: headed, 2026-12-07, http://localhost:5173/hypercurious-lab-website/
 - `browser-check-deployed-headed.json`: headed, deployed site, 2026-12-08, https://burnycoder.github.io/hypercurious-lab-website/
 
 A headless browser has no window and may draw with software instead of the graphics card; a headed one is a normal window. Frame times are the typical frame in ms with a slow frame in brackets (95 of 100 frames are faster); 16.7 ms is 60 frames per second.
 
-| Engine | Mode | Graphics hardware as reported | Quality tier | Frames: hero | Frames: platform | Frames: scrolling | Platforms arrived with a drawn backdrop | Viewer keyboard checks | Missing features | Console and network | Phone size: sideways scroll; platforms arrived |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| chromium 159.0.8154.6 | headless | Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)) | high → low | 66.6 (249.9) | 50 (50.1) | 50 (66.7) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headless | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | low | 66.7 (85.2) | 133.5 (164.5) | 262.7 (449.5) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headless | Apple GPU | low | 91 (102) | 128 (145) | 160 (204) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| chromium 159.0.8154.6 | headed | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.1) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headed | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.2) | 16.7 (18.9) | 16.7 (18.9) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headed | Apple GPU | low | 47 (55) | 88 (96) | 91 (103) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.3) | 16.7 (17) | 16.7 (17) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 18.2 (163.7) | 17 (18.3) | 16.8 (33.4) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
-| webkit 27.2 | headed, deployed site | Apple GPU | low | 72 (85) | 108 (127) | 189 (218) | 20 of 20 | 6 of 6 | none | 0 problems | no; 20 of 20 |
+| Engine | Mode | Graphics hardware as reported | Quality tier | Frames: hero | Frames: platform | Frames: scrolling | Platforms arrived with a drawn backdrop | Viewer keyboard checks | Art note keyboard checks | Missing features | Console and network | Phone size: sideways scroll; platforms arrived |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| chromium 159.0.8154.6 | headless | Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)) | high → low | 50 (233.4) | 33.4 (50.1) | 50 (83.3) | 20 of 20 | 6 of 6 | 7 of 7 | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headless | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | low | 50.1 (67.7) | 133.2 (198.4) | 267.2 (415.4) | 20 of 20 | 6 of 6 | 7 of 7 | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headless | Apple GPU | low | 94 (110) | 114 (147) | 172 (193) | 20 of 20 | 6 of 6 | 7 of 7 | none | 0 problems | no; 20 of 20 |
+| chromium 159.0.8154.6 | headed | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.1) | 16.7 (16.9) | 16.7 (16.9) | 20 of 20 | 6 of 6 | not checked | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headed | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 16.7 (19.2) | 16.7 (18.9) | 16.7 (18.9) | 20 of 20 | 6 of 6 | not checked | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headed | Apple GPU | low | 47 (55) | 88 (96) | 91 (103) | 20 of 20 | 6 of 6 | not checked | none | 0 problems | no; 20 of 20 |
+| chromium 159.0.8154.6 | headed, deployed site | NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU | high | 16.7 (17.3) | 16.7 (17) | 16.7 (17) | 20 of 20 | 6 of 6 | not checked | none | 0 problems | no; 20 of 20 |
+| firefox 159.0 | headed, deployed site | NVIDIA, NVIDIA GeForce GTX 980 (or similar) | medium | 18.2 (163.7) | 17 (18.3) | 16.8 (33.4) | 20 of 20 | 6 of 6 | not checked | none | 0 problems | no; 20 of 20 |
+| webkit 27.2 | headed, deployed site | Apple GPU | low | 72 (85) | 108 (127) | 189 (218) | 20 of 20 | 6 of 6 | not checked | none | 0 problems | no; 20 of 20 |
 
 No console errors, failed requests or platforms that failed to arrive in any engine or run.
 
@@ -32,12 +32,12 @@ The same command flings the page (4 px per millisecond for 1.2 s) and reads ever
 
 | Engine | Mode | Screen | Readings | One piece | Greatest lean | Level after the fling | On whole pixels when level | Least room beside a deck |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| chromium 159.0.8154.6 | headless | desktop | 85 | yes | 1.6° | yes | yes | 44.4 px |
-| chromium 159.0.8154.6 | headless | phone size, 412 px wide | 328 | yes | 0.56° | yes | yes | 10.1 px |
-| firefox 159.0 | headless | desktop | 49 | yes | 1.6° | yes | yes | 44.4 px |
-| firefox 159.0 | headless | phone size, 390 px wide | 151 | yes | 0.56° | yes | yes | 9.6 px |
-| webkit 27.2 | headless | desktop | 34 | yes | 1.6° | yes | yes | 44.4 px |
-| webkit 27.2 | headless | phone size, 393 px wide | 21 | yes | 0.19° | yes | yes | 13.8 px |
+| chromium 159.0.8154.6 | headless | desktop | 164 | yes | 1.6° | yes | yes | 44.3 px |
+| chromium 159.0.8154.6 | headless | phone size, 412 px wide | 367 | yes | 0.56° | yes | yes | 10.1 px |
+| firefox 159.0 | headless | desktop | 27 | yes | 1.56° | yes | yes | 45.1 px |
+| firefox 159.0 | headless | phone size, 390 px wide | 80 | yes | 0.56° | yes | yes | 9.6 px |
+| webkit 27.2 | headless | desktop | 33 | yes | 1.6° | yes | yes | 44.4 px |
+| webkit 27.2 | headless | phone size, 393 px wide | 11 | yes | 0.46° | yes | yes | 10.8 px |
 | chromium 159.0.8154.6 | headed, deployed site | desktop | 470 | yes | 1.6° | yes | yes | 44.3 px |
 | chromium 159.0.8154.6 | headed, deployed site | phone size, 412 px wide | 460 | yes | 0.56° | yes | yes | 10.1 px |
 | firefox 159.0 | headed, deployed site | desktop | 420 | yes | 1.6° | yes | yes | 44.3 px |
@@ -49,8 +49,9 @@ The same command flings the page (4 px per millisecond for 1.2 s) and reads ever
 
 | State of the page | Rules passed | Violations | Left for a person to judge |
 | --- | --- | --- | --- |
-| Top of the page | 35 | none | color-contrast (30) |
-| All platforms shown | 35 | none | color-contrast (218) |
+| Top of the page | 35 | none | color-contrast (19) |
+| Note about the artwork open | 37 | none | color-contrast (30), label-content-name-mismatch (1) |
+| All platforms shown | 35 | none | color-contrast (219) |
 | Hologram viewer open | 20 | none | color-contrast (7), label-content-name-mismatch (3) |
 
 ## Text contrast, measured from pixels
@@ -59,82 +60,107 @@ axe cannot judge text over gradients and a moving scene, so each text is photogr
 
 ### Text over the open scene
 
-The hero, the pause button and the footer have the 3D scene itself behind them. Each is measured on a page of its own per screen size, on the highest quality tier (it adds the glow, so the backdrop is at its brightest; the phone size on the lowest tier, which a phone gets), at five moments of the moving scene. "Near-worst" is that of the worst moment, and a text passes only if it passes at every moment. "Over white" is the near-worst contrast with the scene replaced by pure white, the brightest it could ever be.
+The hero, the buttons of the heads-up display and the footer have the 3D scene itself behind them (the line about the artwork, the buttons that open its note and the buttons of the heads-up display through a dark surface of their own that is not fully opaque). Each is measured on a page of its own per screen size, on the highest quality tier (it adds the glow, so the backdrop is at its brightest; the phone size on the lowest tier, which a phone gets), at five moments of the moving scene. "Near-worst" is that of the worst moment, and a text passes only if it passes at every moment. "Over white" is the near-worst contrast with the scene replaced by pure white, the brightest it could ever be.
 
-43 of 43 measured texts pass.
+61 of 61 measured texts pass.
 
 The "before" columns are the same measurement on 2026-12-18, before the text over the scene got a dark rim and halo, and the hero a shade behind its lower lines (`scene-contrast-before.json`): 25 of 43 measured texts passed then.
 
 | Text (CSS selector) | Screen | Quality tier | Size | Required | Typical | Near-worst | Passes | Backdrop: median, brightest | Over white | Near-worst before | Over white before |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `.hero__eyebrow` | 1894 × 900 | high | 14.4 px | 4.5:1 | 15.31:1 | 14.29:1 | yes | 0.001, 0.015 | 7.26:1 (passes) | 8.34:1 (passes) | 1.32:1 (fails) |
-| `.hero__tagline` | 1894 × 900 | high | 32 px | 3:1 | 17.61:1 | 16.83:1 | yes | 0.001, 0.056 | 14.36:1 (passes) | 1.16:1 (fails) | 1.16:1 (fails) |
-| `.hero__lead` | 1894 × 900 | high | 20 px | 4.5:1 | 17.62:1 | 17.17:1 | yes | 0.001, 0.059 | 15.47:1 (passes) | 1.52:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 1894 × 900 | high | 20 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.017 | 14.87:1 (passes) | 3.46:1 (fails) | 1.34:1 (fails) |
-| `.hero__cue span` | 1894 × 900 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.61:1 | yes | 0.001, 0.026 | 6.08:1 (passes) | 1.62:1 (fails) | 3.22:1 (fails) |
-| `.hud__pause span` | 1894 × 900 | high | 10.88 px | 4.5:1 | 10.31:1 | 10.22:1 | yes | 0.007, 0.007 | 3.07:1 (fails) | 10.22:1 (passes) | 3.07:1 (fails) |
-| `.footer__name` | 1894 × 900 | high | 32 px | 3:1 | 11.83:1 | 8.68:1 | yes | 0.026, 0.296 | 1.16:1 (fails) | 8.71:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 1894 × 900 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.015 | 14.52:1 (passes) | 3.83:1 (fails) | 1.34:1 (fails) |
-| `.footer__note` | 1894 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.48:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.6:1 (passes) | 6.22:1 (passes) |
-| `.hero__eyebrow` | 1440 × 900 | high | 14.4 px | 4.5:1 | 15.31:1 | 14.53:1 | yes | 0.001, 0.01 | 7.29:1 (passes) | 10.35:1 (passes) | 1.34:1 (fails) |
-| `.hero__tagline` | 1440 × 900 | high | 32 px | 3:1 | 17.61:1 | 17.06:1 | yes | 0.001, 0.026 | 14.43:1 (passes) | 3.09:1 (passes) | 1.15:1 (fails) |
-| `.hero__lead` | 1440 × 900 | high | 20 px | 4.5:1 | 17.62:1 | 17.37:1 | yes | 0.001, 0.026 | 15.47:1 (passes) | 3.51:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 1440 × 900 | high | 20 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.013 | 14.63:1 (passes) | 4.14:1 (fails) | 1.34:1 (fails) |
-| `.hero__cue span` | 1440 × 900 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.91:1 | yes | 0.001, 0.007 | 6.08:1 (passes) | 4.13:1 (fails) | 3.22:1 (fails) |
-| `.hud__pause span` | 1440 × 900 | high | 10.88 px | 4.5:1 | 10.22:1 | 10.07:1 | yes | 0.007, 0.009 | 3.07:1 (fails) | 10.07:1 (passes) | 3.07:1 (fails) |
-| `.footer__name` | 1440 × 900 | high | 32 px | 3:1 | 11.9:1 | 7.93:1 | yes | 0.025, 0.296 | 1.16:1 (fails) | 7.73:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 1440 × 900 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.015 | 14.52:1 (passes) | 4.12:1 (fails) | 1.34:1 (fails) |
-| `.footer__note` | 1440 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.24:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.75:1 (passes) | 6.22:1 (passes) |
-| `.hero__eyebrow` | 1280 × 720 | high | 14.4 px | 4.5:1 | 15.31:1 | 14.43:1 | yes | 0.001, 0.024 | 7.5:1 (passes) | 9.65:1 (passes) | 1.33:1 (fails) |
-| `.hero__tagline` | 1280 × 720 | high | 32 px | 3:1 | 17.61:1 | 17.07:1 | yes | 0.001, 0.021 | 14.43:1 (passes) | 3.87:1 (passes) | 1.15:1 (fails) |
-| `.hero__lead` | 1280 × 720 | high | 19.52 px | 4.5:1 | 17.63:1 | 17.29:1 | yes | 0.001, 0.014 | 15.48:1 (passes) | 3.09:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 1280 × 720 | high | 19.52 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.013 | 14.76:1 (passes) | 6.92:1 (passes) | 1.34:1 (fails) |
-| `.hero__cue span` | 1280 × 720 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.81:1 | yes | 0.001, 0.022 | 6.08:1 (passes) | 2.02:1 (fails) | 3.22:1 (fails) |
-| `.hud__pause span` | 1280 × 720 | high | 10.88 px | 4.5:1 | 10.15:1 | 9.82:1 | yes | 0.008, 0.01 | 3.07:1 (fails) | 9.8:1 (passes) | 3.07:1 (fails) |
-| `.footer__name` | 1280 × 720 | high | 32 px | 3:1 | 10.94:1 | 6.62:1 | yes | 0.032, 0.718 | 1.16:1 (fails) | 6.6:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 1280 × 720 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.017 | 14.52:1 (passes) | 5.21:1 (passes) | 1.34:1 (fails) |
-| `.footer__note` | 1280 × 720 | high | 13.6 px | 4.5:1 | 10.73:1 | 7.64:1 | yes | 0.005, 0.043 | 6.22:1 (passes) | 7.95:1 (passes) | 6.22:1 (passes) |
-| `.hero__eyebrow` | 820 × 1180 | high | 12.79 px | 4.5:1 | 15.3:1 | 14.2:1 | yes | 0.001, 0.012 | 6.03:1 (passes) | 9.1:1 (passes) | 1.32:1 (fails) |
-| `.hero__tagline` | 820 × 1180 | high | 25.1 px | 3:1 | 17.61:1 | 16.62:1 | yes | 0.001, 0.066 | 13.86:1 (passes) | 1.14:1 (fails) | 1.15:1 (fails) |
-| `.hero__lead` | 820 × 1180 | high | 17.68 px | 4.5:1 | 17.68:1 | 17.19:1 | yes | 0.001, 0.02 | 15.65:1 (passes) | 2.11:1 (fails) | 1.8:1 (fails) |
-| `.hero__lead a` | 820 × 1180 | high | 17.68 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.017 | 14.97:1 (passes) | 3.98:1 (fails) | 1.34:1 (fails) |
-| `.hero__cue span` | 820 × 1180 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.77:1 | yes | 0.001, 0.011 | 6.08:1 (passes) | 2.64:1 (fails) | 3.22:1 (fails) |
+| `.hero__eyebrow` | 1894 × 900 | high | 14.4 px | 4.5:1 | 15.31:1 | 14.47:1 | yes | 0.001, 0.021 | 7.26:1 (passes) | 8.34:1 (passes) | 1.32:1 (fails) |
+| `.hero__tagline` | 1894 × 900 | high | 32 px | 3:1 | 17.61:1 | 16.95:1 | yes | 0.001, 0.051 | 14.41:1 (passes) | 1.16:1 (fails) | 1.16:1 (fails) |
+| `.hero__lead` | 1894 × 900 | high | 20 px | 4.5:1 | 17.61:1 | 17.07:1 | yes | 0.001, 0.097 | 15.47:1 (passes) | 1.52:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 1894 × 900 | high | 20 px | 4.5:1 | 15.4:1 | 15.08:1 | yes | 0.001, 0.035 | 14.63:1 (passes) | 3.46:1 (fails) | 1.34:1 (fails) |
+| `.hero__cue span` | 1894 × 900 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.9:1 | yes | 0.001, 0.016 | 6.08:1 (passes) | 1.62:1 (fails) | 3.22:1 (fails) |
+| `.hero__art-text` | 1894 × 900 | high | 14.72 px | 4.5:1 | 10.85:1 | 10.41:1 | yes | 0.004, 0.016 | 8.18:1 (passes) |  |  |
+| `.hero__art .artbtn` | 1894 × 900 | high | 11.52 px | 4.5:1 | 15.19:1 | 15:1 | yes | 0.001, 0.003 | 14.59:1 (passes) |  |  |
+| `.hud__art span` | 1894 × 900 | high | 10.88 px | 4.5:1 | 10.75:1 | 10.32:1 | yes | 0.004, 0.007 | 6.22:1 (passes) |  |  |
+| `.hud__pause span` | 1894 × 900 | high | 10.88 px | 4.5:1 | 10.86:1 | 10.81:1 | yes | 0.004, 0.004 | 6.22:1 (passes) | 10.22:1 (passes) | 3.07:1 (fails) |
+| `.footer__name` | 1894 × 900 | high | 32 px | 3:1 | 11.9:1 | 8.38:1 | yes | 0.025, 0.347 | 1.16:1 (fails) | 8.71:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 1894 × 900 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.014 | 15.15:1 (passes) | 3.83:1 (fails) | 1.34:1 (fails) |
+| `.footer__links .artbtn` | 1894 × 900 | high | 11.52 px | 4.5:1 | 14.48:1 | 13.54:1 | yes | 0.004, 0.012 | 8.31:1 (passes) |  |  |
+| `.footer__note` | 1894 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.61:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.6:1 (passes) | 6.22:1 (passes) |
+| `.hero__eyebrow` | 1440 × 900 | high | 14.4 px | 4.5:1 | 15.31:1 | 14.54:1 | yes | 0.001, 0.009 | 7.29:1 (passes) | 10.35:1 (passes) | 1.34:1 (fails) |
+| `.hero__tagline` | 1440 × 900 | high | 32 px | 3:1 | 17.61:1 | 17.04:1 | yes | 0.001, 0.032 | 14.43:1 (passes) | 3.09:1 (passes) | 1.15:1 (fails) |
+| `.hero__lead` | 1440 × 900 | high | 20 px | 4.5:1 | 17.62:1 | 17.35:1 | yes | 0.001, 0.017 | 15.47:1 (passes) | 3.51:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 1440 × 900 | high | 20 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.019 | 14.87:1 (passes) | 4.14:1 (fails) | 1.34:1 (fails) |
+| `.hero__cue span` | 1440 × 900 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.91:1 | yes | 0.001, 0.012 | 6.08:1 (passes) | 4.13:1 (fails) | 3.22:1 (fails) |
+| `.hero__art-text` | 1440 × 900 | high | 14.72 px | 4.5:1 | 11.01:1 | 10.93:1 | yes | 0.003, 0.011 | 8.18:1 (passes) |  |  |
+| `.hero__art .artbtn` | 1440 × 900 | high | 11.52 px | 4.5:1 | 15.21:1 | 15.1:1 | yes | 0.001, 0.002 | 14.59:1 (passes) |  |  |
+| `.hud__art span` | 1440 × 900 | high | 10.88 px | 4.5:1 | 10.32:1 | 6.22:1 | yes | 0.007, 0.044 | 6.22:1 (passes) |  |  |
+| `.hud__pause span` | 1440 × 900 | high | 10.88 px | 4.5:1 | 10.81:1 | 10.74:1 | yes | 0.004, 0.004 | 6.22:1 (passes) | 10.07:1 (passes) | 3.07:1 (fails) |
+| `.footer__name` | 1440 × 900 | high | 32 px | 3:1 | 11.9:1 | 7.66:1 | yes | 0.025, 0.374 | 1.16:1 (fails) | 7.73:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 1440 × 900 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.014 | 15.15:1 (passes) | 4.12:1 (fails) | 1.34:1 (fails) |
+| `.footer__links .artbtn` | 1440 × 900 | high | 11.52 px | 4.5:1 | 14.48:1 | 13.54:1 | yes | 0.004, 0.013 | 8.31:1 (passes) |  |  |
+| `.footer__note` | 1440 × 900 | high | 13.6 px | 4.5:1 | 10.74:1 | 7.23:1 | yes | 0.004, 0.044 | 6.22:1 (passes) | 7.75:1 (passes) | 6.22:1 (passes) |
+| `.hero__eyebrow` | 1280 × 720 | high | 14.4 px | 4.5:1 | 15.31:1 | 14.43:1 | yes | 0.001, 0.024 | 7.53:1 (passes) | 9.65:1 (passes) | 1.33:1 (fails) |
+| `.hero__tagline` | 1280 × 720 | high | 32 px | 3:1 | 17.61:1 | 17.07:1 | yes | 0.001, 0.023 | 14.43:1 (passes) | 3.87:1 (passes) | 1.15:1 (fails) |
+| `.hero__lead` | 1280 × 720 | high | 19.52 px | 4.5:1 | 17.63:1 | 17.28:1 | yes | 0.001, 0.017 | 15.48:1 (passes) | 3.09:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 1280 × 720 | high | 19.52 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.009 | 14.76:1 (passes) | 6.92:1 (passes) | 1.34:1 (fails) |
+| `.hero__cue span` | 1280 × 720 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.54:1 | yes | 0.001, 0.02 | 6.08:1 (passes) | 2.02:1 (fails) | 3.22:1 (fails) |
+| `.hero__art-text` | 1280 × 720 | high | 14.72 px | 4.5:1 | 11:1 | 10.73:1 | yes | 0.003, 0.014 | 8.18:1 (passes) |  |  |
+| `.hero__art .artbtn` | 1280 × 720 | high | 11.52 px | 4.5:1 | 15.21:1 | 15.14:1 | yes | 0.001, 0.002 | 14.59:1 (passes) |  |  |
+| `.hud__art span` | 1280 × 720 | high | 10.88 px | 4.5:1 | 10.16:1 | 6.64:1 | yes | 0.008, 0.044 | 6.22:1 (passes) |  |  |
+| `.hud__pause span` | 1280 × 720 | high | 10.88 px | 4.5:1 | 10.8:1 | 10.68:1 | yes | 0.004, 0.005 | 6.22:1 (passes) | 9.8:1 (passes) | 3.07:1 (fails) |
+| `.footer__name` | 1280 × 720 | high | 32 px | 3:1 | 10.86:1 | 6.46:1 | yes | 0.033, 0.496 | 1.16:1 (fails) | 6.6:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 1280 × 720 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.016 | 15.15:1 (passes) | 5.21:1 (passes) | 1.34:1 (fails) |
+| `.footer__links .artbtn` | 1280 × 720 | high | 11.52 px | 4.5:1 | 14.3:1 | 13.24:1 | yes | 0.005, 0.016 | 8.31:1 (passes) |  |  |
+| `.footer__note` | 1280 × 720 | high | 13.6 px | 4.5:1 | 10.67:1 | 7.75:1 | yes | 0.005, 0.044 | 6.22:1 (passes) | 7.95:1 (passes) | 6.22:1 (passes) |
+| `.hero__eyebrow` | 820 × 1180 | high | 12.79 px | 4.5:1 | 15.3:1 | 14.29:1 | yes | 0.001, 0.012 | 6.03:1 (passes) | 9.1:1 (passes) | 1.32:1 (fails) |
+| `.hero__tagline` | 820 × 1180 | high | 25.1 px | 3:1 | 17.61:1 | 16.77:1 | yes | 0.001, 0.042 | 13.78:1 (passes) | 1.14:1 (fails) | 1.15:1 (fails) |
+| `.hero__lead` | 820 × 1180 | high | 17.68 px | 4.5:1 | 17.66:1 | 16.96:1 | yes | 0.001, 0.079 | 15.65:1 (passes) | 2.11:1 (fails) | 1.8:1 (fails) |
+| `.hero__lead a` | 820 × 1180 | high | 17.68 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.04 | 15.06:1 (passes) | 3.98:1 (fails) | 1.34:1 (fails) |
+| `.hero__cue span` | 820 × 1180 | high | 11.52 px | 4.5:1 | 11.47:1 | 10.57:1 | yes | 0.001, 0.063 | 6.08:1 (passes) | 2.64:1 (fails) | 3.22:1 (fails) |
+| `.hero__art-text` | 820 × 1180 | high | 13.8 px | 4.5:1 | 10.93:1 | 10.5:1 | yes | 0.004, 0.012 | 8.18:1 (passes) |  |  |
+| `.hero__art .artbtn` | 820 × 1180 | high | 11.52 px | 4.5:1 | 15.19:1 | 15.1:1 | yes | 0.001, 0.002 | 14.59:1 (passes) |  |  |
+| `.hud__art span` | 820 × 1180 | high |  |  |  |  | no letters found |  |  |  |  |
 | `.hud__pause span` | 820 × 1180 | high |  |  |  |  | no letters found |  |  | no letters found |  |
-| `.footer__name` | 820 × 1180 | high | 24.6 px | 3:1 | 12.73:1 | 12.4:1 | yes | 0.021, 0.104 | 1.16:1 (fails) | 12.34:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 820 × 1180 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.006 | 13.85:1 (passes) | 11.1:1 (passes) | 1.34:1 (fails) |
+| `.footer__name` | 820 × 1180 | high | 24.6 px | 3:1 | 12.63:1 | 12.24:1 | yes | 0.021, 0.206 | 1.16:1 (fails) | 12.34:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 820 × 1180 | high | 14.4 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.005 | 15.15:1 (passes) | 11.1:1 (passes) | 1.34:1 (fails) |
+| `.footer__links .artbtn` | 820 × 1180 | high | 11.52 px | 4.5:1 | 14.57:1 | 14.57:1 | yes | 0.004, 0.004 | 8.31:1 (passes) |  |  |
 | `.footer__note` | 820 × 1180 | high | 13.6 px | 4.5:1 | 10.96:1 | 10.91:1 | yes | 0.003, 0.024 | 6.22:1 (passes) | 10.91:1 (passes) | 6.22:1 (passes) |
-| `.hero__eyebrow` | 390 × 844 | low | 11.285 px | 4.5:1 | 15.14:1 | 14.89:1 | yes | 0.002, 0.1 | 6.47:1 (passes) | 1.6:1 (fails) | 1.29:1 (fails) |
-| `.hero__tagline` | 390 × 844 | low | 18.65 px | 4.5:1 | 17.6:1 | 17.24:1 | yes | 0.001, 0.033 | 13.93:1 (passes) | 1.68:1 (fails) | 1.13:1 (fails) |
-| `.hero__lead` | 390 × 844 | low | 16 px | 4.5:1 | 17.81:1 | 17.61:1 | yes | 0, 0.064 | 14.97:1 (passes) | 5.11:1 (passes) | 1.8:1 (fails) |
-| `.hero__lead a` | 390 × 844 | low | 16 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.004 | 15.13:1 (passes) | 11.75:1 (passes) | 1.34:1 (fails) |
-| `.hero__cue span` | 390 × 844 | low | 11.52 px | 4.5:1 | 11.49:1 | 11.3:1 | yes | 0.001, 0.061 | 6.2:1 (passes) | 2.21:1 (fails) | 3.22:1 (fails) |
+| `.hero__eyebrow` | 390 × 844 | low | 11.285 px | 4.5:1 | 15.1:1 | 14.86:1 | yes | 0.002, 0.115 | 6.46:1 (passes) | 1.6:1 (fails) | 1.29:1 (fails) |
+| `.hero__tagline` | 390 × 844 | low | 18.65 px | 4.5:1 | 17.61:1 | 17.27:1 | yes | 0.001, 0.035 | 13.95:1 (passes) | 1.68:1 (fails) | 1.13:1 (fails) |
+| `.hero__lead` | 390 × 844 | low | 16 px | 4.5:1 | 17.82:1 | 17.51:1 | yes | 0, 0.064 | 14.98:1 (passes) | 5.11:1 (passes) | 1.8:1 (fails) |
+| `.hero__lead a` | 390 × 844 | low | 16 px | 4.5:1 | 15.4:1 | 15.22:1 | yes | 0.001, 0.01 | 15.22:1 (passes) | 11.75:1 (passes) | 1.34:1 (fails) |
+| `.hero__cue span` | 390 × 844 | low | 11.52 px | 4.5:1 | 11.53:1 | 11.47:1 | yes | 0.001, 0.001 | 6.2:1 (passes) | 2.21:1 (fails) | 3.22:1 (fails) |
+| `.hero__art-text` | 390 × 844 | low | 12.94 px | 4.5:1 | 11.46:1 | 11.23:1 | yes | 0.001, 0.021 | 8.18:1 (passes) |  |  |
+| `.hero__art .artbtn` | 390 × 844 | low | 11.52 px | 4.5:1 | 15.31:1 | 15.21:1 | yes | 0.001, 0.004 | 14.59:1 (passes) |  |  |
+| `.hud__art span` | 390 × 844 | low |  |  |  |  | no letters found |  |  |  |  |
 | `.hud__pause span` | 390 × 844 | low |  |  |  |  | no letters found |  |  | no letters found |  |
-| `.footer__name` | 390 × 844 | low | 19.2 px | 4.5:1 | 17.5:1 | 17.5:1 | yes | 0.001, 0.001 | 1.16:1 (fails) | 17.5:1 (passes) | 1.17:1 (fails) |
-| `.footer__links a` | 390 × 844 | low | 14.4 px | 4.5:1 | 15.53:1 | 15.4:1 | yes | 0, 0.001 | 14.6:1 (passes) | 15.22:1 (passes) | 1.34:1 (fails) |
-| `.footer__note` | 390 × 844 | low | 13.6 px | 4.5:1 | 11.45:1 | 11.45:1 | yes | 0.001, 0.001 | 6.22:1 (passes) | 11.45:1 (passes) | 6.22:1 (passes) |
+| `.footer__name` | 390 × 844 | low | 19.2 px | 4.5:1 | 17.5:1 | 17.5:1 | yes | 0.001, 0.279 | 1.16:1 (fails) | 17.5:1 (passes) | 1.17:1 (fails) |
+| `.footer__links a` | 390 × 844 | low | 14.4 px | 4.5:1 | 15.42:1 | 15.22:1 | yes | 0.001, 0.001 | 15.06:1 (passes) | 15.22:1 (passes) | 1.34:1 (fails) |
+| `.footer__links .artbtn` | 390 × 844 | low | 11.52 px | 4.5:1 | 15.28:1 | 15.28:1 | yes | 0.001, 0.001 | 8.31:1 (passes) |  |  |
+| `.footer__note` | 390 × 844 | low | 13.6 px | 4.5:1 | 11.45:1 | 11.45:1 | yes | 0.001, 0.01 | 6.22:1 (passes) | 11.45:1 (passes) | 6.22:1 (passes) |
 
-### Text on the platforms and in the viewer
+### Text on the platforms, in the viewer and in the note about the artwork
 
-This text has a surface of its own behind it (a deck, the viewer). Measured once, at 1440 × 900.
+This text has a surface of its own behind it (a deck, the viewer, the note). Measured once, at 1440 × 900.
 
 | Text (CSS selector) | Size | Required | Typical | Near-worst | Passes | Backdrop: median, brightest |
 | --- | --- | --- | --- | --- | --- | --- |
 | `.platform.is-focus .platform__label` | 11.52 px | 4.5:1 | 5.4:1 | 5.26:1 | yes | 0.01, 0.012 |
 | `.platform.is-focus .platform__label > :first-child` | 11.52 px | 4.5:1 | 13.41:1 | 13.41:1 | yes | 0.642, 0.642 |
-| `.platform.is-focus .platform__title a` | 28 px | 3:1 | 12.65:1 | 12.55:1 | yes | 0.005, 0.009 |
-| `.platform.is-focus .platform__text p` | 18 px | 4.5:1 | 16.57:1 | 16.39:1 | yes | 0.004, 0.01 |
-| `.platform.is-focus .platform__more-label a` | 11.2 px | 4.5:1 | 12.81:1 | 12.78:1 | yes | 0.004, 0.004 |
-| `.platform.is-focus [data-readme-text] p` | 18 px | 4.5:1 | 10.92:1 | 10.27:1 | yes | 0.004, 0.009 |
+| `.platform.is-focus .platform__title a` | 28 px | 3:1 | 12.65:1 | 12.55:1 | yes | 0.005, 0.01 |
+| `.platform.is-focus .platform__text p` | 18 px | 4.5:1 | 16.57:1 | 16.2:1 | yes | 0.004, 0.01 |
+| `.platform.is-focus .platform__more-label a` | 11.2 px | 4.5:1 | 12.81:1 | 12.78:1 | yes | 0.004, 0.007 |
+| `.platform.is-focus [data-readme-text] p` | 18 px | 4.5:1 | 10.93:1 | 10.29:1 | yes | 0.003, 0.009 |
 | `.platform.is-focus .btn` | 12.48 px | 4.5:1 | 13.07:1 | 13.05:1 | yes | 0.003, 0.003 |
 | `.platform.is-focus .btn--holo` | 12.48 px | 4.5:1 | 13.15:1 | 13.14:1 | yes | 0.003, 0.003 |
-| `.ringmap__count` | 8 px | 4.5:1 | 11.25:1 | 11.16:1 | yes | 0.002, 0.003 |
+| `.ringmap__count` | 8 px | 4.5:1 | 10.28:1 | 7.99:1 | yes | 0.007, 0.03 |
 | `.ringmap__count b` | 20 px | 3:1 | 14.87:1 | 14.76:1 | yes | 0.003, 0.003 |
-| `#holo-title` | 16.8 px | 4.5:1 | 12.21:1 | 12.1:1 | yes | 0.009, 0.011 |
+| `#holo-title` | 16.8 px | 4.5:1 | 12.21:1 | 12.09:1 | yes | 0.009, 0.011 |
 | `.holo__text` | 14.4 px | 4.5:1 | 11:1 | 10.9:1 | yes | 0.003, 0.004 |
 | `.holo__source` | 12 px | 4.5:1 | 13.59:1 | 13.51:1 | yes | 0.003, 0.004 |
 | `.holo__count` | 12.8 px | 4.5:1 | 11.1:1 | 11.05:1 | yes | 0.003, 0.003 |
 | `.holo__close` | 20 px | 4.5:1 | 9.64:1 | 9.64:1 | yes | 0.025, 0.025 |
 | `.holo__step` | 20 px | 4.5:1 | 13.74:1 | 13.73:1 | yes | 0.003, 0.003 |
+| `#artnote-title` | 11.52 px | 4.5:1 | 14.72:1 | 13.91:1 | yes | 0.003, 0.006 |
+| `.artnote__intro` | 14.72 px | 4.5:1 | 17.1:1 | 16.28:1 | yes | 0.003, 0.008 |
+| `.artnote__legend dt` | 12.48 px | 4.5:1 | 17.1:1 | 17.1:1 | yes | 0.003, 0.003 |
+| `.artnote__legend dd` | 14.72 px | 4.5:1 | 11.14:1 | 11.1:1 | yes | 0.003, 0.007 |
+| `.artnote__close` | 18.4 px | 4.5:1 | 11.14:1 | 11.14:1 | yes | 0.003, 0.003 |
 
 ### Ways of protecting the hero's text, compared
 
@@ -217,6 +243,28 @@ In every run the page reported the `will-change` value its variant was meant to 
 
 ## Two builds in turn
 
+From `npm run measure:builds` (2026-12-20, `build-comparison-art-note-other-engines.json`, 3 rounds): two built copies of the site, `before` and `after`. The two are measured alternately, and each round swaps which goes first, so that whatever else the machine is doing falls on both alike. The numbers are frames drawn in 4 s, one per round, with the median in brackets; 240 is 60 frames per second. More is better.
+
+| Situation | Reading | before | after |
+| --- | --- | --- | --- |
+| Firefox, headless, quality low | Hero (no platform on the screen) | 61, 60, 57 (60) | 79, 71, 77 (77) |
+| Firefox, headless, quality low | At rest on a platform | 39, 32, 34 (34) | 45, 32, 37 (37) |
+| Firefox, headless, quality low | Scrolling | 19, 19, 20 (19) | 20, 19, 19 (19) |
+| WebKit, headless, quality low | Hero (no platform on the screen) | 41, 48, 43 (43) | 46, 43, 44 (44) |
+| WebKit, headless, quality low | At rest on a platform | 36, 37, 36 (36) | 36, 36, 38 (36) |
+| WebKit, headless, quality low | Scrolling | 26, 26, 24 (26) | 28, 26, 24 (26) |
+
+From `npm run measure:builds` (2026-12-20, `build-comparison-art-note.json`, 3 rounds): two built copies of the site, `before` and `after`. The two are measured alternately, and each round swaps which goes first, so that whatever else the machine is doing falls on both alike. The numbers are frames drawn in 4 s, one per round, with the median in brackets; 240 is 60 frames per second. More is better.
+
+| Situation | Reading | before | after |
+| --- | --- | --- | --- |
+| Software rendering, quality medium | Hero (no platform on the screen) | 76, 72, 69 (72) | 73, 75, 72 (73) |
+| Software rendering, quality medium | At rest on a platform | 83, 80, 82 (82) | 92, 85, 91 (91) |
+| Software rendering, quality medium | Scrolling | 74, 67, 68 (68) | 67, 67, 69 (67) |
+| Software rendering, quality low | Hero (no platform on the screen) | 99, 105, 99 (99) | 104, 110, 100 (104) |
+| Software rendering, quality low | At rest on a platform | 105, 98, 99 (99) | 99, 99, 98 (99) |
+| Software rendering, quality low | Scrolling | 79, 80, 84 (80) | 81, 83, 84 (83) |
+
 From `npm run measure:builds` (2026-12-19, `build-comparison-hero-text-other-engines.json`, 4 rounds): two built copies of the site, `before-9de095c` and `after-2e2437f`. The two are measured alternately, and each round swaps which goes first, so that whatever else the machine is doing falls on both alike. The numbers are frames drawn in 4 s, one per round, with the median in brackets; 240 is 60 frames per second. More is better.
 
 | Situation | Reading | before-9de095c | after-2e2437f |
@@ -264,4 +312,4 @@ From `npm run measure:builds` (2026-12-08, `build-comparison.json`, 3 rounds): t
 
 ## Screen reader
 
-From `npm run check:screen-reader`: NVDA 2026.3.2 with Chromium 159.0.8154.6, 2026-12-07, http://localhost:5173/hypercurious-lab-website/. 60 utterances. What NVDA said is in [nvda-transcript.txt](nvda-transcript.txt); the page's full reading order, as the browser gives it to a screen reader, is in [aria-snapshot.yml](aria-snapshot.yml).
+From `npm run check:screen-reader`: NVDA 2026.3.2 with Chromium 159.0.8154.6, 2026-12-07, http://localhost:5173/hypercurious-lab-website/. 60 utterances. What NVDA said is in [nvda-transcript.txt](nvda-transcript.txt); the page's full reading order, as the browser gives it to a screen reader, is in [aria-snapshot.yml](aria-snapshot.yml), and that of the note about the artwork, which is part of it only while the note is open, in [aria-snapshot-art-note.yml](aria-snapshot-art-note.yml).
