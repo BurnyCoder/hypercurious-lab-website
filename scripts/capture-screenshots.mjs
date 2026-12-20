@@ -207,6 +207,11 @@ async function main() {
 
     await page.evaluate(`window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 5000));`);
     await saveImage(page, 'hero');
+    // The note about the artwork, opened with the method its buttons call.
+    // Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/showPopover
+    await page.evaluate(`document.getElementById('about-the-art').showPopover(); await new Promise((r) => setTimeout(r, 800));`);
+    await saveImage(page, 'art-note');
+    await page.evaluate(`document.getElementById('about-the-art').hidePopover();`);
     for (const [n, name] of [[3, 'platform-topology'], [12, 'platform-verifier'], [17, 'platform-disagreement']]) {
       await page.evaluate(visit(n));
       await saveImage(page, name);

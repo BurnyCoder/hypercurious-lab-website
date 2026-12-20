@@ -224,18 +224,33 @@
   translate: 0 0;
 }
 
-/* Pause / resume motion. */
-.hud__pause {
+/* The row of controls in the top right corner: the button for the note about
+   the artwork (part of the served page), then the pause button (added by
+   src/hud/hud.js). */
+.hud__controls {
   position: absolute;
   top: clamp(0.6rem, 2vw, 1.2rem);
   right: clamp(0.6rem, 2vw, 1.6rem);
+  display: flex;
+  align-items: stretch; /* the two buttons are equally tall, whatever their icons measure */
+  gap: 0.5rem;
+}
+
+/* Pause / resume motion, and "About the art": the same pill. */
+.hud__pause,
+.hud__art {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
   padding: 0.5em 0.95em;
   border: 1px solid rgb(244 251 255 / 0.28);
   border-radius: 999px;
-  background: rgb(5 3 15 / 0.6);
+  /* 78 % opaque, like the other dark surfaces over the scene (.artbtn,
+     .hero__art). At 60 % a bright robot behind the pill (the cube swarm drifts
+     through this corner) left the label at about 3:1, under the 4.5:1 that
+     WCAG AA asks for; measured by `npm run check:browsers` (results/README.md).
+     Source: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html */
+  background: rgb(5 3 15 / 0.78);
   color: var(--ink-soft);
   font: 500 0.68rem var(--font-mono);
   letter-spacing: 0.12em;
@@ -247,7 +262,13 @@
     color 0.2s;
 }
 .hud__pause:hover,
-.hud__pause:focus-visible {
+.hud__pause:focus-visible,
+.hud__art:hover,
+.hud__art:focus-visible,
+/* While the note is open its button stays lit. A button has no state of its
+   own for "my popover is open", so the page is asked instead.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/:popover-open */
+html:has(.artnote:popover-open) .hud__art {
   border-color: var(--cyan);
   color: var(--cyan);
 }
@@ -265,6 +286,22 @@
   border-left: 0.6rem solid currentColor;
 }
 
+/* Icon of the art button: an "i" in a circle, the usual sign for information. */
+.hud__art-icon {
+  display: grid;
+  place-items: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: normal 700 0.6rem / 1 var(--font-mono); /* normal: an <i> is italic by default */
+  letter-spacing: 0;
+  text-transform: none; /* a small "i", although the button's label is in capitals */
+}
+.hud__art-icon::before {
+  content: 'i';
+}
+
 @media (max-width: 54rem) {
   .ringmap__count {
     padding: 0 1.3rem;
@@ -273,14 +310,24 @@
   .ringmap__count b {
     font-size: 1rem;
   }
-  /* Icon only on small screens; the label stays available to screen readers. */
-  .hud__pause span {
+  /* Icons only on small screens; the labels stay available to screen readers. */
+  .hud__pause span,
+  .hud__art span {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+  /* The two icon buttons the same size, and larger than the 24 px a pointer
+     target needs.
+     Source: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html */
+  .hud__pause,
+  .hud__art {
+    justify-content: center;
+    min-width: 2.3rem;
+    min-height: 1.7rem;
   }
 }
 @media (max-width: 26rem), (max-height: 30rem) {

@@ -7,6 +7,9 @@
  * of the galaxy right there. Two standard means keep the lines readable
  * whatever is drawn behind them: a dark rim and halo around the letters (--halo, see
  * tokens.css) and a soft dark shade behind the lower lines (.hero::before).
+ * The line about the artwork (.hero__art) is a caption on a dark surface of
+ * its own instead, like the footer's note: it is small, and a surface costs
+ * less to draw than a rim of shadows.
  * Source: https://www.nngroup.com/articles/text-over-images/
  * The contrast is measured by `npm run check:browsers` (results/README.md).
  */
@@ -23,7 +26,7 @@
   /* Colour of the shade behind the lower lines: the page colour, see-through. */
   --shade: rgb(5 3 15 / 0.35);
 }
-/* Each line is given its row by name, because the shade below spans three of
+/* Each line is given its row by name, because the shade below spans four of
    the rows: left to place themselves, the lines would be put after it.
    grid-area: row / column, or row start / column start / row end / column end.
    Source: https://developer.mozilla.org/en-US/docs/Web/CSS/grid-area */
@@ -39,10 +42,14 @@
 .hero__lead {
   grid-area: 4 / 1;
 }
-.hero__cue {
+.hero__art {
   grid-area: 5 / 1;
 }
-/* The shade: a see-through dark box behind tagline, lead line and scroll cue,
+.hero__cue {
+  grid-area: 6 / 1;
+}
+/* The shade: a see-through dark box behind tagline, lead line, the line about
+   the artwork and the scroll cue,
    as wide as their text, with an edge that fades out over 5rem. It comes first
    among the hero's boxes, so it is painted under the text. The spread of the
    shadow equals its blur, which makes the shadow as dark at the box's edge as
@@ -50,7 +57,7 @@
    Source: https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow */
 .hero::before {
   content: '';
-  grid-area: 3 / 1 / 6 / 2;
+  grid-area: 3 / 1 / 7 / 2;
   justify-self: center;
   width: min(100%, 38rem); /* the lead line is at most 44ch wide, which is under 36rem */
   border-radius: 2.5rem;
@@ -147,6 +154,25 @@
 }
 .hero__lead a:hover {
   color: #fff;
+}
+
+/* What the scene behind the page is: a small caption, with the button that
+   opens the note about the artwork (.artbtn, src/styles/artnote.css). The
+   scene can be bright right behind it, so it has a dark surface of its own:
+   the surface and ink of the footer's note (base.css), which leave about 6:1
+   even over pure white. */
+.hero__art {
+  max-width: 46ch;
+  padding: 0.6em 1em 0.7em;
+  border-radius: 1rem;
+  background: rgb(5 3 15 / 0.78);
+  color: var(--ink-soft);
+  font-size: clamp(0.8rem, 0.76rem + 0.2vw, 0.92rem);
+  line-height: 1.55;
+  text-wrap: balance; /* lines of similar length: https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap */
+}
+.hero__art .artbtn {
+  margin-left: 0.3em;
 }
 
 /* Scroll cue: a capsule with a falling dot, like a mouse wheel hint. */

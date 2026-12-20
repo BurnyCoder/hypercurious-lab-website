@@ -148,6 +148,14 @@ async function main() {
     await page.locator('.hud__pause').focus();
     await sleep(500);
     await press('Enter', 2, 1200);
+    // The note about the artwork: open it from the heads-up display, move into
+    // it (its close button is the only control inside), close it.
+    note('focus the "About the art" button of the heads-up display');
+    await page.locator('.hud [popovertarget]').focus();
+    await sleep(700);
+    await press('Enter', 1, 2500);
+    await press('Tab', 1, 1200);
+    await press('Escape', 1, 1500);
     // The hologram viewer of the first project: open, move inside (three Tabs
     // reach its last control; a fourth would leave the page for the browser's
     // own toolbar), step to the next figure, close.

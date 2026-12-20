@@ -1,6 +1,7 @@
 - link "Skip to the projects":
   - /url: "#flight"
 - banner:
+  - button "About the art"
   - button "Pause motion"
   - paragraph: Motion resumed
   - navigation "Platforms":
@@ -74,6 +75,9 @@
       - text: Founded by AI researcher Libor Burian, also known as Burny
       - link "https://burnyverse.com/":
         - /url: https://burnyverse.com/
+    - paragraph:
+      - text: "The scene behind this page is imaginative futuristic art: future embodied AI systems doing fundamental physics research."
+      - button "About the art"
     - link "Scroll to fly":
       - /url: "#platform-01"
   - region "Projects":
@@ -451,6 +455,7 @@
       - /url: https://burnyverse.com/
     - link "GitHub":
       - /url: https://github.com/BurnyCoder
+    - button "About the art"
     - link "Back to the launch pad":
       - /url: "#top"
   - paragraph: Built among the stars. No particles were harmed.

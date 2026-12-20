@@ -9,14 +9,26 @@ How the site is put together. File names are relative to the repository root. Nu
 | Layer | Element | What it is |
 |---|---|---|
 | Backdrop | `#space` | A fixed, full-screen WebGL canvas (three.js) on top of a CSS starfield. Decorative, hidden from assistive technology. |
-| Page | `#flight` | The scrolling document: hero, twenty project `<article>`s, footer. All text is real HTML rendered at build time. |
-| Heads-up display | `.hud` | Fixed controls: the ring map (navigation), the collision counter, the pause-motion button. |
+| Page | `#flight` | The scrolling document: hero, the note about the artwork, twenty project `<article>`s, footer. All text is real HTML rendered at build time. |
+| Heads-up display | `.hud` | Fixed controls: the ring map (navigation), the collision counter, the “About the art” button, the pause-motion button. |
 
 Each platform additionally has one 2D canvas behind its text for the animated backdrop.
 
+## The note about the artwork (`build/render-html.js`, `src/styles/artnote.css`)
+
+The scene is imaginative futuristic art, and the page says so in two places: one line in the hero (`.hero__art`, a caption on a dark surface of its own), and a note with a legend (`#about-the-art`): what the ring, the robots and the platforms stand for, and what is real. Its words are in `content/microcopy.js`.
+
+The note is a `<section popover>` in the served page, opened by three plain buttons with `popovertarget` (hero, heads-up display, footer) and closed by its own button, by Escape, by the button that opened it or by a click beside it. All of that is the browser's [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using); the site runs no script for it. Choices that follow from what the note is for:
+
+- **Not modal, no dimming.** The art is the note's subject, so the page behind stays visible and usable (`::backdrop` is transparent). The hologram viewer, which shows a figure instead of the scene, is a modal `<dialog>`.
+- **Right after the hero in the document**, where its first button is, so that a keyboard or screen-reader user who opens it there finds it next. (For a button elsewhere the browser moves the note into the focus order after that button.)
+- **A named `<section>`, not an `<aside>`**: an `<aside>` inside `<main>` is a complementary landmark nested in another landmark, which the axe-core best-practice rules flag.
+- **The pause button stays last in the heads-up display's controls** (`.hud__controls` is rendered at build time; `src/hud/hud.js` appends its button to it), so the order on screen is the tab order.
+- **Browsers without popovers** (before 2024) show the note as an ordinary block after the hero, and the buttons, which would do nothing there, are hidden (`@supports not selector(:popover-open)`).
+
 ## Build time
 
-`build/content-plugin.js` is a Vite plugin. It calls `build/load-content.js` (reads and checks everything in `content/`) and `build/render-html.js` (pure functions from content to HTML) and injects the result into `index.html`. Injected URLs are written with the base path, because Vite does not rewrite HTML it did not parse. A JSON “data island” in the page carries what the scripts need (titles, colours, figure lists).
+`build/content-plugin.js` is a Vite plugin. It calls `build/load-content.js` (reads and checks everything in `content/`) and `build/render-html.js` (pure functions from content to HTML) and injects the result into `index.html` at four markers: the page, the heads-up display's controls, the ring map and the data for the scripts. Injected URLs are written with the base path, because Vite does not rewrite HTML it did not parse. A JSON “data island” in the page carries what the scripts need (titles, colours, figure lists).
 
 ## The frame loop
 
@@ -61,7 +73,7 @@ The hero's lines and the footer have nothing behind them but the 3D scene, which
 
 - A dark rim two pixels wide around the letters that fades out into a halo (`--halo`, on the hero's eyebrow, tagline, lead line and scroll cue and on the footer's links): the text's own shadow in the page colour, unblurred and moved in sixteen directions, drawn twice, then three blurred shadows. A letter is read against the rim. An outline and a halo are the two means [W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18) names for text over a picture.
 - A see-through dark shade with a soft edge behind the hero's tagline, lead line and scroll cue (`.hero::before`, `--shade`), which dims the scene around those lines ([Nielsen Norman Group, text over images](https://www.nngroup.com/articles/text-over-images/)).
-- The footer note sits on a dark pill of its own.
+- The footer note sits on a dark pill of its own. So do the hero's line about the artwork, the buttons that open its note and the buttons of the heads-up display: a surface costs nothing per frame, while the rim's many shadows do where a browser draws the page without a graphics card (`reports/reviews/2026-12-19-hero-legibility.md`).
 
 The hero's title has none of these: it is large and bright enough without. The scene itself is not changed for the text. `npm run check:browsers` measures the result at five screen sizes, and `npm run compare:text-protection` measures it next to the alternatives (`results/README.md`).
 
@@ -94,7 +106,7 @@ The tests above run without a browser (one of them, `contrast`, pins down the ar
 
 | Script | What it does |
 |---|---|
-| `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, each platform flying as one piece during a fling (hull and deck without a transform of their own, level afterwards, deck on the screen), the hologram viewer from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, the accessibility tree, and text contrast measured from photos: the text on the platforms and in the viewer once, the text over the open scene (hero, pause button, footer) on the highest quality tier at five screen sizes and five moments each, and once more over pure white |
+| `check-browsers.mjs` | Chromium, Firefox and WebKit through Playwright: console and network problems, every platform arriving with a drawn backdrop, each platform flying as one piece during a fling (hull and deck without a transform of their own, level afterwards, deck on the screen), the hologram viewer and the note about the artwork from the keyboard, a phone-sized screen, frame times; in Chromium also the axe-core rules, the accessibility tree, and text contrast measured from photos: the text on the platforms, in the viewer and in the note once, the text over the open scene (hero, heads-up display, footer) on the highest quality tier at five screen sizes and five moments each, and once more over pure white |
 | `contrast.mjs` | The arithmetic of that contrast measurement, as pure functions with tests (`tests/contrast.test.js`): where the letters are, from a photo with the text black and one with it white, and the contrast against the pixels immediately next to them, which is the test procedure of [W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18) |
 | `contrast-photos.mjs` | The photos that arithmetic needs: pauses the site's motion with its own button and photographs each text with its letters black, white and transparent, taking the photos again if anything moved in between |
 | `compare-text-protection.mjs` | The same measurement of the hero's lines for the site as it is and for other ways of protecting text over the scene (none, a soft halo, four strengths of shade, a thinner rim, the rim without the shade), each on the same paused moments, so the choice in `src/styles/tokens.css` and `hero.css` can be checked again |

@@ -1,0 +1,167 @@
+/* src/styles/artnote.css — the note about the artwork, and the buttons that open it.
+ *
+ * Global context: the scene behind the page is imaginative futuristic art. One
+ * line in the hero says so; a note says what each thing in the scene stands
+ * for. The note is a popover in the served page (renderArtNote in
+ * build/render-html.js) and is opened by plain buttons with `popovertarget`,
+ * so it works without a script. It does not block or dim the page: the art
+ * stays visible while its legend is read.
+ * Source: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
+ *
+ * Local explanation: a browser gives a popover `position: fixed; inset: 0;
+ * margin: auto`, which centres it, and `display: none` until it is open. This
+ * file moves it into the bottom left corner (the ring map has the bottom
+ * right) and never sets `display` on it, so the browser keeps hiding it.
+ */
+
+/* --- The button in the hero and in the footer ---------------------------------
+   A pill with a dark surface of its own, because the scene is behind it. A
+   <button> does not take its font from the text around it, so it is set here. */
+.artbtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28em 0.85em;
+  border: 1px solid rgb(94 242 255 / 0.55);
+  border-radius: 999px;
+  background: rgb(5 3 15 / 0.78);
+  color: var(--cyan);
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: none; /* the surface protects it; no halo needed */
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.artbtn:hover,
+.artbtn:focus-visible {
+  background: var(--cyan);
+  color: #06040f;
+}
+
+/* --- The note ------------------------------------------------------------------ */
+.artnote {
+  --edge: clamp(0.6rem, 2vw, 1.6rem); /* distance from the screen's edges, as for the ring map */
+  /* top, right, bottom, left: only the last two are set, which undoes the centring. */
+  inset: auto auto var(--edge) var(--edge);
+  margin: 0;
+  width: min(27rem, calc(100vw - 2 * var(--edge)));
+  /* Never taller than the screen; its content scrolls if it has to. dvh: the
+     height that is left while a phone shows its address bar.
+     Source: https://developer.mozilla.org/en-US/docs/Web/CSS/length#dynamic */
+  max-height: calc(100dvh - 2 * var(--edge));
+  padding: 0.9rem 1.1rem 1.1rem;
+  overflow: auto;
+  border: 1px solid rgb(94 242 255 / 0.4);
+  border-radius: 14px;
+  /* Nearly opaque: the text is read against this surface, not against the scene. */
+  background: rgb(8 6 26 / 0.95);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 0 2.2rem rgb(94 242 255 / 0.18);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+/* Nothing is drawn over the page behind an open note: the art is its subject. */
+.artnote::backdrop {
+  background: transparent;
+}
+
+.artnote__bar {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+.artnote__title {
+  margin: 0;
+  color: var(--cyan);
+  font: 500 0.72rem / 1.6 var(--font-mono);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+/* The close button: a cross in a circle, 1.75rem (28 px) across, above the
+   24 px that a pointer target needs.
+   Source: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html */
+.artnote__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid rgb(244 251 255 / 0.28);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 400 1.15rem / 1 var(--font-body);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.artnote__close:hover,
+.artnote__close:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.artnote__intro {
+  margin: 0 0 0.9rem;
+}
+
+/* The legend: a term and what it stands for, four times. */
+.artnote__legend {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+.artnote__legend > div {
+  padding-left: 0.8rem;
+  border-left: 2px solid rgb(94 242 255 / 0.45);
+}
+.artnote__legend > div:nth-child(2) {
+  border-left-color: rgb(255 95 210 / 0.55);
+}
+.artnote__legend > div:nth-child(3) {
+  border-left-color: rgb(255 200 87 / 0.6);
+}
+.artnote__legend > div:nth-child(4) {
+  border-left-color: rgb(157 123 255 / 0.65);
+}
+.artnote__legend dt {
+  color: var(--ink);
+  font: 600 0.78rem var(--font-display);
+  letter-spacing: 0.01em;
+}
+.artnote__legend dd {
+  margin: 0.15rem 0 0;
+  color: var(--ink-soft);
+}
+
+/* Narrow screens: a sheet along the bottom edge, as wide as the screen allows. */
+@media (max-width: 54rem) {
+  .artnote {
+    --edge: 0.6rem;
+    width: auto;
+    right: var(--edge);
+  }
+}
+
+/* A browser that does not know popovers (before 2024) shows the note as an
+   ordinary block after the hero. There the buttons would do nothing, so they
+   are left out; the hero's line still says what the scene is.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/@supports#testing_for_the_support_of_a_selector */
+@supports not selector(:popover-open) {
+  .artnote {
+    width: min(34rem, calc(100% - 2 * var(--gutter)));
+    margin: 0 auto 12vh;
+  }
+  [popovertarget] {
+    display: none;
+  }
+}

@@ -85,7 +85,7 @@ async function initRobots(scene, tier, stations) {
 
   /** The robot under a pointer event, or -1. Robots hidden behind page content do not count. */
   const robotUnder = (event) => {
-    if (event.target.closest?.('.platform__deck, .hud, a, button, dialog')) return -1;
+    if (event.target.closest?.('.platform__deck, .hud, a, button, dialog, [popover], .hero__art')) return -1;
     const x = (event.clientX / window.innerWidth) * 2 - 1;
     const y = -((event.clientY / window.innerHeight) * 2 - 1);
     return fleet.pick(x, y, scene.camera);

@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-20",
+  "mode": "builds",
+  "rounds": 3,
+  "variants": [
+    "before",
+    "after"
+  ],
+  "situations": [
+    {
+      "name": "Firefox, headless, quality low",
+      "runs": [
+        {
+          "round": 0,
+          "variant": "before",
+          "willChange": "transform",
+          "hero": {
+            "frames": 61,
+            "medianMs": 66.8,
+            "p95Ms": 100,
+            "maxMs": 102.4
+          },
+          "platform": {
+            "frames": 39,
+            "medianMs": 100,
+            "p95Ms": 149.9,
+            "maxMs": 152.9
+          },
+          "scrolling": {
+            "frames": 19,
+            "medianMs": 215,
+            "p95Ms": 399.9,
+            "maxMs": 399.9
+          }
+        },
+        {
+          "round": 0,
+          "variant": "after",
+          "willChange": "transform",
+          "hero": {
+            "frames": 79,
+            "medianMs": 50.4,
+            "p95Ms": 67.1,
+            "maxMs": 69.7
+          },
+          "platform": {
+            "frames": 45,
+            "medianMs": 81.5,
+            "p95Ms": 149.5,
+            "maxMs": 151.2
+          },
+          "scrolling": {
+            "frames": 20,
+            "medianMs": 216.2,
+            "p95Ms": 347.5,
+            "maxMs": 347.5
+          }
+        },
+        {
+          "round": 1,
+          "variant": "after",
+          "willChange": "transform",
+          "hero": {
+            "frames": 71,
+            "medianMs": 52,
+            "p95Ms": 68.2,
+            "maxMs": 84
+          },
+          "platform": {
+            "frames": 32,
+            "medianMs": 117.6,
+            "p95Ms": 150.7,
+            "maxMs": 166.8
+          },
+          "scrolling": {
+            "frames": 19,
+            "medianMs": 200.3,
+            "p95Ms": 401,
+            "maxMs": 401
+          }
+        },
+        {
+          "round": 1,
+          "variant": "before",
+          "willChange": "transform",
+          "hero": {
+            "frames": 60,
+            "medianMs": 66.6,
+            "p95Ms": 98.7,
+            "maxMs": 133.2
+          },
+          "platform": {
+            "frames": 32,
+            "medianMs": 131.7,
+            "p95Ms": 151.7,
+            "maxMs": 166.6
+          },
+          "scrolling": {
+            "frames": 19,
+            "medianMs": 168.1,
+            "p95Ms": 433.1,
+            "maxMs": 433.1
+          }
+        },
+        {
+          "round": 2,
+          "variant": "before",
+          "willChange": "transform",
+          "hero": {
+            "frames": 57,
+            "medianMs": 66.8,
+            "p95Ms": 99.9,
+            "maxMs": 133
+          },
+          "platform": {
+            "frames": 34,
+            "medianMs": 116.8,
+            "p95Ms": 150,
+            "maxMs": 150.6
+          },
+          "scrolling": {
+            "frames": 20,
+            "medianMs": 200,
+            "p95Ms": 399.9,
+            "maxMs": 399.9
+          }
+        },
+        {
+          "round": 2,
+          "variant": "after",
+          "willChange": "transform",
+          "hero": {
+            "frames": 77,
+            "medianMs": 50.1,
+            "p95Ms": 67.6,
+            "maxMs": 100
+          },
+          "platform": {
+            "frames": 37,
+            "medianMs": 115.9,
+            "p95Ms": 150.2,
+            "maxMs": 168
+          },
+          "scrolling": {
+            "frames": 19,
+            "medianMs": 202.9,
+            "p95Ms": 333.3,
+            "maxMs": 333.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "WebKit, headless, quality low",
+      "runs": [
+        {
+          "round": 0,
+          "variant": "before",
+          "willChange": "transform",
+          "hero": {
+            "frames": 41,
+            "medianMs": 91,
+            "p95Ms": 119,
+            "maxMs": 140
+          },
+          "platform": {
+            "frames": 36,
+            "medianMs": 111,
+            "p95Ms": 125,
+            "maxMs": 127
+          },
+          "scrolling": {
+            "frames": 26,
+            "medianMs": 168,
+            "p95Ms": 209,
+            "maxMs": 211
+          }
+        },
+        {
+          "round": 0,
+          "variant": "after",
+          "willChange": "transform",
+          "hero": {
+            "frames": 46,
+            "medianMs": 87,
+            "p95Ms": 99,
+            "maxMs": 104
+          },
+          "platform": {
+            "frames": 36,
+            "medianMs": 112,
+            "p95Ms": 122,
+            "maxMs": 132
+          },
+          "scrolling": {
+            "frames": 28,
+            "medianMs": 124,
+            "p95Ms": 206,
+            "maxMs": 209
+          }
+        },
+        {
+          "round": 1,
+          "variant": "after",
+          "willChange": "transform",
+          "hero": {
+            "frames": 43,
+            "medianMs": 92,
+            "p95Ms": 110,
+            "maxMs": 114
+          },
+          "platform": {
+            "frames": 36,
+            "medianMs": 109,
+            "p95Ms": 132,
+            "maxMs": 133
+          },
+          "scrolling": {
+            "frames": 26,
+            "medianMs": 175,
+            "p95Ms": 206,
+            "maxMs": 212
+          }
+        },
+        {
+          "round": 1,
+          "variant": "before",
+          "willChange": "transform",
+          "hero": {
+            "frames": 48,
+            "medianMs": 85,
+            "p95Ms": 99,
+            "maxMs": 103
+          },
+          "platform": {
+            "frames": 37,
+            "medianMs": 107,
+            "p95Ms": 118,
+            "maxMs": 118
+          },
+          "scrolling": {
+            "frames": 26,
+            "medianMs": 173,
+            "p95Ms": 200,
+            "maxMs": 213
+          }
+        },
+        {
+          "round": 2,
+          "variant": "before",
+          "willChange": "transform",
+          "hero": {
+            "frames": 43,
+            "medianMs": 93,
+            "p95Ms": 101,
+            "maxMs": 115
+          },
+          "platform": {
+            "frames": 36,
+            "medianMs": 109,
+            "p95Ms": 126,
+            "maxMs": 136
+          },
+          "scrolling": {
+            "frames": 24,
+            "medianMs": 182,
+            "p95Ms": 214,
+            "maxMs": 215
+          }
+        },
+        {
+          "round": 2,
+          "variant": "after",
+          "willChange": "transform",
+          "hero": {
+            "frames": 44,
+            "medianMs": 90,
+            "p95Ms": 103,
+            "maxMs": 107
+          },
+          "platform": {
+            "frames": 38,
+            "medianMs": 106,
+            "p95Ms": 126,
+            "maxMs": 135
+          },
+          "scrolling": {
+            "frames": 24,
+            "medianMs": 173,
+            "p95Ms": 218,
+            "maxMs": 238
+          }
+        }
+      ]
+    }
+  ]
+}

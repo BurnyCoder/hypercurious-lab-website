@@ -30,7 +30,25 @@ export function escapeHtml(text) {
 /** Two-digit platform number, e.g. 7 -> "07". */
 const pad2 = (n) => String(n).padStart(2, '0');
 
-/** The hero: lab name, the owner's tagline and lead line, and a scroll cue. */
+/** Id of the note about the artwork: the popover that the "About the art" buttons open. */
+export const ART_NOTE_ID = 'about-the-art';
+
+/**
+ * A button that opens the note about the artwork, and closes it again.
+ * It needs no script: `popovertarget` names the popover and the browser does
+ * the rest, including telling a screen reader whether the note is open.
+ * Source: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
+ * @param {string} className
+ * @param {string} [inner] - the button's content as HTML; by default its label
+ */
+function renderArtButton(className, inner = escapeHtml(microcopy.art.open)) {
+  return `<button type="button" class="${className}" popovertarget="${ART_NOTE_ID}" data-microcopy>${inner}</button>`;
+}
+
+/**
+ * The hero: lab name, the owner's tagline and lead line, the line that says
+ * what the scene behind the page is, and a scroll cue.
+ */
 function renderHero(hero, firstId) {
   return `
 <section class="hero" id="top" aria-labelledby="lab-name">
@@ -38,7 +56,39 @@ function renderHero(hero, firstId) {
   <h1 class="hero__title" id="lab-name">${escapeHtml(microcopy.labName)}</h1>
   <p class="hero__tagline" data-owner-text>${escapeHtml(hero.tagline)}</p>
   <p class="hero__lead" data-owner-text>${escapeHtml(hero.lead)} <a href="${escapeHtml(hero.url)}">${escapeHtml(hero.url)}</a></p>
+  <p class="hero__art" data-microcopy><span class="hero__art-text">${escapeHtml(microcopy.art.line)}</span> ${renderArtButton('artbtn')}</p>
   <a class="hero__cue" href="#${firstId}" data-microcopy><span>${escapeHtml(microcopy.scrollCue)}</span></a>
+</section>`;
+}
+
+/**
+ * The note about the artwork: what the backdrop is and what each thing in it
+ * stands for. The backdrop itself is hidden from assistive technology
+ * (index.html), so this note is also its description in words.
+ *
+ * It is a popover: hidden until one of the buttons made by renderArtButton()
+ * is pressed, then shown above the page without blocking it, so the art stays
+ * visible while its legend is read. Escape, a click outside or its own close
+ * button hide it. A browser that does not know the `popover` attribute shows
+ * the note as an ordinary block after the hero (src/styles/artnote.css).
+ * Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover
+ *
+ * A <section> with a name, not an <aside>: the attribute gives an element no
+ * role of its own, and an <aside> inside <main> would be a nested landmark.
+ */
+function renderArtNote() {
+  const { art } = microcopy;
+  const legend = art.legend.map((item) => `<div><dt>${escapeHtml(item.term)}</dt><dd>${escapeHtml(item.text)}</dd></div>`).join('\n    ');
+  return `
+<section class="artnote" id="${ART_NOTE_ID}" popover aria-labelledby="artnote-title" data-microcopy>
+  <div class="artnote__bar">
+    <h2 class="artnote__title" id="artnote-title">${escapeHtml(art.title)}</h2>
+    <button type="button" class="artnote__close" popovertarget="${ART_NOTE_ID}" popovertargetaction="hide" aria-label="${escapeHtml(art.close)}">×</button>
+  </div>
+  <p class="artnote__intro">${escapeHtml(art.intro)}</p>
+  <dl class="artnote__legend">
+    ${legend}
+  </dl>
 </section>`;
 }
 
@@ -121,18 +171,32 @@ function renderFooter(hero) {
   return `
 <footer class="footer">
   <p class="footer__name">${escapeHtml(microcopy.labName)}</p>
-  <p class="footer__links"><a href="${escapeHtml(hero.url)}">burnyverse.com</a> <a href="https://github.com/${OWNER}">GitHub</a> <a href="#top" data-microcopy>${escapeHtml(microcopy.backToTop)}</a></p>
+  <p class="footer__links"><a href="${escapeHtml(hero.url)}">burnyverse.com</a> <a href="https://github.com/${OWNER}">GitHub</a> ${renderArtButton('artbtn')} <a href="#top" data-microcopy>${escapeHtml(microcopy.backToTop)}</a></p>
   <p class="footer__note" data-microcopy>${escapeHtml(microcopy.footerNote)}</p>
 </footer>`;
 }
 
-/** Hero + all platforms + footer: the content of <main>. */
+/**
+ * Hero + the note about the artwork + all platforms + footer: the content of
+ * <main>. The note comes right after the hero, whose line announces it, so a
+ * screen reader meets the two together.
+ */
 export function renderMain(content, { base }) {
   const total = content.projects.length;
   const platforms = content.projects.map((p) => renderPlatform(p, total, base)).join('\n');
-  return `${renderHero(content.hero, content.projects[0].id)}
+  return `${renderHero(content.hero, content.projects[0].id)}${renderArtNote()}
 <section class="platforms" aria-label="Projects">${platforms}
 </section>${renderFooter(content.hero)}`;
+}
+
+/**
+ * The controls of the heads-up display that work without a script: the button
+ * for the note about the artwork. src/hud/hud.js puts the pause button, which
+ * needs a script, into the same row after it.
+ */
+export function renderHudControls() {
+  const inner = `<i class="hud__art-icon" aria-hidden="true"></i><span>${escapeHtml(microcopy.art.open)}</span>`;
+  return `<div class="hud__controls">${renderArtButton('hud__art', inner)}</div>`;
 }
 
 /**
@@ -186,11 +250,13 @@ export function renderSiteData(content, { base }) {
 
 /**
  * Everything the Vite plugin injects into index.html, keyed by marker name:
- * `<!-- @inject:main -->`, `<!-- @inject:nav -->`, `<!-- @inject:data -->`.
+ * `<!-- @inject:main -->`, `<!-- @inject:hud -->`, `<!-- @inject:nav -->`,
+ * `<!-- @inject:data -->`.
  */
 export function renderInjections(content, { base }) {
   return {
     main: renderMain(content, { base }),
+    hud: renderHudControls(),
     nav: renderNav(content),
     data: renderSiteData(content, { base }),
   };

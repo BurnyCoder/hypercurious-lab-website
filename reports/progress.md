@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-19. The plan is [plan.md](plan.md).
+Last updated: 2026-12-20. The plan is [plan.md](plan.md).
 
 **Status: every step of the plan is done and the site is published** at <https://burnycoder.github.io/hypercurious-lab-website/>. An [audit of the site against the plan](reviews/2026-12-07-plan-audit.md) found one planned feature missing (the robots' flocking); it has been built. The same audit lists where the result departs from the plan on purpose.
 
@@ -31,6 +31,10 @@ Last updated: 2026-12-19. The plan is [plan.md](plan.md).
 | The hero line reworded by the owner: `Led by AI researcher Libor "Burny" Burian` became `Founded by AI researcher Libor Burian, also known as Burny`, with the same link. The new sentence is in `content/source.md`; the `Lead by` fix is removed from `content/corrections.js` because the words it fixed are gone; the hero pictures, the link-preview card and the three-engine check are re-taken | [#18](https://github.com/BurnyCoder/hypercurious-lab-website/pull/18) |
 | Text over the open scene made readable, after the owner reported that some of the hero's text is hard to read: a dark rim and halo around the hero's lines and the footer's links, a soft shade behind the hero's lower lines, lighter inks for the lead line and the scroll cue. The contrast check had photographed that text without the scene behind it and is rebuilt; the review of 7 December is corrected. Negative result: where Firefox and WebKit draw the page without a graphics card, the hero draws fewer frames than before ([review](reviews/2026-12-19-hero-legibility.md)) | [#19](https://github.com/BurnyCoder/hypercurious-lab-website/pull/19) |
 
+| The page says that its scene is imaginative futuristic art and what the art shows, after the owner asked for that: a line in the hero, and a note with a legend (the ring, the robots, the platforms, what is real) opened by an "About the art" button in the hero, the heads-up display and the footer; the same in the page's description for link previews. The note is a popover in the served page and needs no script. The contrast check found the new button's label in the heads-up display under the minimum when a bright robot was behind it; the buttons' surface is darker since, which also lifts the pause button's label over the minimum against pure white. Not done: the screen-reader transcript was not taken again ([review](reviews/2026-12-20-art-note.md)) | [#20](https://github.com/BurnyCoder/hypercurious-lab-website/pull/20) |
+
 ## Not done, and why
 
-Nothing of the plan is left. The open items are the README's [to-do list](../README.md#to-do): a real phone, Safari on Apple hardware and a daily screen-reader user (none of which the development machine has), a cheaper way to draw the rim around the hero's text, and the choice of a licence (the owner's decision).
+Nothing of the plan is left. The open items are the README's [to-do list](../README.md#to-do): a real phone, Safari on Apple hardware and a daily screen-reader user (none of which the development machine has), a new screen-reader transcript that includes the note about the artwork, a cheaper way to draw the rim around the hero's text, and the choice of a licence (the owner's decision).
+
+In progress: the second half of the owner's request about the artwork, robots that are seen building the collider (a stretch of the ring under construction).

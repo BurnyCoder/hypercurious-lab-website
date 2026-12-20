@@ -2,21 +2,22 @@
 <!--
   index.html: the shell of the Hypercurious Lab website.
 
-  The three "@inject" markers below are replaced at build time by
+  The four "@inject" markers below are replaced at build time by
   build/content-plugin.js with HTML rendered from content/source.md, so the
   served page contains every sentence without needing JavaScript.
 
   Layers, back to front:
     #space   fixed full-viewport backdrop: WebGL galaxy collider (or CSS starfield fallback)
     #flight  the scrolling page: hero + 20 project platforms + footer
-    .hud     fixed heads-up display: ring-map navigation, counters, motion toggle
+    .hud     fixed heads-up display: ring-map navigation, counters, motion toggle,
+             and the button for the note that says what the backdrop depicts
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hypercurious Lab</title>
-    <meta name="description" content="Hypercurious Lab: studying the science of AI. Twenty research projects on flying platforms around a galaxy-sized particle collider." />
+    <meta name="description" content="Hypercurious Lab: studying the science of AI. Twenty research projects on flying platforms, in a scene of imaginative futuristic art: embodied AI building a galaxy-sized particle collider." />
     <meta name="theme-color" content="#05030f" />
     <!-- Site icon (public/favicon.svg). Without this link a browser asks for
          /favicon.ico at the top of the domain, which this site does not own.
@@ -34,14 +35,16 @@
     <meta property="og:image" content="https://burnycoder.github.io/hypercurious-lab-website/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Hypercurious Lab: a glowing particle collider ring around a spiral galaxy, with flying robots." />
+    <meta property="og:image:alt" content="Hypercurious Lab: imaginative futuristic art of a glowing particle collider ring around a spiral galaxy, with flying robots." />
     <!-- Ask X/Twitter for the large-picture card; it reads the og: tags above for the rest. -->
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip-link" href="#flight">Skip to the projects</a>
 
-    <!-- Backdrop: purely decorative, hidden from assistive technology. -->
+    <!-- Backdrop: imaginative futuristic art, hidden from assistive technology.
+         What it depicts is said in words by the note about the artwork
+         (renderArtNote in build/render-html.js). -->
     <div id="space" aria-hidden="true">
       <div class="starfield"></div>
       <canvas id="collider"></canvas>
@@ -49,6 +52,7 @@
 
     <!-- Heads-up display. -->
     <header class="hud">
+      <!-- @inject:hud -->
       <nav class="ringmap" aria-label="Platforms">
         <!-- @inject:nav -->
       </nav>
