@@ -11,7 +11,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { build } from 'vite';
 import { loadContent } from '../build/load-content.js';
-import { renderMain, renderNav, renderSiteData, escapeHtml } from '../build/render-html.js';
+import { renderMain, renderNav, renderHudControls, renderSiteData, escapeHtml, ART_NOTE_ID } from '../build/render-html.js';
 import { injectContent } from '../build/content-plugin.js';
 import { BASE } from '../vite.config.js';
 import { microcopy } from '../content/microcopy.js';
@@ -108,6 +108,69 @@ describe('renderMain()', () => {
   });
 });
 
+describe('the note about the artwork', () => {
+  // The page as far as the note is concerned: the heads-up display's controls, then <main>.
+  const { document } = new JSDOM(`<header class="hud">${renderHudControls()}</header><main>${renderMain(content, { base: BASE })}</main>`).window;
+  const note = document.getElementById(ART_NOTE_ID);
+  /** Every button that names the note as its popover, in page order. */
+  const buttons = [...document.querySelectorAll(`button[popovertarget="${ART_NOTE_ID}"]`)];
+
+  it('says in the hero, always visible, that the scene is imaginative futuristic art', () => {
+    const line = document.querySelector('.hero .hero__art');
+    expect(line.querySelector('.hero__art-text').textContent).toBe(microcopy.art.line);
+    expect(microcopy.art.line).toContain('imaginative futuristic art');
+    // Written for the site: marked as such, and outside the owner's text.
+    expect(line.hasAttribute('data-microcopy')).toBe(true);
+    expect(line.closest('[data-owner-text]')).toBeNull();
+    // After the owner's lines and before the scroll cue.
+    const order = [...document.querySelector('.hero').children].map((el) => el.className);
+    expect(order.indexOf('hero__art')).toBe(order.indexOf('hero__lead') + 1);
+    expect(order.indexOf('hero__cue')).toBe(order.indexOf('hero__art') + 1);
+  });
+
+  it('is a popover in the served page, named by its heading, with every sentence of the explanation', () => {
+    // A bare `popover` attribute is the "auto" state: Escape and a click outside close it.
+    // Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover
+    expect(note.getAttribute('popover')).toBe('');
+    expect(document.getElementById(note.getAttribute('aria-labelledby')).textContent).toBe(microcopy.art.title);
+    expect(note.querySelector('.artnote__intro').textContent).toBe(microcopy.art.intro);
+    // The legend: one term and one description per thing in the scene, in order.
+    const terms = [...note.querySelectorAll('dl > div > dt')].map((el) => el.textContent);
+    const texts = [...note.querySelectorAll('dl > div > dd')].map((el) => el.textContent);
+    expect(terms).toEqual(microcopy.art.legend.map((item) => item.term));
+    expect(texts).toEqual(microcopy.art.legend.map((item) => item.text));
+    expect(terms.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('opens from the heads-up display, the hero and the footer, and closes from inside, without a script', () => {
+    const where = (button) => ['.hud', '.hero', '.footer', `#${ART_NOTE_ID}`].find((selector) => button.closest(selector));
+    expect(buttons.map(where)).toEqual(['.hud', '.hero', `#${ART_NOTE_ID}`, '.footer']);
+    for (const button of buttons) {
+      expect(button.getAttribute('type')).toBe('button');
+      if (note.contains(button)) {
+        // The close button only ever hides; its name is its label, its glyph is decoration.
+        expect(button.getAttribute('popovertargetaction')).toBe('hide');
+        expect(button.getAttribute('aria-label')).toBe(microcopy.art.close);
+      } else {
+        // No action given: the default, "toggle".
+        // Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#popovertargetaction
+        expect(button.hasAttribute('popovertargetaction')).toBe(false);
+        expect(button.textContent).toBe(microcopy.art.open);
+      }
+    }
+  });
+
+  it("is interface text: kept apart from the owner's text", () => {
+    expect(note.hasAttribute('data-microcopy')).toBe(true);
+    expect(note.closest('[data-owner-text]')).toBeNull();
+    expect(note.querySelector('[data-owner-text]')).toBeNull();
+  });
+
+  it('follows the hero, so it is read right after the line that announces it', () => {
+    expect(document.querySelector('.hero').nextElementSibling).toBe(note);
+  });
+});
+
 describe('renderNav() / renderSiteData()', () => {
   it('links every platform from the ring map', () => {
     const { document } = new JSDOM(`<nav>${renderNav(content)}</nav>`).window;
@@ -161,5 +224,13 @@ describe('the built page (vite build)', () => {
     const { document } = new JSDOM(html).window;
     const data = JSON.parse(document.getElementById('site-data').textContent);
     expect(data.projects).toHaveLength(20);
+  });
+
+  it('has the note about the artwork and a button for it in the heads-up display', () => {
+    const { document } = new JSDOM(html).window;
+    expect(document.getElementById(ART_NOTE_ID).textContent).toContain(microcopy.art.intro);
+    expect(document.querySelector(`.hud > .hud__controls > button[popovertarget="${ART_NOTE_ID}"]`).textContent).toBe(microcopy.art.open);
+    // The page's description for search engines says what the scene is, too.
+    expect(document.querySelector('meta[name="description"]').content).toContain('imaginative futuristic art');
   });
 });

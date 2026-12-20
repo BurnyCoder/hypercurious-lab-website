@@ -280,6 +280,15 @@ describe('heads-up display', () => {
     expect(onPauseToggle).toHaveBeenLastCalledWith(false);
   });
 
+  it('puts the pause button after the button for the art note, so the Tab order is the order seen', () => {
+    // The art button is in the served page (build/render-html.js); it is drawn left of the pause button.
+    document.body.innerHTML =
+      '<header class="hud"><div class="hud__controls"><button class="hud__art"></button></div><nav class="ringmap"><ol class="ringmap__dots"></ol></nav></header>';
+    createHud({ hud: document.querySelector('.hud'), stations: 0, onPauseToggle: () => {} });
+    const order = [...document.querySelector('.hud__controls').children].map((el) => el.className.split(' ')[0]);
+    expect(order).toEqual(['hud__art', 'hud__pause', 'hud__status']);
+  });
+
   it('says aloud what the pause button did, but only when it was used', () => {
     const { hud } = setup();
     const button = document.querySelector('.hud__pause');
