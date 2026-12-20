@@ -15,9 +15,10 @@
 // stopped clock (pause, reduced motion) leaves a still picture of work in
 // progress. A reload starts the site again.
 //
-// The look is loosely that of a real machine: the Large Hadron Collider's
-// magnets were lowered into the tunnel one at a time and joined to their
-// neighbours by welding. Source: https://home.cern/science/accelerators/large-hadron-collider
+// What is taken from a real machine: the Large Hadron Collider is a ring of
+// magnets, most of which bend the beam while others focus it.
+// Source: https://home.cern/science/accelerators/large-hadron-collider
+// How the robots carry the magnets in and weld them is imagined for the artwork.
 import { RING_RADIUS, STATIONS, stationAngle } from './cameraPath.js';
 
 const TAU = Math.PI * 2;
